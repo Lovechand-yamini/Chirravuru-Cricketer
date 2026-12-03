@@ -9,6 +9,14 @@
   <meta property="og:description" content="Live village cricket tournament scores, standings, player stats, and admin scoring console.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0D1322">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bhim Predictors">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz48cmVjdCB3aWR0aD0nNTEyJyBoZWlnaHQ9JzUxMicgcng9JzExMicgZmlsbD0nIzBEMTMyMicvPjxwYXRoIGQ9J00yNTYgNjRMNDAwIDEyMFYyNDhDNDAwIDM0NCAzMzIgNDEyIDI1NiA0NDhDMTgwIDQxMiAxMTIgMzQ0IDExMiAyNDhWMTIwTDI1NiA2NFonIGZpbGw9JyMxOTFGMkYnIHN0cm9rZT0nIzRFREVBMycgc3Ryb2tlLXdpZHRoPScxOCcvPjxwYXRoIGQ9J00xNzYgMzM2TDMyOCAxNjhNMzM2IDMzNkwxODQgMTY4JyBzdHJva2U9JyNGRkI5NUYnIHN0cm9rZS13aWR0aD0nMjQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzI1NicgY3k9JzE5Micgcj0nNDQnIGZpbGw9JyM0RURFQTMnLz48cGF0aCBkPSdNMjIyIDE3MkMyNDIgMTg4IDI3MCAxOTYgMjkwIDIxMicgc3Ryb2tlPScjMDAzODI0JyBzdHJva2Utd2lkdGg9JzEwJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48L3N2Zz4=">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEhUlEQVR42u3dQW7UQBCG0VyAFStWSIg9W07BFTgcp+AyXCVISJGiEM14bHe76u+3+Na43U/O4LFrnj58/PIspfTkJAhoCWgJaAloAS0BLQEtAS0BLaAloCWgJaAloAW0BLQEtAS0BLSAloCWgJaAloAW0FP68eeXmgc00EADLaCBFtBAC2iggQb6FuhPn7+pWEADDTTQQAMNtIAGWkADDTTQQAMNNEBAAy2ggRbQQAMNNNBAAy2ggRbQQAtooIEGGmiggRbQQAtooAU00EADvQjotLUAXQz08++f/zV6w0eub+R6gC4O+r3NPwPBkZkWFdcDdAPQtzZ/L4Izh7VUWA/QYaAfQTBiAtFVawE6GPQWCCPHas1cB9BAT5kVBzTQp4K+heHp+9d/XQH6rDUAvcBdji0gXjC/bhbqqzED3eg+9FYY74EeBbsaZqALf1O4B8jLcd1CfTbsSpiBLv7V96NQ3h7fDNSVMAPd4FmOI6BnwK6EGegmDycdBT3yY0glzEA3etruKOhRV+tKmIEOAv0oxDNhAw10CdRnwK6EGeiGD/ifDfro5+tKmIFu+sbK2aCPXK0rYQa68StYI0DvgV0JM9DN3ykcBfqRjyGVMAMd8JLsSNT3YFfDDHTIW98jQd+CXQ0z0EFjDGagfg27Imagw+ZyzAD99rOzuRxAt79KV706Ax04OWk06sqYgQ4dBTYKdXXMQAfPtjvzdl7F23NALzis8ei3idW+BQTa9NHNz1FXe64ZaKBPezexK2agF5oPvQJmoBcbeJ6OGWiggQbaRw6ggQYaaKDd5QAa6AGY3YcGOg6zbwqBjsPsWQ6gW2CuNhIXaKBPGTyegBro0DdW9oLsjhrowJdkj0LsjBrosDEGV4A2xgDoslfn7ldpoMMmJ50JryNqoINm240A1w010EHTR0dB64Qa6KD50COBdUENdNAE/9GwOqAGOug3VmaAqo4a6KCfdZsFqTJqoIN+eHMmoKqogQ76aeTKoP00MtDl/7wDDXTcXYVqxwh0UdCdvsyodKxAFwTd8RmKKscMdDHQnZ9FrnDsQBcCnfAK1NVrALoI6KQ3r69cC9AFQCcOfLlqTUA3A506Tw/oAqiB7gG6iqFSoEeiTp3VPHttlTGXBD0KdSrmmeurjnkp0Pc2vTPmWesDugnqBMyj19cBc2nQo/+TqDzM5UFDDXMcaKhhjgMNNcxLgIZ6vcdDY0BDDXMcaKhhjgMNNcxxoKGGOQ401DDHgYYa5jjQt1CD/Rjk7phjQEMNcxxoqGGOAw312pgjQd9DvRrse+cibe8jQUO9JuZo0CvDXhHyMqBXQ70y5mVAb0HdHfaW9a2wz8uA3oq6G+yta1plj5cCnQQbZKB3oa4G+5HjXnFflwW9B/ZVuB89xpX3c3nQe1DPwL33mFbfS6BPgH0U+Rn/rv0DeijsWdkvoCNg2x+gI2DbD6Db43begW6P2/kFujVw5w9oCWgBLQEtAS0BLQEtoCWgJaAloCWgBbQEtAS0BLSAdiIEtAS0BLQEtICWgJaAloCWNvQXFiu/g0tj6NcAAAAASUVORK5CYII=">
+  <link rel="manifest" href="data:application/manifest+json;base64,eyJpZCI6Ii4vIiwibmFtZSI6IkJoaW0gUHJlZGljdG9ycyIsInNob3J0X25hbWUiOiJCaGltIFByZWRpY3RvcnMiLCJkZXNjcmlwdGlvbiI6IkxpdmUgdmlsbGFnZSBjcmlja2V0IHRvdXJuYW1lbnQgc2NvcmVzLCBzdGFuZGluZ3MsIHBsYXllciBzdGF0cywgYW5kIGFkbWluIHNjb3JpbmcgY29uc29sZS4iLCJzdGFydF91cmwiOiIuLyIsInNjb3BlIjoiLi8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMEQxMzIyIiwidGhlbWVfY29sb3IiOiIjMEQxMzIyIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owbmFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jbklIWnBaWGRDYjNnOUp6QWdNQ0ExTVRJZ05URXlKejQ4Y21WamRDQjNhV1IwYUQwbk5URXlKeUJvWldsbmFIUTlKelV4TWljZ2NuZzlKekV4TWljZ1ptbHNiRDBuSXpCRU1UTXlNaWN2UGp4d1lYUm9JR1E5SjAweU5UWWdOalJNTkRBd0lERXlNRll5TkRoRE5EQXdJRE0wTkNBek16SWdOREV5SURJMU5pQTBORGhETVRnd0lEUXhNaUF4TVRJZ016UTBJREV4TWlBeU5EaFdNVEl3VERJMU5pQTJORm9uSUdacGJHdzlKeU14T1RGR01rWW5JSE4wY205clpUMG5JelJGUkVWQk15Y2djM1J5YjJ0bExYZHBaSFJvUFNjeE9DY3ZQanh3WVhSb0lHUTlKMDB4TnpZZ016TTJURE15T0NBeE5qaE5Nek0ySURNek5rd3hPRFFnTVRZNEp5QnpkSEp2YTJVOUp5TkdSa0k1TlVZbklITjBjbTlyWlMxM2FXUjBhRDBuTWpRbklITjBjbTlyWlMxc2FXNWxZMkZ3UFNkeWIzVnVaQ2N2UGp4amFYSmpiR1VnWTNnOUp6STFOaWNnWTNrOUp6RTVNaWNnY2owbk5EUW5JR1pwYkd3OUp5TTBSVVJGUVRNbkx6NDhjR0YwYUNCa1BTZE5Nakl5SURFM01rTXlORElnTVRnNElESTNNQ0F4T1RZZ01qa3dJREl4TWljZ2MzUnliMnRsUFNjak1EQXpPREkwSnlCemRISnZhMlV0ZDJsa2RHZzlKekV3SnlCemRISnZhMlV0YkdsdVpXTmhjRDBuY205MWJtUW5MejQ4TDNOMlp6ND0iLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkifSx7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owbmFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jbklIWnBaWGRDYjNnOUp6QWdNQ0ExTVRJZ05URXlKejQ4Y21WamRDQjNhV1IwYUQwbk5URXlKeUJvWldsbmFIUTlKelV4TWljZ2NuZzlKekV4TWljZ1ptbHNiRDBuSXpCRU1UTXlNaWN2UGp4d1lYUm9JR1E5SjAweU5UWWdOalJNTkRBd0lERXlNRll5TkRoRE5EQXdJRE0wTkNBek16SWdOREV5SURJMU5pQTBORGhETVRnd0lEUXhNaUF4TVRJZ016UTBJREV4TWlBeU5EaFdNVEl3VERJMU5pQTJORm9uSUdacGJHdzlKeU14T1RGR01rWW5JSE4wY205clpUMG5JelJGUkVWQk15Y2djM1J5YjJ0bExYZHBaSFJvUFNjeE9DY3ZQanh3WVhSb0lHUTlKMDB4TnpZZ016TTJURE15T0NBeE5qaE5Nek0ySURNek5rd3hPRFFnTVRZNEp5QnpkSEp2YTJVOUp5TkdSa0k1TlVZbklITjBjbTlyWlMxM2FXUjBhRDBuTWpRbklITjBjbTlyWlMxc2FXNWxZMkZ3UFNkeWIzVnVaQ2N2UGp4amFYSmpiR1VnWTNnOUp6STFOaWNnWTNrOUp6RTVNaWNnY2owbk5EUW5JR1pwYkd3OUp5TTBSVVJGUVRNbkx6NDhjR0YwYUNCa1BTZE5Nakl5SURFM01rTXlORElnTVRnNElESTNNQ0F4T1RZZ01qa3dJREl4TWljZ2MzUnliMnRsUFNjak1EQXpPREkwSnlCemRISnZhMlV0ZDJsa2RHZzlKekV3SnlCemRISnZhMlV0YkdsdVpXTmhjRDBuY205MWJtUW5MejQ4TDNOMlp6ND0iLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkifSx7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owbmFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jbklIWnBaWGRDYjNnOUp6QWdNQ0ExTVRJZ05URXlKejQ4Y21WamRDQjNhV1IwYUQwbk5URXlKeUJvWldsbmFIUTlKelV4TWljZ1ptbHNiRDBuSXpCRU1UTXlNaWN2UGp4bklIUnlZVzV6Wm05eWJUMG5kSEpoYm5Oc1lYUmxLRFV4TGpJZ05URXVNaWtnYzJOaGJHVW9NQzQ0S1NjK1BIQmhkR2dnWkQwblRUSTFOaUEyTkV3ME1EQWdNVEl3VmpJME9FTTBNREFnTXpRMElETXpNaUEwTVRJZ01qVTJJRFEwT0VNeE9EQWdOREV5SURFeE1pQXpORFFnTVRFeUlESTBPRll4TWpCTU1qVTJJRFkwV2ljZ1ptbHNiRDBuSXpFNU1VWXlSaWNnYzNSeWIydGxQU2NqTkVWRVJVRXpKeUJ6ZEhKdmEyVXRkMmxrZEdnOUp6RTRKeTgrUEhCaGRHZ2daRDBuVFRFM05pQXpNelpNTXpJNElERTJPRTB6TXpZZ016TTJUREU0TkNBeE5qZ25JSE4wY205clpUMG5JMFpHUWprMVJpY2djM1J5YjJ0bExYZHBaSFJvUFNjeU5DY2djM1J5YjJ0bExXeHBibVZqWVhBOUozSnZkVzVrSnk4K1BHTnBjbU5zWlNCamVEMG5NalUySnlCamVUMG5NVGt5SnlCeVBTYzBOQ2NnWm1sc2JEMG5JelJGUkVWQk15Y3ZQanh3WVhSb0lHUTlKMDB5TWpJZ01UY3lRekkwTWlBeE9EZ2dNamN3SURFNU5pQXlPVEFnTWpFeUp5QnpkSEp2YTJVOUp5TXdNRE00TWpRbklITjBjbTlyWlMxM2FXUjBhRDBuTVRBbklITjBjbTlyWlMxc2FXNWxZMkZ3UFNkeWIzVnVaQ2N2UGp3dlp6NDhMM04yWno0PSIsInNpemVzIjoiNTEyeDUxMiIsInR5cGUiOiJpbWFnZS9zdmcreG1sIiwicHVycG9zZSI6Im1hc2thYmxlIn1dfQ==">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -133,9 +141,160 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .animate-bar { animation: barFill 450ms cubic-bezier(0.2, 0, 0, 1) forwards; }
     .animate-rank-highlight { transition: background-color 250ms ease; }
+    .app-screen { position: relative; z-index: 10; }
+    @keyframes lightboxIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-lightbox { animation: lightboxIn 180ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+    .crisp-lightbox-img { image-rendering: auto; }
   </style>
 </head>
-<body class="bg-surface-container-lowest text-on-surface font-body antialiased">
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased relative min-h-screen">
+
+<!-- ==================== COLOURFUL CRICKET STADIUM SVG BACKGROUND LAYER ==================== -->
+<div id="cricket-ambient-bg" class="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
+  <svg viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+    <defs>
+      <linearGradient id="stadiumSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#070C1B"/>
+        <stop offset="30%" stop-color="#13203D"/>
+        <stop offset="52%" stop-color="#143A3A"/>
+        <stop offset="100%" stop-color="#08241C"/>
+      </linearGradient>
+      <radialGradient id="stadiumTurf" cx="50%" cy="68%" r="58%">
+        <stop offset="0%" stop-color="#1FB879"/>
+        <stop offset="42%" stop-color="#148F5C"/>
+        <stop offset="78%" stop-color="#0B5D3C"/>
+        <stop offset="100%" stop-color="#063624"/>
+      </radialGradient>
+      <linearGradient id="pitchClay" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D7B27C"/>
+        <stop offset="50%" stop-color="#C49A62"/>
+        <stop offset="100%" stop-color="#9E7744"/>
+      </linearGradient>
+      <radialGradient id="floodBeamL" cx="0.14" cy="0.16" r="0.52">
+        <stop offset="0%" stop-color="#4EDEA3" stop-opacity="0.48"/>
+        <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#0D1322" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="floodBeamR" cx="0.86" cy="0.16" r="0.52">
+        <stop offset="0%" stop-color="#FFB95F" stop-opacity="0.46"/>
+        <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#0D1322" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="centerSpot" cx="0.5" cy="0.62" r="0.44">
+        <stop offset="0%" stop-color="#4EDEA3" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#063624" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Twilight Stadium Sky & Floodlight Glows -->
+    <rect width="1200" height="1600" fill="url(#stadiumSky)"/>
+    <rect width="1200" height="1600" fill="url(#floodBeamL)"/>
+    <rect width="1200" height="1600" fill="url(#floodBeamR)"/>
+
+    <!-- Stadium Upper Bowl / Stands & Canopy Roof -->
+    <path d="M0 470 Q600 255 1200 470 L1200 660 L0 660 Z" fill="#182238"/>
+    <path d="M0 470 Q600 265 1200 470 L1200 500 Q600 295 0 500 Z" fill="#23314F" stroke="#4EDEA3" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M0 530 Q600 335 1200 530 L1200 650 L0 650 Z" fill="#1F2B44"/>
+    <!-- Crowd Tiers / Colourful Stadium Lights -->
+    <path d="M30 565 Q600 375 1170 565" fill="none" stroke="#FFB95F" stroke-width="3" stroke-dasharray="4 14" opacity="0.65"/>
+    <path d="M20 595 Q600 405 1180 595" fill="none" stroke="#4EDEA3" stroke-width="3" stroke-dasharray="3 12" opacity="0.60"/>
+    <path d="M10 622 Q600 432 1190 622" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="3 16" opacity="0.50"/>
+
+    <!-- Stadium Floodlight Towers -->
+    <g>
+      <!-- Left Tower -->
+      <rect x="148" y="185" width="14" height="230" fill="#2A354D"/>
+      <rect x="112" y="140" width="86" height="48" rx="8" fill="#1B2438" stroke="#4EDEA3" stroke-width="2.5"/>
+      <circle cx="132" cy="156" r="6" fill="#DDE2F8"/>
+      <circle cx="155" cy="156" r="6" fill="#4EDEA3"/>
+      <circle cx="178" cy="156" r="6" fill="#DDE2F8"/>
+      <circle cx="132" cy="173" r="6" fill="#4EDEA3"/>
+      <circle cx="155" cy="173" r="6" fill="#DDE2F8"/>
+      <circle cx="178" cy="173" r="6" fill="#4EDEA3"/>
+      <polygon points="155,188 0,720 470,690" fill="#4EDEA3" opacity="0.09"/>
+      <!-- Right Tower -->
+      <rect x="1038" y="185" width="14" height="230" fill="#2A354D"/>
+      <rect x="1002" y="140" width="86" height="48" rx="8" fill="#1B2438" stroke="#FFB95F" stroke-width="2.5"/>
+      <circle cx="1022" cy="156" r="6" fill="#DDE2F8"/>
+      <circle cx="1045" cy="156" r="6" fill="#FFB95F"/>
+      <circle cx="1068" cy="156" r="6" fill="#DDE2F8"/>
+      <circle cx="1022" cy="173" r="6" fill="#FFB95F"/>
+      <circle cx="1045" cy="173" r="6" fill="#DDE2F8"/>
+      <circle cx="1068" cy="173" r="6" fill="#FFB95F"/>
+      <polygon points="1045,188 1200,720 730,690" fill="#FFB95F" opacity="0.09"/>
+    </g>
+
+    <!-- Lush Emerald Green Outfield & Mowing Stripes -->
+    <path d="M0 630 Q600 500 1200 630 L1200 1600 L0 1600 Z" fill="url(#stadiumTurf)"/>
+    <g opacity="0.22" fill="#063020">
+      <path d="M0 695 Q600 585 1200 695 L1200 765 Q600 655 0 765 Z"/>
+      <path d="M0 845 Q600 740 1200 845 L1200 935 Q600 830 0 935 Z"/>
+      <path d="M0 1030 Q600 930 1200 1030 L1200 1135 Q600 1035 0 1135 Z"/>
+      <path d="M0 1240 Q600 1150 1200 1240 L1200 1360 Q600 1270 0 1360 Z"/>
+    </g>
+    <rect width="1200" height="1600" fill="url(#centerSpot)"/>
+
+    <!-- Advertising Boards Perimeter -->
+    <path d="M0 632 Q600 504 1200 632" fill="none" stroke="#4EDEA3" stroke-width="6" opacity="0.7"/>
+    <path d="M0 638 Q600 510 1200 638" fill="none" stroke="#FFB95F" stroke-width="3" opacity="0.65"/>
+
+    <!-- Boundary Rope & 30-Yard Oval -->
+    <ellipse cx="600" cy="1080" rx="540" ry="430" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.45"/>
+    <ellipse cx="600" cy="1065" rx="330" ry="255" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="12 12" stroke-opacity="0.35"/>
+
+    <!-- Center Cricket Pitch Strip & Creases -->
+    <polygon points="535,790 665,790 735,1340 465,1340" fill="url(#pitchClay)" opacity="0.82"/>
+    <line x1="510" y1="842" x2="690" y2="842" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>
+    <line x1="480" y1="1265" x2="720" y2="1265" stroke="#FFFFFF" stroke-width="3.5" opacity="0.85"/>
+    <line x1="528" y1="790" x2="498" y2="910" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
+    <line x1="672" y1="790" x2="702" y2="910" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
+
+    <!-- Far & Near Stumps -->
+    <g stroke="#FFB95F" stroke-width="4.5" stroke-linecap="round">
+      <line x1="585" y1="756" x2="585" y2="808"/>
+      <line x1="600" y1="756" x2="600" y2="808"/>
+      <line x1="615" y1="756" x2="615" y2="808"/>
+    </g>
+    <line x1="583" y1="755" x2="617" y2="755" stroke="#FFFBEB" stroke-width="3" stroke-linecap="round"/>
+
+    <g stroke="#FFB95F" stroke-width="6" stroke-linecap="round">
+      <line x1="576" y1="1205" x2="576" y2="1285"/>
+      <line x1="600" y1="1205" x2="600" y2="1285"/>
+      <line x1="624" y1="1205" x2="624" y2="1285"/>
+    </g>
+    <line x1="574" y1="1203" x2="626" y2="1203" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Red Stitched Cricket Ball Accent -->
+    <g transform="translate(885 1130)" opacity="0.85">
+      <circle cx="0" cy="0" r="34" fill="#B91C1C" stroke="#FCA5A5" stroke-width="2.5"/>
+      <path d="M-21 -21 Q0 0 21 21" fill="none" stroke="#FDE68A" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <circle cx="-11" cy="-12" r="7" fill="#FEE2E2" opacity="0.35"/>
+    </g>
+  </svg>
+  <!-- Subtle Dark Contrast Scrim for Crisp Text & Cards Readability -->
+  <div class="absolute inset-0 bg-gradient-to-b from-[#080E1D]/65 via-[#0D1322]/45 to-[#080E1D]/72"></div>
+</div>
+
+<!-- ==================== PROFILE PHOTO LIGHTBOX MODAL ==================== -->
+<div id="photo-lightbox-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm px-page-margin" role="dialog" aria-modal="true" aria-labelledby="photo-lightbox-name">
+  <div id="photo-lightbox-card" class="animate-lightbox w-full max-w-sm rounded-xl bg-surface-container border border-primary p-gutter-lg flex flex-col gap-gutter-md shadow-2xl">
+    <div class="flex items-start justify-between gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-xs min-w-0">
+        <h2 id="photo-lightbox-name" class="font-headline text-headline-md text-on-surface truncate">Player Photo</h2>
+        <p id="photo-lightbox-meta" class="font-body text-body-sm text-secondary truncate"></p>
+      </div>
+      <button id="photo-lightbox-close" type="button" aria-label="Close photo preview" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary flex items-center justify-center shrink-0 transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex items-center justify-center p-gutter-sm rounded-lg bg-surface-container-lowest border border-outline-variant">
+      <img id="photo-lightbox-img" src="" alt="Enlarged Player Photo" class="crisp-lightbox-img w-auto h-auto max-w-full max-h-[65vh] rounded-xl object-contain border-2 border-primary/80 bg-surface-container">
+    </div>
+  </div>
+</div>
 
 <!-- ==================== CONFIRMATION MODAL (RESET / FRESH TOURNAMENT) ==================== -->
 <div id="fresh-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-page-margin" role="dialog" aria-modal="true" aria-labelledby="fresh-modal-title">
@@ -163,7 +322,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <!-- ==================== SCREEN 1: WELCOME ==================== -->
 <div id="screen-welcome" class="app-screen">
-  <div class="min-h-screen max-w-md mx-auto flex flex-col justify-between bg-surface-container-lowest">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col justify-between bg-surface-container-lowest/65">
 
     <!-- Persistent Top App Bar -->
     <header class="bg-surface-container-low border-b border-outline-variant flex items-center justify-between px-page-margin h-14 shrink-0">
@@ -314,6 +473,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-label text-label-md">Admin Login</span>
         </a>
       </div>
+      <button id="pwa-install-btn" type="button" class="hidden w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-md rounded-md border border-primary/60 bg-surface-container text-primary hover:bg-primary hover:text-on-primary transition-colors duration-score-flash ease-score-flash">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">install_mobile</span>
+        <span class="font-label text-label-sm">Install App</span>
+      </button>
     </footer>
 
   </div>
@@ -321,7 +484,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <!-- ==================== SCREEN 2: MATCHES & LIVE SCORE ==================== -->
 <div id="screen-matches" class="app-screen hidden">
-  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface/65">
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
@@ -421,7 +584,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <!-- ==================== SCREEN 3: STANDINGS & TEAMS ==================== -->
 <div id="screen-standings" class="app-screen hidden">
-  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface/65">
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
@@ -512,7 +675,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <!-- ==================== SCREEN 4: PLAYERS DIRECTORY ==================== -->
 <div id="screen-players" class="app-screen hidden">
-  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface/65">
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
@@ -582,7 +745,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <!-- ==================== SCREEN 5: PLAYER PROFILE ==================== -->
 <div id="screen-profile" class="app-screen hidden">
-  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface/65">
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
@@ -703,7 +866,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <!-- ==================== SCREEN 6: ADMIN LOGIN (FIREBASE AUTH) ==================== -->
 <div id="screen-admin_login" class="app-screen hidden">
-  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface/65">
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
@@ -787,7 +950,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <!-- ==================== SCREEN 7: ADMIN DASHBOARD (PROTECTED) ==================== -->
 <div id="screen-admin_dashboard" class="app-screen hidden">
-  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface">
+  <div class="min-h-screen max-w-md mx-auto flex flex-col bg-surface/65">
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
@@ -1520,8 +1683,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     return true;
   }
 
-  // ---------- Image Compression Helper for Player Photo Upload ----------
-  function compressImageFile(file, maxSize = 240, quality = 0.72) {
+  // ---------- Image Compression Helper for Player Photo Upload (High Sharpness) ----------
+  function compressImageFile(file, maxSize = 800, quality = 0.92) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onerror = () => reject(new Error('Could not read file'));
@@ -1529,19 +1692,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const img = new Image();
         img.onerror = () => reject(new Error('Invalid image file'));
         img.onload = () => {
-          let w = img.width;
-          let h = img.height;
-          if (w > h) {
-            if (w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
-          } else {
-            if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL('image/jpeg', quality));
+          const drawScaled = (targetMax, q) => {
+            let w = img.width;
+            let h = img.height;
+            if (w > h) {
+              if (w > targetMax) { h = Math.round((h * targetMax) / w); w = targetMax; }
+            } else {
+              if (h > targetMax) { w = Math.round((w * targetMax) / h); h = targetMax; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, w, h);
+            return canvas.toDataURL('image/jpeg', q);
+          };
+
+          let output = drawScaled(maxSize, quality);
+          // Keep payload safely inside Firestore 1MB document limit without sacrificing clarity
+          if (output.length > 720000) output = drawScaled(maxSize, 0.85);
+          if (output.length > 720000) output = drawScaled(640, 0.82);
+          resolve(output);
         };
         img.src = reader.result;
       };
@@ -1804,7 +1977,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </span>
               </div>
               <div class="flex items-center gap-gutter-sm">
-                <img src="${escapeHtml(resolvePlayerAvatar(item.potm.avatar, item.potm.name, 'All-Rounder', ''))}" alt="${escapeHtml(item.potm.name)}" class="w-10 h-10 rounded-full object-cover border border-secondary shrink-0">
+                <img src="${escapeHtml(resolvePlayerAvatar(item.potm.avatar, item.potm.name, 'All-Rounder', ''))}" alt="${escapeHtml(item.potm.name)}" data-photo-zoom="1" data-photo-name="${escapeHtml(item.potm.name)}" data-photo-meta="${escapeHtml((item.potm.team || 'Man of the Match') + (item.potm.stats ? ' · ' + item.potm.stats : ''))}" class="w-10 h-10 rounded-full object-cover border border-secondary shrink-0 cursor-zoom-in hover:scale-105 transition-transform">
                 <div class="flex flex-col">
                   <span class="font-title text-title-md text-on-surface">${escapeHtml(item.potm.name)}${item.potm.team ? ' · ' + escapeHtml(item.potm.team) : ''}</span>
                   <span class="font-score text-score-sm text-on-surface-variant tabular-nums">${escapeHtml(item.potm.stats || '')}</span>
@@ -2005,9 +2178,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return `
         <a href="#screen-profile" data-player-id="${escapeHtml(p.id)}" data-name="${escapeHtml((p.name + ' ' + (p.team || '')).toLowerCase())}" data-role="${escapeHtml(p.role)}" class="player-card flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-score-flash ease-score-flash">
           <div class="flex items-center gap-gutter-md">
-            <div class="relative">
-              <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}" class="w-12 h-12 rounded-full object-cover border ${borderColor}">
-              <span class="absolute -bottom-1 -right-1 px-gutter-xs rounded bg-surface-container-highest text-on-surface font-score text-label-sm tabular-nums">#${escapeHtml(p.jersey || '00')}</span>
+            <div class="relative shrink-0">
+              <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}" data-photo-zoom="1" data-photo-name="${escapeHtml(p.name)}" data-photo-meta="${escapeHtml((p.team || 'Squad') + ' · ' + (p.role || 'Player') + ' · #' + (p.jersey || '00'))}" title="Tap photo to enlarge" class="w-12 h-12 rounded-full object-cover border ${borderColor} cursor-zoom-in hover:scale-105 transition-transform">
+              <span class="absolute -bottom-1 -right-1 px-gutter-xs rounded bg-surface-container-highest text-on-surface font-score text-label-sm tabular-nums pointer-events-none">#${escapeHtml(p.jersey || '00')}</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex items-center gap-gutter-sm">
@@ -2060,7 +2233,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById('profile-best-vs').textContent = `${p.team || ''} · ${state.tournamentInfo.ground}`;
 
     const safeProfileAvatar = resolvePlayerAvatar(p.avatar, p.name, p.role, p.jersey);
-    avatarWrap.innerHTML = `<img id="profile-avatar" src="${escapeHtml(safeProfileAvatar)}" alt="${escapeHtml(p.name)}" class="w-20 h-20 rounded-lg object-cover border-2 border-secondary shrink-0">`;
+    avatarWrap.innerHTML = `
+      <button type="button" data-photo-zoom="1" data-photo-src="${escapeHtml(safeProfileAvatar)}" data-photo-name="${escapeHtml(p.name)}" data-photo-meta="${escapeHtml((p.team || 'Squad') + ' · ' + (p.role || 'Player') + ' · #' + (p.jersey || '00'))}" aria-label="Enlarge ${escapeHtml(p.name)} photo" class="relative group block rounded-lg focus:outline-none focus:ring-2 focus:ring-primary cursor-zoom-in">
+        <img id="profile-avatar" src="${escapeHtml(safeProfileAvatar)}" alt="${escapeHtml(p.name)}" class="w-20 h-20 rounded-lg object-cover border-2 border-secondary shrink-0 group-hover:scale-105 transition-transform">
+        <span class="absolute bottom-1 right-1 w-6 h-6 rounded-full bg-surface-container-lowest/90 border border-outline-variant text-primary flex items-center justify-center pointer-events-none">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">zoom_in</span>
+        </span>
+      </button>
+    `;
 
     const forms = Array.isArray(p.recentForm) && p.recentForm.length ? p.recentForm : ['Active Squad Member'];
     recentWrap.innerHTML = forms.map((f, idx) => `
@@ -2070,7 +2250,93 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     `).join('');
   }
 
+  // ---------- Profile Photo Lightbox Modal Logic ----------
+  const lightboxModal = document.getElementById('photo-lightbox-modal');
+  const lightboxImg = document.getElementById('photo-lightbox-img');
+  const lightboxName = document.getElementById('photo-lightbox-name');
+  const lightboxMeta = document.getElementById('photo-lightbox-meta');
+  const lightboxCloseBtn = document.getElementById('photo-lightbox-close');
+
+  function openPhotoLightbox(src, name, meta) {
+    if (!lightboxModal || !src) return;
+    const isVector = String(src).startsWith('data:image/svg+xml');
+    lightboxImg.className = isVector
+      ? 'crisp-lightbox-img w-72 h-72 sm:w-80 sm:h-80 rounded-xl object-contain border-2 border-primary/80 bg-surface-container'
+      : 'crisp-lightbox-img w-auto h-auto max-w-full max-h-[65vh] rounded-xl object-contain border-2 border-primary/80 bg-surface-container';
+    lightboxImg.onload = () => {
+      if (!isVector && lightboxImg.naturalWidth > 0) {
+        // Never stretch small raster images far beyond native size so they stay crisp & blur-free
+        const maxDisplay = Math.max(220, Math.min(340, Math.round(lightboxImg.naturalWidth * 1.15)));
+        lightboxImg.style.maxWidth = `${maxDisplay}px`;
+      } else {
+        lightboxImg.style.maxWidth = '';
+      }
+    };
+    lightboxImg.src = src;
+    lightboxImg.alt = name ? `${name} Photo` : 'Player Photo';
+    lightboxName.textContent = name || 'Player Photo';
+    lightboxMeta.textContent = meta || '';
+    lightboxMeta.classList.toggle('hidden', !meta);
+    lightboxModal.classList.remove('hidden');
+  }
+
+  function closePhotoLightbox() {
+    if (!lightboxModal) return;
+    lightboxModal.classList.add('hidden');
+  }
+
+  if (lightboxCloseBtn) {
+    lightboxCloseBtn.addEventListener('click', closePhotoLightbox);
+  }
+  if (lightboxModal) {
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) {
+        closePhotoLightbox();
+      }
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
+      closePhotoLightbox();
+    }
+  });
+
+  document.getElementById('profile-avatar-wrap').addEventListener('click', (e) => {
+    const zoomTrigger = e.target.closest('[data-photo-zoom]');
+    if (zoomTrigger) {
+      e.preventDefault();
+      openPhotoLightbox(
+        zoomTrigger.getAttribute('data-photo-src') || zoomTrigger.querySelector('img')?.src,
+        zoomTrigger.getAttribute('data-photo-name'),
+        zoomTrigger.getAttribute('data-photo-meta')
+      );
+    }
+  });
+
+  document.getElementById('fixtures-results-list').addEventListener('click', (e) => {
+    const zoomImg = e.target.closest('img[data-photo-zoom]');
+    if (zoomImg) {
+      e.preventDefault();
+      openPhotoLightbox(
+        zoomImg.src,
+        zoomImg.getAttribute('data-photo-name'),
+        zoomImg.getAttribute('data-photo-meta')
+      );
+    }
+  });
+
   document.getElementById('players-list').addEventListener('click', (e) => {
+    const zoomImg = e.target.closest('img[data-photo-zoom]');
+    if (zoomImg) {
+      e.preventDefault();
+      e.stopPropagation();
+      openPhotoLightbox(
+        zoomImg.src,
+        zoomImg.getAttribute('data-photo-name'),
+        zoomImg.getAttribute('data-photo-meta')
+      );
+      return;
+    }
     const card = e.target.closest('.player-card');
     if (card) {
       e.preventDefault();
@@ -2880,9 +3146,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   photoInput.addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    photoStatus.textContent = 'Compressing photo...';
+    photoStatus.textContent = 'Optimizing crisp HD photo...';
     try {
-      const compressed = await compressImageFile(file, 240, 0.72);
+      const compressed = await compressImageFile(file, 800, 0.92);
       state.uploadedPlayerPhoto = compressed;
       updatePhotoPreviewUI();
     } catch (err) {
@@ -3029,6 +3295,99 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   renderProfileScreen(state.selectedPlayerId);
   renderAdminDashboard();
   initFirestoreListeners();
+</script>
+
+<!-- ==================== PWA INSTALL GUIDE MODAL (iOS SAFARI) ==================== -->
+<div id="pwa-ios-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-page-margin" role="dialog" aria-modal="true" aria-labelledby="pwa-ios-title">
+  <div class="w-full max-w-sm rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md shadow-2xl">
+    <div class="flex items-center gap-gutter-sm text-primary">
+      <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">install_mobile</span>
+      <h2 id="pwa-ios-title" class="font-headline text-headline-md text-on-surface">Install Bhim Predictors</h2>
+    </div>
+    <p class="font-body text-body-md text-on-surface-variant">
+      1. Tap the <strong>Share</strong> icon in your Safari browser toolbar.<br>
+      2. Scroll down and tap <strong>Add to Home Screen</strong>.
+    </p>
+    <button id="pwa-ios-close-btn" type="button" class="w-full py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors">
+      Got it
+    </button>
+  </div>
+</div>
+
+<!-- ==================== PWA SERVICE WORKER & INSTALL HANDLER ==================== -->
+<script>
+  (function () {
+    // 1. Register inline/Blob Service Worker safely
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', async () => {
+        try {
+          const swCode = [
+            "const CACHE_NAME = 'bhim-predictors-v1';",
+            "self.addEventListener('install', () => { self.skipWaiting(); });",
+            "self.addEventListener('activate', (event) => { event.waitUntil(self.clients.claim()); });",
+            "self.addEventListener('fetch', (event) => {",
+            "  if (event.request.method !== 'GET') return;",
+            "  event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));",
+            "});"
+          ].join('\n');
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          await navigator.serviceWorker.register(swUrl);
+        } catch (_err) {
+          // Blob service workers may be restricted by browser security rules
+        }
+      });
+    }
+
+    // 2. In-App PWA Install Prompt UI (suppresses automatically in standalone mode)
+    const installBtn = document.getElementById('pwa-install-btn');
+    const iosModal = document.getElementById('pwa-ios-modal');
+    const iosCloseBtn = document.getElementById('pwa-ios-close-btn');
+    let deferredPrompt = null;
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent || '');
+
+    if (installBtn && !isStandalone && isIOS) {
+      installBtn.classList.remove('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn && !isStandalone) {
+        installBtn.classList.remove('hidden');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      if (installBtn) installBtn.classList.add('hidden');
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try {
+            const choice = await deferredPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              installBtn.classList.add('hidden');
+            }
+          } catch (_err) {}
+          deferredPrompt = null;
+        } else if (isIOS && iosModal) {
+          iosModal.classList.remove('hidden');
+        }
+      });
+    }
+
+    if (iosCloseBtn && iosModal) {
+      iosCloseBtn.addEventListener('click', () => {
+        iosModal.classList.add('hidden');
+      });
+    }
+  })();
 </script>
 </body>
 </html>
