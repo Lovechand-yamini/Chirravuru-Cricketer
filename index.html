@@ -320,6 +320,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 </div>
 
+<!-- ==================== CONFIRMATION MODAL (DOUBLE-BACK EXIT APP) ==================== -->
+<div id="exit-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm px-page-margin" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title">
+  <div class="w-full max-w-sm rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md shadow-2xl">
+    <div class="flex items-center gap-gutter-sm text-secondary">
+      <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">exit_to_app</span>
+      <h2 id="exit-modal-title" class="font-headline text-headline-md text-on-surface">Exit app?</h2>
+    </div>
+    <p class="font-body text-body-md text-on-surface-variant">
+      You are at the home screen of Bhim Predictors. Do you want to leave the app now?
+    </p>
+    <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+      <button id="exit-cancel-btn" type="button" class="flex-1 py-gutter-sm rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary transition-colors">
+        Stay
+      </button>
+      <button id="exit-confirm-btn" type="button" class="flex-1 py-gutter-sm rounded-md bg-error-container text-on-error-container border border-error font-label text-label-md hover:opacity-90 transition-opacity">
+        Exit App
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DOUBLE-BACK EXIT TOAST ==================== -->
+<div id="back-exit-toast" role="status" aria-live="polite" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none px-gutter-lg py-gutter-sm rounded-full bg-surface-container-highest border border-primary/70 text-on-surface font-label text-label-md shadow-2xl whitespace-nowrap">
+  Press Back again to exit
+</div>
+
 <!-- ==================== SCREEN 1: WELCOME ==================== -->
 <div id="screen-welcome" class="app-screen">
   <div class="min-h-screen max-w-md mx-auto flex flex-col justify-between bg-surface-container-lowest/65">
@@ -459,7 +485,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Bottom Action Dock -->
     <footer class="bg-surface-container-low border-t border-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-sm shrink-0">
-      <a href="#screen-matches" data-nav="screen-matches" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-score-flash ease-score-flash">
+      <a href="#tab-matches" data-nav="screen-matches" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-score-flash ease-score-flash">
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sports_cricket</span>
         <span class="font-title text-title-md">Enter Tournament</span>
       </a>
@@ -468,7 +494,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
           <span class="font-label text-label-md">Start Fresh</span>
         </button>
-        <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md border border-outline-variant bg-surface-container text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-score-flash ease-score-flash">
+        <a href="#tab-admin_login" data-nav="screen-admin_login" class="admin-nav-link inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md border border-outline-variant bg-surface-container text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-score-flash ease-score-flash">
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
           <span class="font-label text-label-md">Admin Login</span>
         </a>
@@ -488,7 +514,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
-      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+      <a href="#tab-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
         <svg viewBox="0 0 64 64" class="w-8 h-8 rounded-full border border-secondary bg-surface-container-high shrink-0" role="img" aria-label="Bhim Predictors logo">
           <rect width="64" height="64" rx="32" fill="#0D1322"/>
           <path d="M32 8L50 15V31C50 43 41.5 51.5 32 56C22.5 51.5 14 43 14 31V15L32 8Z" fill="#191F2F" stroke="#FFB95F" stroke-width="2.5"/>
@@ -561,19 +587,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Bottom Navigation Bar -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
-      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+      <a href="#tab-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
         <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">sports_cricket</span>
         <span class="font-label text-label-sm">Matches</span>
       </a>
-      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
         <span class="font-label text-label-sm">Standings</span>
       </a>
-      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
         <span class="font-label text-label-sm">Players</span>
       </a>
-      <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
         <span class="font-label text-label-sm">Admin</span>
       </a>
@@ -588,7 +614,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
-      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+      <a href="#tab-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
         <svg viewBox="0 0 64 64" class="w-8 h-8 rounded-full border border-secondary bg-surface-container-high shrink-0" role="img" aria-label="Bhim Predictors logo">
           <rect width="64" height="64" rx="32" fill="#0D1322"/>
           <path d="M32 8L50 15V31C50 43 41.5 51.5 32 56C22.5 51.5 14 43 14 31V15L32 8Z" fill="#191F2F" stroke="#FFB95F" stroke-width="2.5"/>
@@ -652,19 +678,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Bottom Navigation Bar -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
-      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
         <span class="font-label text-label-sm">Matches</span>
       </a>
-      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+      <a href="#tab-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
         <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">leaderboard</span>
         <span class="font-label text-label-sm">Standings</span>
       </a>
-      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
         <span class="font-label text-label-sm">Players</span>
       </a>
-      <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
         <span class="font-label text-label-sm">Admin</span>
       </a>
@@ -679,7 +705,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
-      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+      <a href="#tab-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
         <svg viewBox="0 0 64 64" class="w-8 h-8 rounded-full border border-secondary bg-surface-container-high shrink-0" role="img" aria-label="Bhim Predictors logo">
           <rect width="64" height="64" rx="32" fill="#0D1322"/>
           <path d="M32 8L50 15V31C50 43 41.5 51.5 32 56C22.5 51.5 14 43 14 31V15L32 8Z" fill="#191F2F" stroke="#FFB95F" stroke-width="2.5"/>
@@ -722,19 +748,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Bottom Navigation Bar -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
-      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
         <span class="font-label text-label-sm">Matches</span>
       </a>
-      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
         <span class="font-label text-label-sm">Standings</span>
       </a>
-      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+      <a href="#tab-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
         <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">groups</span>
         <span class="font-label text-label-sm">Players</span>
       </a>
-      <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
         <span class="font-label text-label-sm">Admin</span>
       </a>
@@ -749,7 +775,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
-      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+      <a href="#tab-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
         <svg viewBox="0 0 64 64" class="w-8 h-8 rounded-full border border-secondary bg-surface-container-high shrink-0" role="img" aria-label="Bhim Predictors logo">
           <rect width="64" height="64" rx="32" fill="#0D1322"/>
           <path d="M32 8L50 15V31C50 43 41.5 51.5 32 56C22.5 51.5 14 43 14 31V15L32 8Z" fill="#191F2F" stroke="#FFB95F" stroke-width="2.5"/>
@@ -768,7 +794,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Contextual Back Row -->
       <div class="flex items-center justify-between">
-        <a href="#screen-players" data-nav="screen-players" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-score-flash ease-score-flash">
+        <a href="#tab-players" data-nav="screen-players" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-score-flash ease-score-flash">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
           <span class="font-label text-label-lg">All Players</span>
         </a>
@@ -843,19 +869,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Bottom Navigation Bar -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
-      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
         <span class="font-label text-label-sm">Matches</span>
       </a>
-      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
         <span class="font-label text-label-sm">Standings</span>
       </a>
-      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+      <a href="#tab-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
         <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">groups</span>
         <span class="font-label text-label-sm">Players</span>
       </a>
-      <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
         <span class="font-label text-label-sm">Admin</span>
       </a>
@@ -870,7 +896,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
-      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+      <a href="#tab-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
         <svg viewBox="0 0 64 64" class="w-8 h-8 rounded-full border border-secondary bg-surface-container-high shrink-0" role="img" aria-label="Bhim Predictors logo">
           <rect width="64" height="64" rx="32" fill="#0D1322"/>
           <path d="M32 8L50 15V31C50 43 41.5 51.5 32 56C22.5 51.5 14 43 14 31V15L32 8Z" fill="#191F2F" stroke="#FFB95F" stroke-width="2.5"/>
@@ -927,19 +953,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Bottom Navigation Bar -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
-      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
         <span class="font-label text-label-sm">Matches</span>
       </a>
-      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
         <span class="font-label text-label-sm">Standings</span>
       </a>
-      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
         <span class="font-label text-label-sm">Players</span>
       </a>
-      <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+      <a href="#tab-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
         <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">admin_panel_settings</span>
         <span class="font-label text-label-sm">Admin</span>
       </a>
@@ -954,7 +980,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Top App Bar -->
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
-      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+      <a href="#tab-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
         <svg viewBox="0 0 64 64" class="w-8 h-8 rounded-full border border-secondary bg-surface-container-high shrink-0" role="img" aria-label="Bhim Predictors logo">
           <rect width="64" height="64" rx="32" fill="#0D1322"/>
           <path d="M32 8L50 15V31C50 43 41.5 51.5 32 56C22.5 51.5 14 43 14 31V15L32 8Z" fill="#191F2F" stroke="#FFB95F" stroke-width="2.5"/>
@@ -1469,19 +1495,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Bottom Navigation Bar -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
-      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
         <span class="font-label text-label-sm">Matches</span>
       </a>
-      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
         <span class="font-label text-label-sm">Standings</span>
       </a>
-      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+      <a href="#tab-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
         <span class="font-label text-label-sm">Players</span>
       </a>
-      <a href="#screen-admin_dashboard" data-nav="screen-admin_dashboard" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+      <a href="#tab-admin_dashboard" data-nav="screen-admin_dashboard" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
         <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">admin_panel_settings</span>
         <span class="font-label text-label-sm">Admin</span>
       </a>
@@ -1489,6 +1515,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 </div>
+
+<!-- ==================== PRE-MODULE INSTANT TAB RESTORE (NO FLICKER ON REFRESH) ==================== -->
+<script>
+  (function () {
+    try {
+      var validScreens = {
+        'screen-welcome': true,
+        'screen-matches': true,
+        'screen-standings': true,
+        'screen-players': true,
+        'screen-profile': true,
+        'screen-admin_login': true,
+        'screen-admin_dashboard': true
+      };
+      var hash = String(window.location.hash || '').trim().toLowerCase().replace(/^#/, '');
+      var target = null;
+      if (hash.indexOf('tab-') === 0) {
+        var c1 = 'screen-' + hash.slice(4);
+        if (validScreens[c1]) target = c1;
+      } else if (hash.indexOf('screen-') === 0) {
+        if (validScreens[hash]) target = hash;
+      }
+      if (!target) {
+        var saved = window.sessionStorage.getItem('bhim_active_tab_v1');
+        if (saved && validScreens[saved]) target = saved;
+      }
+      if (target && target !== 'screen-welcome') {
+        var displayTarget = target === 'screen-admin_dashboard' ? 'screen-admin_login' : target;
+        var screens = document.querySelectorAll('.app-screen');
+        for (var i = 0; i < screens.length; i++) {
+          screens[i].classList.add('hidden');
+        }
+        var el = document.getElementById(displayTarget);
+        if (el) el.classList.remove('hidden');
+      }
+    } catch (_err) {}
+  })();
+</script>
 
 <!-- ==================== FIREBASE V10+ MODULAR APP LOGIC ==================== -->
 <script type="module">
@@ -1590,9 +1654,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   // ---------- Application State ----------
   const state = {
     currentUser: null,
+    authResolved: false,
+    intendedAdminScreen: '',
     currentScreen: 'screen-welcome',
     activeMatchFilter: 'all',
     activeRoleFilter: 'all',
+    activeStandingsTab: 'points',
     selectedPlayerId: '',
     tournamentInfo: { ...EMPTY_TOURNAMENT_INFO },
     liveMatch: { ...EMPTY_LIVE_MATCH },
@@ -1601,7 +1668,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     players: [],
     scoreHistory: [],
     uploadedPlayerPhoto: '',
-    pendingFreshReset: false
+    pendingFreshReset: false,
+    navStack: [],
+    exitArmedUntil: 0,
+    exitToastTimer: null,
+    allowExit: false
   };
 
   function saveLocalCache() {
@@ -1722,20 +1793,186 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
   }
 
-  // ---------- Navigation ----------
-  function showScreen(screenId) {
-    if (screenId === 'screen-admin_dashboard' && !auth.currentUser) {
-      screenId = 'screen-admin_login';
+  // ---------- Tab Persistence, History Stack & Double-Back Navigation ----------
+  const TAB_STORAGE_KEY = 'bhim_active_tab_v1';
+  const PLAYER_STORAGE_KEY = 'bhim_selected_player_v1';
+  const STANDINGS_TAB_STORAGE_KEY = 'bhim_standings_tab_v1';
+  const NAV_STACK_STORAGE_KEY = 'bhim_nav_stack_v1';
+
+  const SCREEN_TO_HASH = {
+    'screen-welcome': '#tab-welcome',
+    'screen-matches': '#tab-matches',
+    'screen-standings': '#tab-standings',
+    'screen-players': '#tab-players',
+    'screen-profile': '#tab-profile',
+    'screen-admin_login': '#tab-admin_login',
+    'screen-admin_dashboard': '#tab-admin_dashboard'
+  };
+
+  function screenToHash(screenId) {
+    return SCREEN_TO_HASH[screenId] || '#tab-welcome';
+  }
+
+  function parseHashToScreen(hashStr) {
+    const clean = String(hashStr || '').trim().toLowerCase().replace(/^#/, '');
+    if (!clean) return null;
+    if (clean.startsWith('tab-')) {
+      const candidate = `screen-${clean.slice(4)}`;
+      return SCREEN_TO_HASH[candidate] ? candidate : null;
     }
-    if (screenId === 'screen-admin_login' && auth.currentUser) {
-      screenId = 'screen-admin_dashboard';
+    if (clean.startsWith('screen-')) {
+      return SCREEN_TO_HASH[clean] ? clean : null;
     }
-    state.currentScreen = screenId;
+    return null;
+  }
+
+  function saveNavState() {
+    try {
+      sessionStorage.setItem(TAB_STORAGE_KEY, state.currentScreen);
+      sessionStorage.setItem(PLAYER_STORAGE_KEY, state.selectedPlayerId || '');
+      sessionStorage.setItem(STANDINGS_TAB_STORAGE_KEY, state.activeStandingsTab || 'points');
+      sessionStorage.setItem(NAV_STACK_STORAGE_KEY, JSON.stringify(state.navStack.slice(-40)));
+    } catch (_err) {
+      // Ignore storage quota / privacy mode errors
+    }
+  }
+
+  const exitConfirmModal = document.getElementById('exit-confirm-modal');
+  const exitCancelBtn = document.getElementById('exit-cancel-btn');
+  const exitConfirmBtn = document.getElementById('exit-confirm-btn');
+  const backExitToast = document.getElementById('back-exit-toast');
+
+  function resetExitPrompt() {
+    state.exitArmedUntil = 0;
+    if (state.exitToastTimer) {
+      clearTimeout(state.exitToastTimer);
+      state.exitToastTimer = null;
+    }
+    if (backExitToast) backExitToast.classList.add('hidden');
+  }
+
+  function showBackExitToast() {
+    if (!backExitToast) return;
+    backExitToast.classList.remove('hidden');
+    if (state.exitToastTimer) clearTimeout(state.exitToastTimer);
+    state.exitToastTimer = setTimeout(() => {
+      state.exitArmedUntil = 0;
+      backExitToast.classList.add('hidden');
+      state.exitToastTimer = null;
+    }, 2800);
+  }
+
+  function openExitConfirmModal() {
+    if (exitConfirmModal) exitConfirmModal.classList.remove('hidden');
+  }
+
+  function closeExitConfirmModal() {
+    if (exitConfirmModal) exitConfirmModal.classList.add('hidden');
+  }
+
+  if (exitCancelBtn) {
+    exitCancelBtn.addEventListener('click', () => {
+      resetExitPrompt();
+      closeExitConfirmModal();
+    });
+  }
+
+  if (exitConfirmModal) {
+    exitConfirmModal.addEventListener('click', (e) => {
+      if (e.target === exitConfirmModal) {
+        resetExitPrompt();
+        closeExitConfirmModal();
+      }
+    });
+  }
+
+  if (exitConfirmBtn) {
+    exitConfirmBtn.addEventListener('click', () => {
+      resetExitPrompt();
+      closeExitConfirmModal();
+      state.allowExit = true;
+      const stepsBack = Math.min(Math.max(1, history.length - 1), 2);
+      if (history.length > 2) {
+        history.go(-stepsBack);
+      } else {
+        try { window.close(); } catch (_err) {}
+        if (history.length > 1) {
+          history.go(-1);
+        }
+      }
+      setTimeout(() => {
+        state.allowExit = false;
+      }, 600);
+    });
+  }
+
+  function closeTransientModals() {
+    const lb = document.getElementById('photo-lightbox-modal');
+    if (lb) lb.classList.add('hidden');
+    const fm = document.getElementById('fresh-confirm-modal');
+    if (fm) fm.classList.add('hidden');
+    const im = document.getElementById('pwa-ios-modal');
+    if (im) im.classList.add('hidden');
+    closeExitConfirmModal();
+  }
+
+  function showScreen(screenId, opts = {}) {
+    let resolvedId = SCREEN_TO_HASH[screenId] ? screenId : 'screen-welcome';
+    let deferAdminPersist = false;
+
+    if (!state.authResolved && resolvedId === 'screen-admin_dashboard' && !auth.currentUser) {
+      state.intendedAdminScreen = 'screen-admin_dashboard';
+      resolvedId = 'screen-admin_login';
+      deferAdminPersist = true;
+    } else if (state.authResolved) {
+      if (resolvedId === 'screen-admin_dashboard' && !auth.currentUser) {
+        resolvedId = 'screen-admin_login';
+      } else if (resolvedId === 'screen-admin_login' && auth.currentUser) {
+        resolvedId = 'screen-admin_dashboard';
+      }
+    }
+
+    state.currentScreen = resolvedId;
     document.querySelectorAll('.app-screen').forEach(el => el.classList.add('hidden'));
-    const target = document.getElementById(screenId);
+    const target = document.getElementById(resolvedId);
     if (target) {
       target.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: opts.instant ? 'auto' : 'smooth' });
+    }
+
+    if (!opts.keepModals) {
+      closeTransientModals();
+    }
+    resetExitPrompt();
+
+    const entry = {
+      screenId: resolvedId,
+      playerId: state.selectedPlayerId || '',
+      standingsTab: state.activeStandingsTab || 'points'
+    };
+
+    if (!opts.skipHistoryPush) {
+      const top = state.navStack[state.navStack.length - 1];
+      const sameTop = top && top.screenId === entry.screenId && (entry.screenId !== 'screen-profile' || top.playerId === entry.playerId);
+      if (sameTop) {
+        state.navStack[state.navStack.length - 1] = entry;
+        history.replaceState({ bhimTab: true, stackIdx: state.navStack.length - 1, ...entry }, '', screenToHash(entry.screenId));
+      } else if (opts.replace) {
+        if (!state.navStack.length) {
+          state.navStack.push(entry);
+        } else {
+          state.navStack[state.navStack.length - 1] = entry;
+        }
+        history.replaceState({ bhimTab: true, stackIdx: state.navStack.length - 1, ...entry }, '', screenToHash(entry.screenId));
+      } else {
+        state.navStack.push(entry);
+        if (state.navStack.length > 40) state.navStack = state.navStack.slice(-40);
+        history.pushState({ bhimTab: true, stackIdx: state.navStack.length - 1, ...entry }, '', screenToHash(entry.screenId));
+      }
+    }
+
+    if (!opts.skipPersist && !deferAdminPersist) {
+      saveNavState();
     }
   }
   window.showScreen = showScreen;
@@ -2127,31 +2364,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   }
 
   // Segmented Tabs on Standings
-  (function () {
-    const tabPoints = document.getElementById('tab-points');
-    const tabTeams = document.getElementById('tab-teams');
-    const panelPoints = document.getElementById('panel-points');
-    const panelTeams = document.getElementById('panel-teams');
+  const tabPoints = document.getElementById('tab-points');
+  const tabTeams = document.getElementById('tab-teams');
+  const panelPoints = document.getElementById('panel-points');
+  const panelTeams = document.getElementById('panel-teams');
 
-    function activate(showPoints) {
-      tabPoints.setAttribute('aria-selected', showPoints ? 'true' : 'false');
-      tabTeams.setAttribute('aria-selected', showPoints ? 'false' : 'true');
-      tabPoints.className = showPoints
-        ? 'py-gutter-sm rounded bg-primary text-on-primary font-label transition-colors duration-tab-switch ease-tab-switch'
-        : 'py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label transition-colors duration-tab-switch ease-tab-switch';
-      tabTeams.className = !showPoints
-        ? 'py-gutter-sm rounded bg-primary text-on-primary font-label transition-colors duration-tab-switch ease-tab-switch'
-        : 'py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label transition-colors duration-tab-switch ease-tab-switch';
+  function applyStandingsTab(showPoints, persist = true) {
+    state.activeStandingsTab = showPoints ? 'points' : 'teams';
+    if (!tabPoints || !tabTeams || !panelPoints || !panelTeams) return;
+    tabPoints.setAttribute('aria-selected', showPoints ? 'true' : 'false');
+    tabTeams.setAttribute('aria-selected', showPoints ? 'false' : 'true');
+    tabPoints.className = showPoints
+      ? 'py-gutter-sm rounded bg-primary text-on-primary font-label transition-colors duration-tab-switch ease-tab-switch'
+      : 'py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label transition-colors duration-tab-switch ease-tab-switch';
+    tabTeams.className = !showPoints
+      ? 'py-gutter-sm rounded bg-primary text-on-primary font-label transition-colors duration-tab-switch ease-tab-switch'
+      : 'py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label transition-colors duration-tab-switch ease-tab-switch';
 
-      panelPoints.classList.toggle('hidden', !showPoints);
-      panelPoints.classList.toggle('flex', showPoints);
-      panelTeams.classList.toggle('hidden', showPoints);
-      panelTeams.classList.toggle('flex', !showPoints);
+    panelPoints.classList.toggle('hidden', !showPoints);
+    panelPoints.classList.toggle('flex', showPoints);
+    panelTeams.classList.toggle('hidden', showPoints);
+    panelTeams.classList.toggle('flex', !showPoints);
+
+    if (persist) {
+      saveNavState();
+      if (history.state && history.state.bhimTab) {
+        history.replaceState({ ...history.state, standingsTab: state.activeStandingsTab }, '', window.location.hash || screenToHash(state.currentScreen));
+      }
     }
+  }
 
-    tabPoints.addEventListener('click', () => activate(true));
-    tabTeams.addEventListener('click', () => activate(false));
-  })();
+  if (tabPoints && tabTeams) {
+    tabPoints.addEventListener('click', () => applyStandingsTab(true, true));
+    tabTeams.addEventListener('click', () => applyStandingsTab(false, true));
+  }
 
   // ---------- Render: Players Directory & Profile ----------
   function renderPlayersScreen() {
@@ -2176,7 +2422,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const summaryText = `${p.team || 'Squad'} · ${p.runs ?? 0} Runs · ${p.wickets ?? 0} Wkts`;
 
       return `
-        <a href="#screen-profile" data-player-id="${escapeHtml(p.id)}" data-name="${escapeHtml((p.name + ' ' + (p.team || '')).toLowerCase())}" data-role="${escapeHtml(p.role)}" class="player-card flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-score-flash ease-score-flash">
+        <a href="#tab-profile" data-player-id="${escapeHtml(p.id)}" data-name="${escapeHtml((p.name + ' ' + (p.team || '')).toLowerCase())}" data-role="${escapeHtml(p.role)}" class="player-card flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-score-flash ease-score-flash">
           <div class="flex items-center gap-gutter-md">
             <div class="relative shrink-0">
               <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}" data-photo-zoom="1" data-photo-name="${escapeHtml(p.name)}" data-photo-meta="${escapeHtml((p.team || 'Squad') + ' · ' + (p.role || 'Player') + ' · #' + (p.jersey || '00'))}" title="Tap photo to enlarge" class="w-12 h-12 rounded-full object-cover border ${borderColor} cursor-zoom-in hover:scale-105 transition-transform">
@@ -2296,8 +2542,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
-      closePhotoLightbox();
+    if (e.key === 'Escape') {
+      if (lightboxModal && !lightboxModal.classList.contains('hidden')) {
+        closePhotoLightbox();
+      }
+      if (exitConfirmModal && !exitConfirmModal.classList.contains('hidden')) {
+        resetExitPrompt();
+        closeExitConfirmModal();
+      }
     }
   });
 
@@ -2633,7 +2885,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   document.getElementById('admin-signout-btn').addEventListener('click', async () => {
     try {
       await signOut(auth);
-      showScreen('screen-admin_login');
+      showScreen('screen-admin_login', { replace: true });
     } catch (err) {
       showToast('Sign out failed', true);
     }
@@ -2641,16 +2893,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   onAuthStateChanged(auth, (user) => {
     state.currentUser = user;
+    const isFirstResolution = !state.authResolved;
+    state.authResolved = true;
     const emailLabel = document.getElementById('admin-user-email');
     document.querySelectorAll('.admin-nav-link').forEach(link => {
       link.setAttribute('data-nav', user ? 'screen-admin_dashboard' : 'screen-admin_login');
-      link.setAttribute('href', user ? '#screen-admin_dashboard' : '#screen-admin_login');
+      link.setAttribute('href', user ? '#tab-admin_dashboard' : '#tab-admin_login');
     });
 
     if (user) {
       if (emailLabel) emailLabel.textContent = `Signed in: ${user.email}`;
-      if (state.currentScreen === 'screen-admin_login') {
-        showScreen('screen-admin_dashboard');
+      if (state.intendedAdminScreen === 'screen-admin_dashboard' || state.currentScreen === 'screen-admin_login') {
+        state.intendedAdminScreen = '';
+        showScreen('screen-admin_dashboard', { replace: true, instant: isFirstResolution });
       }
       if (state.pendingFreshReset) {
         state.pendingFreshReset = false;
@@ -2659,8 +2914,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Live Synced');
     } else {
       if (emailLabel) emailLabel.textContent = 'Full tournament management';
-      if (state.currentScreen === 'screen-admin_dashboard') {
-        showScreen('screen-admin_login');
+      if (state.intendedAdminScreen === 'screen-admin_dashboard' || state.currentScreen === 'screen-admin_dashboard') {
+        state.intendedAdminScreen = '';
+        showScreen('screen-admin_login', { replace: true, instant: isFirstResolution });
       }
     }
   });
@@ -3286,8 +3542,151 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   });
 
+  // ---------- History Initialization & Back-Button Navigation ----------
+  function initHistoryAndTabPersistence() {
+    let initialScreen = parseHashToScreen(window.location.hash);
+    if (!initialScreen) {
+      try {
+        const savedTab = sessionStorage.getItem(TAB_STORAGE_KEY);
+        if (savedTab && SCREEN_TO_HASH[savedTab]) initialScreen = savedTab;
+      } catch (_err) {}
+    }
+    if (!initialScreen) initialScreen = 'screen-welcome';
+
+    try {
+      state.selectedPlayerId = sessionStorage.getItem(PLAYER_STORAGE_KEY) || '';
+      state.activeStandingsTab = sessionStorage.getItem(STANDINGS_TAB_STORAGE_KEY) === 'teams' ? 'teams' : 'points';
+      const savedStackRaw = sessionStorage.getItem(NAV_STACK_STORAGE_KEY);
+      if (savedStackRaw) {
+        const parsedStack = JSON.parse(savedStackRaw);
+        if (Array.isArray(parsedStack)) {
+          state.navStack = parsedStack.filter(item => item && SCREEN_TO_HASH[item.screenId]).slice(-40);
+        }
+      }
+    } catch (_err) {}
+
+    const initialEntry = {
+      screenId: initialScreen,
+      playerId: state.selectedPlayerId || '',
+      standingsTab: state.activeStandingsTab || 'points'
+    };
+
+    if (!state.navStack.length) {
+      state.navStack = [initialEntry];
+    } else {
+      const last = state.navStack[state.navStack.length - 1];
+      if (!last || last.screenId !== initialScreen) {
+        state.navStack.push(initialEntry);
+      }
+    }
+
+    if (history.state && history.state.bhimTab) {
+      history.replaceState({
+        ...history.state,
+        screenId: initialScreen,
+        playerId: state.selectedPlayerId || '',
+        standingsTab: state.activeStandingsTab || 'points'
+      }, '', screenToHash(initialScreen));
+    } else {
+      history.replaceState({ bhimSentinel: true, screenId: initialScreen }, '', screenToHash(initialScreen));
+      history.pushState({
+        bhimTab: true,
+        stackIdx: Math.max(0, state.navStack.length - 1),
+        ...initialEntry
+      }, '', screenToHash(initialScreen));
+    }
+
+    applyStandingsTab(state.activeStandingsTab === 'points', false);
+    showScreen(initialScreen, {
+      skipHistoryPush: true,
+      skipPersist: initialScreen === 'screen-admin_dashboard' && !auth.currentUser,
+      instant: true
+    });
+  }
+
+  window.addEventListener('popstate', (e) => {
+    if (state.allowExit) return;
+
+    const st = e.state;
+    if (st && st.bhimTab) {
+      resetExitPrompt();
+      closeExitConfirmModal();
+      if (typeof st.stackIdx === 'number' && st.stackIdx >= 0 && st.stackIdx < state.navStack.length) {
+        state.navStack = state.navStack.slice(0, st.stackIdx + 1);
+      }
+      if (st.playerId !== undefined) {
+        state.selectedPlayerId = st.playerId || '';
+        if (st.screenId === 'screen-profile') {
+          renderProfileScreen(state.selectedPlayerId);
+        }
+      }
+      if (st.standingsTab) {
+        state.activeStandingsTab = st.standingsTab === 'teams' ? 'teams' : 'points';
+        applyStandingsTab(state.activeStandingsTab === 'points', false);
+      }
+      showScreen(st.screenId || 'screen-welcome', { skipHistoryPush: true, instant: true });
+      saveNavState();
+      return;
+    }
+
+    if (!st) {
+      const hashScreen = parseHashToScreen(window.location.hash);
+      if (hashScreen && hashScreen !== state.currentScreen) {
+        resetExitPrompt();
+        closeExitConfirmModal();
+        showScreen(hashScreen, { replace: true, instant: true });
+        return;
+      }
+    }
+
+    // Fallback internal stack pop if any previous tab remains before exiting
+    if (state.navStack.length > 1) {
+      state.navStack.pop();
+      const prev = state.navStack[state.navStack.length - 1];
+      if (prev.playerId !== undefined) {
+        state.selectedPlayerId = prev.playerId || '';
+        if (prev.screenId === 'screen-profile') {
+          renderProfileScreen(state.selectedPlayerId);
+        }
+      }
+      if (prev.standingsTab) {
+        state.activeStandingsTab = prev.standingsTab === 'teams' ? 'teams' : 'points';
+        applyStandingsTab(state.activeStandingsTab === 'points', false);
+      }
+      history.pushState({
+        bhimTab: true,
+        stackIdx: state.navStack.length - 1,
+        screenId: prev.screenId,
+        playerId: state.selectedPlayerId,
+        standingsTab: state.activeStandingsTab
+      }, '', screenToHash(prev.screenId));
+      showScreen(prev.screenId, { skipHistoryPush: true, instant: true });
+      saveNavState();
+      return;
+    }
+
+    // Root / start state: re-push tab guard entry and run double-back exit confirmation
+    history.pushState({
+      bhimTab: true,
+      stackIdx: 0,
+      screenId: state.currentScreen,
+      playerId: state.selectedPlayerId,
+      standingsTab: state.activeStandingsTab
+    }, '', screenToHash(state.currentScreen));
+
+    const now = Date.now();
+    if (state.exitArmedUntil > now) {
+      resetExitPrompt();
+      openExitConfirmModal();
+    } else {
+      state.exitArmedUntil = now + 3000;
+      showBackExitToast();
+    }
+  });
+
   // ---------- Initial Boot ----------
   loadLocalCache();
+  initHistoryAndTabPersistence();
   renderTournamentInfo();
   renderMatchesScreen();
   renderStandingsScreen();
