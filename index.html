@@ -189,23 +189,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </radialGradient>
     </defs>
 
-    <!-- Twilight Stadium Sky & Floodlight Glows -->
     <rect width="1200" height="1600" fill="url(#stadiumSky)"/>
     <rect width="1200" height="1600" fill="url(#floodBeamL)"/>
     <rect width="1200" height="1600" fill="url(#floodBeamR)"/>
 
-    <!-- Stadium Upper Bowl / Stands & Canopy Roof -->
     <path d="M0 470 Q600 255 1200 470 L1200 660 L0 660 Z" fill="#182238"/>
     <path d="M0 470 Q600 265 1200 470 L1200 500 Q600 295 0 500 Z" fill="#23314F" stroke="#4EDEA3" stroke-opacity="0.35" stroke-width="2"/>
     <path d="M0 530 Q600 335 1200 530 L1200 650 L0 650 Z" fill="#1F2B44"/>
-    <!-- Crowd Tiers / Colourful Stadium Lights -->
     <path d="M30 565 Q600 375 1170 565" fill="none" stroke="#FFB95F" stroke-width="3" stroke-dasharray="4 14" opacity="0.65"/>
     <path d="M20 595 Q600 405 1180 595" fill="none" stroke="#4EDEA3" stroke-width="3" stroke-dasharray="3 12" opacity="0.60"/>
     <path d="M10 622 Q600 432 1190 622" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="3 16" opacity="0.50"/>
 
-    <!-- Stadium Floodlight Towers -->
     <g>
-      <!-- Left Tower -->
       <rect x="148" y="185" width="14" height="230" fill="#2A354D"/>
       <rect x="112" y="140" width="86" height="48" rx="8" fill="#1B2438" stroke="#4EDEA3" stroke-width="2.5"/>
       <circle cx="132" cy="156" r="6" fill="#DDE2F8"/>
@@ -215,7 +210,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <circle cx="155" cy="173" r="6" fill="#DDE2F8"/>
       <circle cx="178" cy="173" r="6" fill="#4EDEA3"/>
       <polygon points="155,188 0,720 470,690" fill="#4EDEA3" opacity="0.09"/>
-      <!-- Right Tower -->
       <rect x="1038" y="185" width="14" height="230" fill="#2A354D"/>
       <rect x="1002" y="140" width="86" height="48" rx="8" fill="#1B2438" stroke="#FFB95F" stroke-width="2.5"/>
       <circle cx="1022" cy="156" r="6" fill="#DDE2F8"/>
@@ -227,7 +221,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <polygon points="1045,188 1200,720 730,690" fill="#FFB95F" opacity="0.09"/>
     </g>
 
-    <!-- Lush Emerald Green Outfield & Mowing Stripes -->
     <path d="M0 630 Q600 500 1200 630 L1200 1600 L0 1600 Z" fill="url(#stadiumTurf)"/>
     <g opacity="0.22" fill="#063020">
       <path d="M0 695 Q600 585 1200 695 L1200 765 Q600 655 0 765 Z"/>
@@ -237,22 +230,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </g>
     <rect width="1200" height="1600" fill="url(#centerSpot)"/>
 
-    <!-- Advertising Boards Perimeter -->
     <path d="M0 632 Q600 504 1200 632" fill="none" stroke="#4EDEA3" stroke-width="6" opacity="0.7"/>
     <path d="M0 638 Q600 510 1200 638" fill="none" stroke="#FFB95F" stroke-width="3" opacity="0.65"/>
 
-    <!-- Boundary Rope & 30-Yard Oval -->
     <ellipse cx="600" cy="1080" rx="540" ry="430" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.45"/>
     <ellipse cx="600" cy="1065" rx="330" ry="255" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="12 12" stroke-opacity="0.35"/>
 
-    <!-- Center Cricket Pitch Strip & Creases -->
     <polygon points="535,790 665,790 735,1340 465,1340" fill="url(#pitchClay)" opacity="0.82"/>
     <line x1="510" y1="842" x2="690" y2="842" stroke="#FFFFFF" stroke-width="3" opacity="0.8"/>
     <line x1="480" y1="1265" x2="720" y2="1265" stroke="#FFFFFF" stroke-width="3.5" opacity="0.85"/>
     <line x1="528" y1="790" x2="498" y2="910" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
     <line x1="672" y1="790" x2="702" y2="910" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
 
-    <!-- Far & Near Stumps -->
     <g stroke="#FFB95F" stroke-width="4.5" stroke-linecap="round">
       <line x1="585" y1="756" x2="585" y2="808"/>
       <line x1="600" y1="756" x2="600" y2="808"/>
@@ -267,14 +256,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </g>
     <line x1="574" y1="1203" x2="626" y2="1203" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round"/>
 
-    <!-- Red Stitched Cricket Ball Accent -->
     <g transform="translate(885 1130)" opacity="0.85">
       <circle cx="0" cy="0" r="34" fill="#B91C1C" stroke="#FCA5A5" stroke-width="2.5"/>
       <path d="M-21 -21 Q0 0 21 21" fill="none" stroke="#FDE68A" stroke-width="2.5" stroke-dasharray="4 3"/>
       <circle cx="-11" cy="-12" r="7" fill="#FEE2E2" opacity="0.35"/>
     </g>
   </svg>
-  <!-- Subtle Dark Contrast Scrim for Crisp Text & Cards Readability -->
   <div class="absolute inset-0 bg-gradient-to-b from-[#080E1D]/65 via-[#0D1322]/45 to-[#080E1D]/72"></div>
 </div>
 
@@ -296,25 +283,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 </div>
 
-<!-- ==================== CONFIRMATION MODAL (RESET / FRESH TOURNAMENT) ==================== -->
+<!-- ==================== CONFIRMATION MODAL (RESET / FRESH TOURNAMENT - ADMIN ONLY) ==================== -->
 <div id="fresh-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-page-margin" role="dialog" aria-modal="true" aria-labelledby="fresh-modal-title">
   <div class="w-full max-w-sm rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md shadow-2xl">
     <div class="flex items-center gap-gutter-sm text-secondary">
       <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">restart_alt</span>
-      <h2 id="fresh-modal-title" class="font-headline text-headline-md text-on-surface">Start Fresh Tournament?</h2>
+      <h2 id="fresh-modal-title" class="font-headline text-headline-md text-on-surface">Reset All Tournament Data?</h2>
     </div>
     <p id="fresh-modal-desc" class="font-body text-body-md text-on-surface-variant">
-      This will clear all existing teams, fixtures, match results, live score, and players so you can start a brand-new tournament from scratch.
+      Warning: This will permanently delete all saved teams, fixtures, match results, live score, and players. Are you sure?
     </p>
     <div id="fresh-modal-auth-note" class="hidden p-gutter-md rounded-md bg-surface-container-high border border-secondary text-secondary font-body text-body-sm">
-      Admin login is required to reset the tournament database. Sign in to reset and begin configuring your new tournament.
+      Admin login is required to reset the tournament database.
     </div>
     <div class="flex items-center gap-gutter-sm pt-gutter-xs">
       <button id="fresh-cancel-btn" type="button" class="flex-1 py-gutter-sm rounded-md bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md hover:text-on-surface">
         Cancel
       </button>
-      <button id="fresh-confirm-btn" type="button" class="flex-1 py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-score-flash ease-score-flash">
-        Start Fresh
+      <button id="fresh-confirm-btn" type="button" class="flex-1 py-gutter-sm rounded-md bg-error-container text-on-error-container border border-error font-label text-label-md hover:opacity-90 transition-opacity">
+        Yes, Reset All
       </button>
     </div>
   </div>
@@ -483,20 +470,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
 
-    <!-- Bottom Action Dock -->
+    <!-- Bottom Action Dock (Start Fresh hidden from public so saved data is never wiped accidentally) -->
     <footer class="bg-surface-container-low border-t border-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-sm shrink-0">
       <a href="#tab-matches" data-nav="screen-matches" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-score-flash ease-score-flash">
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sports_cricket</span>
         <span class="font-title text-title-md">Enter Tournament</span>
       </a>
-      <div class="grid grid-cols-2 gap-gutter-sm">
-        <button id="welcome-start-fresh-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md border border-secondary bg-surface-container text-secondary hover:bg-secondary hover:text-on-secondary transition-colors duration-score-flash ease-score-flash">
+      <div id="welcome-secondary-actions" class="grid grid-cols-1 gap-gutter-sm">
+        <button id="welcome-start-fresh-btn" type="button" class="hidden inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md border border-secondary bg-surface-container text-secondary hover:bg-secondary hover:text-on-secondary transition-colors duration-score-flash ease-score-flash">
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
-          <span class="font-label text-label-md">Start Fresh</span>
+          <span class="font-label text-label-md">Reset Data</span>
         </button>
-        <a href="#tab-admin_login" data-nav="screen-admin_login" class="admin-nav-link inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md border border-outline-variant bg-surface-container text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-score-flash ease-score-flash">
+        <a href="#tab-admin_login" data-nav="screen-admin_login" class="admin-nav-link w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-md border border-outline-variant bg-surface-container text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-score-flash ease-score-flash">
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
-          <span class="font-label text-label-md">Admin Login</span>
+          <span id="welcome-admin-btn-label" class="font-label text-label-md">Admin Login</span>
         </a>
       </div>
       <button id="pwa-install-btn" type="button" class="hidden w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-md rounded-md border border-primary/60 bg-surface-container text-primary hover:bg-primary hover:text-on-primary transition-colors duration-score-flash ease-score-flash">
@@ -575,10 +562,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </button>
       </nav>
 
-      <!-- Highlighted Live Match Card (Synced Real-Time from Firestore) -->
+      <!-- Highlighted Live Match Card -->
       <div id="live-match-container"></div>
 
-      <!-- Upcoming & Results Section (Synced Real-Time from Firestore) -->
+      <!-- Upcoming & Results Section -->
       <section class="flex flex-col gap-gutter-md">
         <h2 class="font-headline text-headline-md text-on-surface">Fixtures &amp; Results</h2>
         <div id="fixtures-results-list" class="flex flex-col gap-gutter-md"></div>
@@ -741,7 +728,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button data-role="Bowler" aria-pressed="false" type="button" class="role-chip px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md shrink-0">Bowler</button>
       </nav>
 
-      <!-- Player Cards List (Synced Real-Time from Firestore) -->
+      <!-- Player Cards List -->
       <section id="players-list" class="flex flex-col gap-gutter-md" aria-label="Players list"></section>
 
     </main>
@@ -992,7 +979,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex items-center gap-gutter-sm">
         <button id="admin-reset-fresh-btn" type="button" title="Reset All Tournament Data" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-secondary font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors">
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
-          <span>Reset</span>
+          <span>Reset All</span>
         </button>
         <button id="admin-signout-btn" type="button" title="Sign Out" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container border border-error font-label text-label-sm hover:opacity-90">
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
@@ -1012,7 +999,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <span id="save-toast" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0">
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
-          <span>Live Synced</span>
+          <span>Data Saved</span>
         </span>
       </div>
 
@@ -1589,9 +1576,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  const LOCAL_CACHE_KEY = 'bhim_predictors_fresh_v3';
+  // Persistent local storage key (never wiped on page refresh)
+  const LOCAL_CACHE_KEY = 'bhim_predictors_persistent_data_v1';
 
-  // Clean Empty Initial Defaults (Zero Fake/Old Sample Data)
   const EMPTY_TOURNAMENT_INFO = {
     name: 'Bhim Predictors',
     season: 'NEW SEASON',
@@ -1682,16 +1669,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         liveMatch: state.liveMatch,
         matches: state.matches,
         teams: state.teams,
-        players: state.players
+        players: state.players,
+        updatedAt: Date.now()
       }));
     } catch (e) {
-      // Ignore storage quota errors
+      console.warn('Local cache save warning:', e);
     }
   }
 
   function loadLocalCache() {
     try {
-      const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+      // Migrate old cache key if present so no previous data is lost
+      const raw = localStorage.getItem(LOCAL_CACHE_KEY) || localStorage.getItem('bhim_predictors_fresh_v3');
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (parsed.tournamentInfo) state.tournamentInfo = { ...EMPTY_TOURNAMENT_INFO, ...parsed.tournamentInfo };
@@ -1699,8 +1688,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (Array.isArray(parsed.matches)) state.matches = parsed.matches;
       if (Array.isArray(parsed.teams)) state.teams = parsed.teams;
       if (Array.isArray(parsed.players)) state.players = parsed.players;
+      saveLocalCache();
     } catch (e) {
-      // Ignore invalid cache
+      console.warn('Local cache load warning:', e);
     }
   }
 
@@ -1754,7 +1744,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     return true;
   }
 
-  // ---------- Image Compression Helper for Player Photo Upload (High Sharpness) ----------
+  // ---------- Image Compression Helper ----------
   function compressImageFile(file, maxSize = 800, quality = 0.92) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -1782,7 +1772,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           };
 
           let output = drawScaled(maxSize, quality);
-          // Keep payload safely inside Firestore 1MB document limit without sacrificing clarity
           if (output.length > 720000) output = drawScaled(maxSize, 0.85);
           if (output.length > 720000) output = drawScaled(640, 0.82);
           resolve(output);
@@ -1832,9 +1821,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       sessionStorage.setItem(PLAYER_STORAGE_KEY, state.selectedPlayerId || '');
       sessionStorage.setItem(STANDINGS_TAB_STORAGE_KEY, state.activeStandingsTab || 'points');
       sessionStorage.setItem(NAV_STACK_STORAGE_KEY, JSON.stringify(state.navStack.slice(-40)));
-    } catch (_err) {
-      // Ignore storage quota / privacy mode errors
-    }
+    } catch (_err) {}
   }
 
   const exitConfirmModal = document.getElementById('exit-confirm-modal');
@@ -2019,7 +2006,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       matchesCountEl.textContent = info.matchesCountOverride ? String(info.matchesCountOverride) : String(autoMatches);
     }
 
-    // Welcome live badge
     const liveBadge = document.getElementById('welcome-live-badge');
     const liveDot = document.getElementById('welcome-live-dot');
     const liveLabel = document.getElementById('welcome-live-label');
@@ -2511,7 +2497,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       : 'crisp-lightbox-img w-auto h-auto max-w-full max-h-[65vh] rounded-xl object-contain border-2 border-primary/80 bg-surface-container';
     lightboxImg.onload = () => {
       if (!isVector && lightboxImg.naturalWidth > 0) {
-        // Never stretch small raster images far beyond native size so they stay crisp & blur-free
         const maxDisplay = Math.max(220, Math.min(340, Math.round(lightboxImg.naturalWidth * 1.15)));
         lightboxImg.style.maxWidth = `${maxDisplay}px`;
       } else {
@@ -2662,7 +2647,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById('live-recent-balls').value = Array.isArray(m.recentBalls) ? m.recentBalls.join(',') : '';
     document.getElementById('live-chase-text').value = m.chaseText || '';
 
-    // POTM selector
     const potmSelect = document.getElementById('potm-select');
     const prevPotm = potmSelect.value;
     potmSelect.innerHTML = `<option value="">-- Custom / Select from Roster --</option>` +
@@ -2671,7 +2655,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       potmSelect.value = prevPotm;
     }
 
-    // Fixture selector
     const fixtureSelect = document.getElementById('fixture-select');
     const prevFix = fixtureSelect.value || 'new';
     fixtureSelect.innerHTML = `<option value="new">+ Add New Match / Fixture</option>` +
@@ -2680,7 +2663,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       fixtureSelect.value = prevFix;
     }
 
-    // Team selector & datalist
     const teamEditSelect = document.getElementById('team-edit-select');
     const prevTeamEdit = teamEditSelect.value || 'new';
     teamEditSelect.innerHTML = `<option value="new">+ Add New Team</option>` +
@@ -2692,7 +2674,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const teamSuggestions = document.getElementById('team-name-suggestions');
     teamSuggestions.innerHTML = state.teams.map(t => `<option value="${escapeHtml(t.name)}"></option>`).join('');
 
-    // Player edit selector
     const playerEditSelect = document.getElementById('player-edit-select');
     const prevPlayerEdit = playerEditSelect.value || 'new';
     playerEditSelect.innerHTML = `<option value="new">+ Add New Player</option>` +
@@ -2715,7 +2696,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById('potm-avatar').src = resolvePlayerAvatar(p?.avatar, name || 'POTM', p?.role || 'All-Rounder', p?.jersey || '');
   }
 
-  // ---------- Start Fresh Tournament Modal & Reset ----------
+  // ---------- Start Fresh Tournament Modal & Reset (Admin Only) ----------
   const freshModal = document.getElementById('fresh-confirm-modal');
   const freshAuthNote = document.getElementById('fresh-modal-auth-note');
   const freshConfirmBtn = document.getElementById('fresh-confirm-btn');
@@ -2726,7 +2707,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       freshConfirmBtn.textContent = 'Login & Reset';
     } else {
       freshAuthNote.classList.add('hidden');
-      freshConfirmBtn.textContent = 'Start Fresh';
+      freshConfirmBtn.textContent = 'Yes, Reset All';
     }
     freshModal.classList.remove('hidden');
   }
@@ -2769,6 +2750,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       state.scoreHistory = [];
       state.selectedPlayerId = '';
       localStorage.removeItem(LOCAL_CACHE_KEY);
+      localStorage.removeItem('bhim_predictors_fresh_v3');
 
       renderTournamentInfo();
       renderMatchesScreen();
@@ -2785,13 +2767,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Reset failed', true);
     } finally {
       freshConfirmBtn.disabled = false;
-      freshConfirmBtn.textContent = 'Start Fresh';
+      freshConfirmBtn.textContent = 'Yes, Reset All';
     }
   }
 
   freshConfirmBtn.addEventListener('click', resetEntireTournament);
 
-  // ---------- Real-Time Firestore Listeners ----------
+  // ---------- Real-Time Firestore Listeners (Protected against empty wipe on refresh) ----------
   function initFirestoreListeners() {
     onSnapshot(doc(db, 'tournament', 'info'), (snap) => {
       if (snap.exists()) {
@@ -2805,37 +2787,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     onSnapshot(doc(db, 'live_scoreboard', 'live_match'), (snap) => {
       if (snap.exists()) {
         state.liveMatch = { ...EMPTY_LIVE_MATCH, ...snap.data() };
-      } else {
-        state.liveMatch = { ...EMPTY_LIVE_MATCH };
+        saveLocalCache();
+        renderTournamentInfo();
+        renderMatchesScreen();
+        renderAdminDashboard();
       }
-      saveLocalCache();
-      renderTournamentInfo();
-      renderMatchesScreen();
-      renderAdminDashboard();
     }, (err) => console.warn('Live scoreboard listener:', err.message));
 
     onSnapshot(collection(db, 'matches'), (snap) => {
-      state.matches = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      saveLocalCache();
-      renderTournamentInfo();
-      renderMatchesScreen();
-      renderAdminDashboard();
+      // Do not overwrite local saved matches with empty snapshot if from cache/offline
+      if (snap.empty && snap.metadata && snap.metadata.fromCache && state.matches.length > 0) return;
+      if (!snap.empty || !state.matches.length) {
+        state.matches = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        saveLocalCache();
+        renderTournamentInfo();
+        renderMatchesScreen();
+        renderAdminDashboard();
+      }
     }, (err) => console.warn('Matches listener:', err.message));
 
     onSnapshot(collection(db, 'teams'), (snap) => {
-      state.teams = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      saveLocalCache();
-      renderTournamentInfo();
-      renderStandingsScreen();
-      renderAdminDashboard();
+      if (snap.empty && snap.metadata && snap.metadata.fromCache && state.teams.length > 0) return;
+      if (!snap.empty || !state.teams.length) {
+        state.teams = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        saveLocalCache();
+        renderTournamentInfo();
+        renderStandingsScreen();
+        renderAdminDashboard();
+      }
     }, (err) => console.warn('Teams listener:', err.message));
 
     onSnapshot(collection(db, 'players'), (snap) => {
-      state.players = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      saveLocalCache();
-      renderPlayersScreen();
-      renderProfileScreen(state.selectedPlayerId);
-      renderAdminDashboard();
+      if (snap.empty && snap.metadata && snap.metadata.fromCache && state.players.length > 0) return;
+      if (!snap.empty || !state.players.length) {
+        state.players = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        saveLocalCache();
+        renderPlayersScreen();
+        renderProfileScreen(state.selectedPlayerId);
+        renderAdminDashboard();
+      }
     }, (err) => console.warn('Players listener:', err.message));
   }
 
@@ -2896,10 +2886,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const isFirstResolution = !state.authResolved;
     state.authResolved = true;
     const emailLabel = document.getElementById('admin-user-email');
+    const welcomeResetBtn = document.getElementById('welcome-start-fresh-btn');
+    const welcomeActionsWrap = document.getElementById('welcome-secondary-actions');
+    const welcomeAdminLabel = document.getElementById('welcome-admin-btn-label');
+
     document.querySelectorAll('.admin-nav-link').forEach(link => {
       link.setAttribute('data-nav', user ? 'screen-admin_dashboard' : 'screen-admin_login');
       link.setAttribute('href', user ? '#tab-admin_dashboard' : '#tab-admin_login');
     });
+
+    // Show Reset Data button ONLY when Admin is logged in
+    if (welcomeResetBtn && welcomeActionsWrap && welcomeAdminLabel) {
+      if (user) {
+        welcomeResetBtn.classList.remove('hidden');
+        welcomeActionsWrap.className = 'grid grid-cols-2 gap-gutter-sm';
+        welcomeAdminLabel.textContent = 'Admin Console';
+      } else {
+        welcomeResetBtn.classList.add('hidden');
+        welcomeActionsWrap.className = 'grid grid-cols-1 gap-gutter-sm';
+        welcomeAdminLabel.textContent = 'Admin Login';
+      }
+    }
 
     if (user) {
       if (emailLabel) emailLabel.textContent = `Signed in: ${user.email}`;
@@ -2911,7 +2918,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         state.pendingFreshReset = false;
         openFreshModal();
       }
-      showToast('Live Synced');
+      showToast('Data Saved');
     } else {
       if (emailLabel) emailLabel.textContent = 'Full tournament management';
       if (state.intendedAdminScreen === 'screen-admin_dashboard' || state.currentScreen === 'screen-admin_dashboard') {
@@ -2944,7 +2951,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Tournament Saved');
     } catch (err) {
       console.error(err);
-      showToast('Saved locally (sync error)', true);
+      showToast('Saved locally', false);
     }
   });
 
@@ -3001,7 +3008,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast(toastMessage);
     } catch (err) {
       console.error('Score update error:', err);
-      showToast('Firestore save failed', true);
+      showToast('Saved locally', false);
     }
   }
 
@@ -3087,7 +3094,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showToast('Live Match Cleared');
     } catch (err) {
       console.error(err);
-      showToast('Clear failed', true);
+      showToast('Cleared locally', false);
     }
   });
 
@@ -3158,20 +3165,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       updatedAt: serverTimestamp()
     };
 
+    const existingIdx = state.matches.findIndex(item => item.id === resultId);
+    if (existingIdx >= 0) state.matches[existingIdx] = resultDoc;
+    else state.matches.push(resultDoc);
+    state.liveMatch = { ...m, active: true, status: 'results', resultSummary: summary, lastEvent: 'FINAL' };
+    saveLocalCache();
+    renderMatchesScreen();
+    renderAdminDashboard();
+
     try {
       await setDoc(doc(db, 'matches', resultId), resultDoc, { merge: true });
       await setDoc(doc(db, 'live_scoreboard', 'live_match'), {
-        ...m,
-        active: true,
-        status: 'results',
-        resultSummary: summary,
-        lastEvent: 'FINAL',
+        ...state.liveMatch,
         updatedAt: serverTimestamp()
       }, { merge: true });
       showToast('Result Published');
     } catch (err) {
       console.error('Publish result error:', err);
-      showToast('Publish failed', true);
+      showToast('Saved locally', false);
     }
   });
 
@@ -3229,32 +3240,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return;
     }
 
+    const docId = (selectedId && selectedId !== 'new') ? selectedId : `match_${Date.now()}`;
+    const payload = {
+      id: docId,
+      status,
+      teamA,
+      teamB,
+      ground,
+      startTime,
+      teamAScore,
+      teamBScore,
+      note,
+      resultSummary,
+      updatedAtMs: Date.now(),
+      updatedAt: serverTimestamp()
+    };
+
+    const idx = state.matches.findIndex(m => m.id === docId);
+    if (idx >= 0) state.matches[idx] = payload;
+    else state.matches.push(payload);
+    saveLocalCache();
+    renderTournamentInfo();
+    renderMatchesScreen();
+    renderAdminDashboard();
+
     try {
-      const payload = {
-        status,
-        teamA,
-        teamB,
-        ground,
-        startTime,
-        teamAScore,
-        teamBScore,
-        note,
-        resultSummary,
-        updatedAtMs: Date.now(),
-        updatedAt: serverTimestamp()
-      };
-      if (selectedId && selectedId !== 'new') {
-        await setDoc(doc(db, 'matches', selectedId), { id: selectedId, ...payload }, { merge: true });
-        showToast('Match Updated');
-      } else {
-        const docRef = await addDoc(collection(db, 'matches'), payload);
-        await setDoc(docRef, { id: docRef.id }, { merge: true });
-        showToast('Match Added');
-      }
+      await setDoc(doc(db, 'matches', docId), payload, { merge: true });
+      showToast(selectedId !== 'new' ? 'Match Updated' : 'Match Added');
       clearFixtureForm();
     } catch (err) {
       console.error('Fixture save error:', err);
-      showToast('Match save failed', true);
+      showToast('Saved locally', false);
+      clearFixtureForm();
     }
   });
 
@@ -3262,13 +3279,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (!requireAdminAuth()) return;
     const selectedId = document.getElementById('fixture-select').value;
     if (!selectedId || selectedId === 'new') return;
+    state.matches = state.matches.filter(m => m.id !== selectedId);
+    saveLocalCache();
+    renderTournamentInfo();
+    renderMatchesScreen();
+    renderAdminDashboard();
     try {
       await deleteDoc(doc(db, 'matches', selectedId));
       clearFixtureForm();
       showToast('Match Deleted');
     } catch (err) {
       console.error(err);
-      showToast('Delete failed', true);
+      clearFixtureForm();
+      showToast('Deleted locally', false);
     }
   });
 
@@ -3336,32 +3359,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return;
     }
 
+    const docId = (selectedId && selectedId !== 'new') ? selectedId : `team_${Date.now()}`;
+    const payload = {
+      id: docId,
+      name,
+      short,
+      captain,
+      playersCount,
+      played,
+      won,
+      lost,
+      nrr,
+      pts,
+      form,
+      updatedAt: serverTimestamp()
+    };
+
+    const idx = state.teams.findIndex(t => t.id === docId);
+    if (idx >= 0) state.teams[idx] = payload;
+    else state.teams.push(payload);
+    saveLocalCache();
+    renderTournamentInfo();
+    renderStandingsScreen();
+    renderAdminDashboard();
+
     try {
-      const payload = {
-        name,
-        short,
-        captain,
-        playersCount,
-        played,
-        won,
-        lost,
-        nrr,
-        pts,
-        form,
-        updatedAt: serverTimestamp()
-      };
-      if (selectedId && selectedId !== 'new') {
-        await setDoc(doc(db, 'teams', selectedId), { id: selectedId, ...payload }, { merge: true });
-        showToast('Team Updated');
-      } else {
-        const ref = await addDoc(collection(db, 'teams'), payload);
-        await setDoc(ref, { id: ref.id }, { merge: true });
-        showToast('Team Added');
-      }
+      await setDoc(doc(db, 'teams', docId), payload, { merge: true });
+      showToast(selectedId !== 'new' ? 'Team Updated' : 'Team Added');
       clearTeamForm();
     } catch (err) {
       console.error('Save team error:', err);
-      showToast('Save team failed', true);
+      showToast('Saved locally', false);
+      clearTeamForm();
     }
   });
 
@@ -3369,13 +3398,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (!requireAdminAuth()) return;
     const selectedId = document.getElementById('team-edit-select').value;
     if (!selectedId || selectedId === 'new') return;
+    state.teams = state.teams.filter(t => t.id !== selectedId);
+    saveLocalCache();
+    renderTournamentInfo();
+    renderStandingsScreen();
+    renderAdminDashboard();
     try {
       await deleteDoc(doc(db, 'teams', selectedId));
       clearTeamForm();
       showToast('Team Deleted');
     } catch (err) {
       console.error(err);
-      showToast('Delete failed', true);
+      clearTeamForm();
+      showToast('Deleted locally', false);
     }
   });
 
@@ -3496,35 +3531,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     const avatar = state.uploadedPlayerPhoto || makePlayerAvatar(name, role, jersey);
+    const docId = (selectedId && selectedId !== 'new') ? selectedId : `player_${Date.now()}`;
+    const payload = {
+      id: docId,
+      name,
+      jersey,
+      team,
+      role,
+      style,
+      runs,
+      avg,
+      wickets,
+      econ,
+      bestPerf,
+      recentForm,
+      avatar,
+      updatedAt: serverTimestamp()
+    };
+
+    const idx = state.players.findIndex(p => p.id === docId);
+    if (idx >= 0) state.players[idx] = payload;
+    else state.players.push(payload);
+    saveLocalCache();
+    renderPlayersScreen();
+    renderProfileScreen(state.selectedPlayerId);
+    renderAdminDashboard();
 
     try {
-      const payload = {
-        name,
-        jersey,
-        team,
-        role,
-        style,
-        runs,
-        avg,
-        wickets,
-        econ,
-        bestPerf,
-        recentForm,
-        avatar,
-        updatedAt: serverTimestamp()
-      };
-      if (selectedId && selectedId !== 'new') {
-        await setDoc(doc(db, 'players', selectedId), { id: selectedId, ...payload }, { merge: true });
-        showToast('Player Updated');
-      } else {
-        const ref = await addDoc(collection(db, 'players'), payload);
-        await setDoc(ref, { id: ref.id }, { merge: true });
-        showToast('Player Added');
-      }
+      await setDoc(doc(db, 'players', docId), payload, { merge: true });
+      showToast(selectedId !== 'new' ? 'Player Updated' : 'Player Added');
       clearPlayerForm();
     } catch (err) {
       console.error('Save player error:', err);
-      showToast('Save player failed', true);
+      showToast('Saved locally', false);
+      clearPlayerForm();
     }
   });
 
@@ -3532,13 +3572,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (!requireAdminAuth()) return;
     const selectedId = document.getElementById('player-edit-select').value;
     if (!selectedId || selectedId === 'new') return;
+    state.players = state.players.filter(p => p.id !== selectedId);
+    saveLocalCache();
+    renderPlayersScreen();
+    renderProfileScreen(state.selectedPlayerId);
+    renderAdminDashboard();
     try {
       await deleteDoc(doc(db, 'players', selectedId));
       clearPlayerForm();
       showToast('Player Deleted');
     } catch (err) {
       console.error(err);
-      showToast('Delete failed', true);
+      clearPlayerForm();
+      showToast('Deleted locally', false);
     }
   });
 
@@ -3639,7 +3685,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    // Fallback internal stack pop if any previous tab remains before exiting
     if (state.navStack.length > 1) {
       state.navStack.pop();
       const prev = state.navStack[state.navStack.length - 1];
@@ -3665,7 +3710,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return;
     }
 
-    // Root / start state: re-push tab guard entry and run double-back exit confirmation
     history.pushState({
       bhimTab: true,
       stackIdx: 0,
@@ -3716,7 +3760,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <!-- ==================== PWA SERVICE WORKER & INSTALL HANDLER ==================== -->
 <script>
   (function () {
-    // 1. Register inline/Blob Service Worker safely
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', async () => {
         try {
@@ -3732,13 +3775,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const swBlob = new Blob([swCode], { type: 'application/javascript' });
           const swUrl = URL.createObjectURL(swBlob);
           await navigator.serviceWorker.register(swUrl);
-        } catch (_err) {
-          // Blob service workers may be restricted by browser security rules
-        }
+        } catch (_err) {}
       });
     }
 
-    // 2. In-App PWA Install Prompt UI (suppresses automatically in standalone mode)
     const installBtn = document.getElementById('pwa-install-btn');
     const iosModal = document.getElementById('pwa-ios-modal');
     const iosCloseBtn = document.getElementById('pwa-ios-close-btn');
