@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhim Predictors — Village Cricket App</title>
+  <meta name="description" content="Live village cricket tournament scores, standings, player stats, and admin scoring console.">
+  <meta property="og:title" content="Bhim Predictors — Village Cricket App">
+  <meta property="og:description" content="Live village cricket tournament scores, standings, player stats, and admin scoring console.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#00291B',
+        'secondary': '#FFB95F',
+        'on-secondary': '#472A00',
+        'secondary-container': '#EE9800',
+        'on-secondary-container': '#2A1700',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#93000A',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#3C4A42',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#2A3040',
+        'inverse-primary': '#006C49',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'score': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-sm': ['28px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'score-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'score-md': ['18px', { lineHeight: '22px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'score-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'score-flash': '150ms',
+        'tab-switch': '250ms',
+        'stat-bar-fill': '450ms',
+      },
+      transitionDelay: {
+        'score-flash': '0ms',
+        'tab-switch': '0ms',
+        'stat-bar-fill': '50ms',
+      },
+      transitionTimingFunction: {
+        'score-flash': 'ease-out',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+        'stat-bar-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .app-screen.hidden { display: none !important; }
+    @keyframes boundaryPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .animate-boundary { animation: boundaryPop 2s ease-in-out infinite; }
+    @keyframes barFill {
+      from { transform: scaleX(0.2); transform-origin: left; }
+      to { transform: scaleX(1); transform-origin: left; }
+    }
+    .animate-bar { animation: barFill 450ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+    .animate-rank-highlight { transition: background-color 250ms ease; }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased">
+
+<!-- ==================== SCREEN 1: WELCOME ==================== -->
+<div id="screen-welcome" class="app-screen">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between bg-surface-container-lowest" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Persistent Top App Bar -->
+    <header class="bg-surface-container-low border-b border-outline-variant flex items-center justify-between px-page-margin h-14">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaZqwG1LMifRJLyu13wfoadJnx5BMebxnU_oQRM8pnfhmP32TwTMVRSmAt1-di0S-BeQswQd_na4UApkPmsu9tCaY8uV5vopdgbPgWAVEU4fIwovMpJdSs6pG8iS9DhEhdtHLYE26m56cuLaJZcuja3YF7nfXToumKxaAd0b9AiShBhb1t5ecQuG569A_ErCpgmucdGQ9yfzKIz4WW19tmLCzlLH-qd14n-pg8iG0a5G8dUVY" alt="Bhim Predictors emblem" class="w-8 h-8 rounded-full object-cover border border-primary">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Bhim Predictors</span>
+      </div>
+      <span data-component-id="badge-season-emerald" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">SEASON 4</span>
+      </span>
+    </header>
+
+    <!-- Main Framed Card Content -->
+    <main class="flex-1 flex flex-col justify-center px-page-margin py-gutter-lg gap-gutter-lg">
+
+      <!-- Framed Cricket Gear Hero Card -->
+      <article class="flex flex-col rounded-xl bg-surface-container-high border border-primary overflow-hidden">
+        <div class="relative w-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAteO-HNzycoyPwbGS0KUKCjnhrH81NbbsnDXS9WehI5dqXSRD5XK9UUj1wauiIbhFwFQD6Z08JjJ2CgmL6npcJaWYk5Aj6LCtWzWLd9Qg_2PAhNlQjGcM8UFzznz_u-b-EmWkwt7R-yfo-p86bAGBMZus2vZt5bbxGriCw8Q6U93SL_-4fsFosPKFoYMRDMrEXxmDJMSkxF3_ASXnb7XU8bwiyh_bMX0S1wH7bGrDtALjO2cLq2kR621k" alt="Cricket bat and ball on emerald green stadium turf" class="w-full h-48 object-cover">
+          <div class="absolute top-gutter-md left-gutter-md">
+            <span id="welcome-live-badge" data-component-id="badge-live-splash" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container border border-error">
+              <span class="w-2 h-2 rounded-full bg-error animate-pulse" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">MATCHDAY LIVE NOW</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaZqwG1LMifRJLyu13wfoadJnx5BMebxnU_oQRM8pnfhmP32TwTMVRSmAt1-di0S-BeQswQd_na4UApkPmsu9tCaY8uV5vopdgbPgWAVEU4fIwovMpJdSs6pG8iS9DhEhdtHLYE26m56cuLaJZcuja3YF7nfXToumKxaAd0b9AiShBhb1t5ecQuG569A_ErCpgmucdGQ9yfzKIz4WW19tmLCzlLH-qd14n-pg8iG0a5G8dUVY" alt="Bhim Predictors Cricket Tournament Crest" class="w-14 h-14 rounded-lg object-cover border border-primary shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+                Bhim Predictors
+              </h1>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Live village cricket scores, team standings, and player stats straight from Bhim Ground.
+          </p>
+        </div>
+      </article>
+
+      <!-- Horizontal 2+1 Highlight Bento -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="flex items-center justify-between p-gutter-md rounded-lg bg-surface-container border border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Teams</span>
+          <span id="welcome-teams-count" data-design-text-token="score-md" class="font-score text-score-md text-primary tabular-nums">5</span>
+        </div>
+        <div class="flex items-center justify-between p-gutter-md rounded-lg bg-surface-container border border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Matches</span>
+          <span id="welcome-matches-count" data-design-text-token="score-md" class="font-score text-score-md text-secondary tabular-nums">12</span>
+        </div>
+        <div class="col-span-2 flex items-center justify-between p-gutter-md rounded-lg bg-surface-container border border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Format</span>
+          <span data-design-text-token="score-md" class="font-score text-score-md text-on-surface tabular-nums">16 Ov</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Action Dock -->
+    <footer class="bg-surface-container-low border-t border-outline-variant px-page-margin py-gutter-lg flex flex-col gap-gutter-sm">
+      <a href="#screen-matches" data-nav="screen-matches" data-component-id="button-with-icon-emerald" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-lg rounded-md bg-primary-container text-on-primary-container font-label hover:bg-primary transition-colors duration-score-flash ease-score-flash">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sports_cricket</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md">Enter Tournament</span>
+      </a>
+      <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-sm text-on-surface-variant hover:text-primary transition-colors duration-score-flash ease-score-flash">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Scorer &amp; Admin Login</span>
+      </a>
+    </footer>
+
+  </div>
+</div>
+
+<!-- ==================== SCREEN 2: MATCHES & LIVE SCORE ==================== -->
+<div id="screen-matches" class="app-screen hidden">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Persistent Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
+      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhTapX_rDHvV1OHsIUgzdL_sTGW-YdCcWwmIpS1jMHvaU7Wlujy0l5FNu6rWpiWmgZky3ms3-42U7ITbqTlhWCre9r1gTwGP-53NJiGQA2NzViJqY9Dn0b06hd8nzHFdgQ3c1uEhuz0SYHg96TFX93Jji5K5xWh57qbB9dsYIgTOTBNOO3rVfJ1M56Rtua0zhvU_81hUwuiDoGLfDEXIEjhWgjSTHQ12wqHR1obeDOV6OukJk" alt="Bhim Predictors logo" class="w-8 h-8 rounded-full object-cover border border-secondary">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Bhim Predictors</span>
+      </a>
+      <span data-component-id="badge-season-header" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">SEASON 4</span>
+      </span>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-24">
+
+      <!-- Tournament Banner -->
+      <section class="relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDuWKSZmAqzUltI50rISxyCzMKBUZe28zFrZy_P16_0df3c4wDwObcVOQ76MAWou-UqlvGMZK8KrfHV2U_mNNUpEa_kgK1DUu6lTTFEF6U1h6C10xFOeTFKwlHrLOwq2fGLnOzZa84RgvZU84lGnxrgNkBAzVP2To10pUSQ6aK8Xg3DnOJdRmrXDG3WaOTrtR75XY2_BrkSu1INsZxpHG6xS681aHhtqBpp7YzAi-SouN1-n_9" alt="Bhim Village Cricket Cup" class="w-full h-28 object-cover opacity-55">
+        <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/80 to-transparent p-gutter-lg flex flex-col justify-center gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">VILLAGE PREMIER LEAGUE</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Bhim Cup 2026</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Bhim Village Ground · Group Stage</p>
+        </div>
+      </section>
+
+      <!-- Filter Chips -->
+      <nav aria-label="Match status filters" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button data-filter="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label transition-colors duration-score-flash ease-score-flash shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+        </button>
+        <button data-filter="live" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label transition-colors duration-score-flash ease-score-flash shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Live</span>
+        </button>
+        <button data-filter="upcoming" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label transition-colors duration-score-flash ease-score-flash shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Upcoming</span>
+        </button>
+        <button data-filter="results" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label transition-colors duration-score-flash ease-score-flash shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Results</span>
+        </button>
+      </nav>
+
+      <!-- Highlighted Live Match Card (Synced Real-Time from Firestore) -->
+      <div id="live-match-container">
+        <article data-match-status="live" data-component-id="card-featured" data-component-type="card" data-component-variant="featured" class="match-card flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container-high border border-primary text-on-surface">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-component-id="badge-live" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container border border-error">
+                <span class="w-2 h-2 rounded-full bg-error animate-pulse" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">LIVE</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Match 9 · Bhim Ground</span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-secondary-container text-on-secondary-container animate-boundary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">6!</span>
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-title-md">BX</div>
+                <div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Bhim XI</h2>
+                    <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">sports_cricket</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary">Batting · Rohit 58*(29)</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <div data-design-text-token="score-lg" class="font-score text-score-lg text-on-surface tabular-nums">134/3</div>
+                <div data-design-text-token="score-sm" class="font-score text-score-sm text-on-surface-variant tabular-nums">14.2 Ov</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center font-headline text-title-md">RR</div>
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">Rampur Royals</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">1st Innings</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <div data-design-text-token="score-md" class="font-score text-score-md text-on-surface-variant tabular-nums">148/7</div>
+                <div data-design-text-token="score-sm" class="font-score text-score-sm text-on-surface-variant tabular-nums">16.0 Ov</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">Need 15 runs in 10 balls</span>
+              <span data-design-text-token="score-sm" class="font-score text-score-sm text-on-surface-variant tabular-nums">CRR 9.35</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div class="h-full w-11/12 rounded-full bg-primary transition-all duration-stat-bar-fill ease-stat-bar-fill"></div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">This Over:</span>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-6 h-6 rounded-full bg-surface-container-lowest flex items-center justify-center font-score text-label-sm text-on-surface tabular-nums">1</span>
+                <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-score text-label-sm tabular-nums">4</span>
+                <span class="w-6 h-6 rounded-full bg-surface-container-lowest flex items-center justify-center font-score text-label-sm text-on-surface tabular-nums">0</span>
+                <span class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-score text-label-sm tabular-nums">6</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Upcoming & Results Section (Synced Real-Time from Firestore) -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Fixtures &amp; Results</h2>
+        <div id="fixtures-results-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
+      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">sports_cricket</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Matches</span>
+      </a>
+      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Standings</span>
+      </a>
+      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Players</span>
+      </a>
+      <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+      </a>
+    </nav>
+
+  </div>
+</div>
+
+<!-- ==================== SCREEN 3: STANDINGS & TEAMS ==================== -->
+<div id="screen-standings" class="app-screen hidden">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Persistent Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
+      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaZqwG1LMifRJLyu13wfoadJnx5BMebxnU_oQRM8pnfhmP32TwTMVRSmAt1-di0S-BeQswQd_na4UApkPmsu9tCaY8uV5vopdgbPgWAVEU4fIwovMpJdSs6pG8iS9DhEhdtHLYE26m56cuLaJZcuja3YF7nfXToumKxaAd0b9AiShBhb1t5ecQuG569A_ErCpgmucdGQ9yfzKIz4WW19tmLCzlLH-qd14n-pg8iG0a5G8dUVY" alt="Bhim Predictors logo" class="w-8 h-8 rounded-full object-cover border border-secondary">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Bhim Predictors</span>
+      </a>
+      <span data-component-id="badge-season-header" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">SEASON 4</span>
+      </span>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-24">
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Standings &amp; Teams</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Top 2 teams qualify directly for the Bhim Cup Final</p>
+      </div>
+
+      <!-- Segmented Toggle: Points Table / All Teams -->
+      <div role="tablist" aria-label="Standings view" class="grid grid-cols-2 p-gutter-xs rounded-md bg-surface-container border border-outline-variant">
+        <button id="tab-points" role="tab" aria-selected="true" aria-controls="panel-points" type="button" class="py-gutter-sm rounded bg-primary text-on-primary font-label transition-colors duration-tab-switch ease-tab-switch">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Points Table</span>
+        </button>
+        <button id="tab-teams" role="tab" aria-selected="false" aria-controls="panel-teams" type="button" class="py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label transition-colors duration-tab-switch ease-tab-switch">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">All Teams</span>
+        </button>
+      </div>
+
+      <!-- Panel 1: Points Table -->
+      <section id="panel-points" role="tabpanel" aria-labelledby="tab-points" class="flex flex-col gap-gutter-md">
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-lg bg-surface-container border border-outline-variant">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-high">
+                <th scope="col" class="py-gutter-md px-gutter-md text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">#</span></th>
+                <th scope="col" class="py-gutter-md px-gutter-sm text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Team</span></th>
+                <th scope="col" class="py-gutter-md px-gutter-xs text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">P</span></th>
+                <th scope="col" class="py-gutter-md px-gutter-xs text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">W</span></th>
+                <th scope="col" class="py-gutter-md px-gutter-xs text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">L</span></th>
+                <th scope="col" class="py-gutter-md px-gutter-sm text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">NRR</span></th>
+                <th scope="col" class="py-gutter-md px-gutter-md text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Pts</span></th>
+              </tr>
+            </thead>
+            <tbody id="points-table-body" class="divide-y divide-outline-variant"></tbody>
+          </table>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm px-gutter-xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Top 2 highlighted teams advance to Final</span>
+        </div>
+      </section>
+
+      <!-- Panel 2: All Teams -->
+      <section id="panel-teams" role="tabpanel" aria-labelledby="tab-teams" class="hidden flex-col gap-gutter-md"></section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
+      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Matches</span>
+      </a>
+      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Standings</span>
+      </a>
+      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Players</span>
+      </a>
+      <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+      </a>
+    </nav>
+
+  </div>
+</div>
+
+<!-- ==================== SCREEN 4: PLAYERS DIRECTORY ==================== -->
+<div id="screen-players" class="app-screen hidden">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Persistent Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
+      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaZqwG1LMifRJLyu13wfoadJnx5BMebxnU_oQRM8pnfhmP32TwTMVRSmAt1-di0S-BeQswQd_na4UApkPmsu9tCaY8uV5vopdgbPgWAVEU4fIwovMpJdSs6pG8iS9DhEhdtHLYE26m56cuLaJZcuja3YF7nfXToumKxaAd0b9AiShBhb1t5ecQuG569A_ErCpgmucdGQ9yfzKIz4WW19tmLCzlLH-qd14n-pg8iG0a5G8dUVY" alt="Bhim Predictors logo" class="w-8 h-8 rounded-full object-cover border border-secondary">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Bhim Predictors</span>
+      </a>
+      <span data-component-id="badge-season-header" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">SEASON 4</span>
+      </span>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-24">
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Tournament Players</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tap any player to view full career &amp; Bhim Cup stats</p>
+      </div>
+
+      <!-- Search Input -->
+      <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center">
+        <span class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+        <input id="player-search" type="search" placeholder="Search player or team..." aria-label="Search player or team" class="w-full pl-10 pr-gutter-lg py-gutter-md rounded-full bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+      </label>
+
+      <!-- Role Filter Chips -->
+      <nav aria-label="Player role filters" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button data-role="all" aria-pressed="true" type="button" class="role-chip px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">All</button>
+        <button data-role="All-Rounder" aria-pressed="false" type="button" class="role-chip px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md shrink-0">All-Rounder</button>
+        <button data-role="Batsman" aria-pressed="false" type="button" class="role-chip px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md shrink-0">Batsman</button>
+        <button data-role="Bowler" aria-pressed="false" type="button" class="role-chip px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md shrink-0">Bowler</button>
+      </nav>
+
+      <!-- Player Cards List (Synced Real-Time from Firestore) -->
+      <section id="players-list" class="flex flex-col gap-gutter-md" aria-label="Players list"></section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
+      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Matches</span>
+      </a>
+      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Standings</span>
+      </a>
+      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Players</span>
+      </a>
+      <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+      </a>
+    </nav>
+
+  </div>
+</div>
+
+<!-- ==================== SCREEN 5: PLAYER PROFILE ==================== -->
+<div id="screen-profile" class="app-screen hidden">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Persistent Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
+      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaZqwG1LMifRJLyu13wfoadJnx5BMebxnU_oQRM8pnfhmP32TwTMVRSmAt1-di0S-BeQswQd_na4UApkPmsu9tCaY8uV5vopdgbPgWAVEU4fIwovMpJdSs6pG8iS9DhEhdtHLYE26m56cuLaJZcuja3YF7nfXToumKxaAd0b9AiShBhb1t5ecQuG569A_ErCpgmucdGQ9yfzKIz4WW19tmLCzlLH-qd14n-pg8iG0a5G8dUVY" alt="Bhim Predictors logo" class="w-8 h-8 rounded-full object-cover border border-secondary">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Bhim Predictors</span>
+      </a>
+      <span data-component-id="badge-season-header" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">SEASON 4</span>
+      </span>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-24">
+
+      <!-- Contextual Back Row -->
+      <div class="flex items-center justify-between">
+        <a href="#screen-players" data-nav="screen-players" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-primary transition-colors duration-score-flash ease-score-flash">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">All Players</span>
+        </a>
+        <span id="profile-jersey" data-design-text-token="score-sm" class="font-score text-score-sm text-secondary tabular-nums">JERSEY #18</span>
+      </div>
+
+      <!-- Sporty Player Header Card -->
+      <section data-component-id="card-featured" data-component-type="card" data-component-variant="featured" class="flex items-center gap-gutter-lg p-gutter-lg rounded-lg bg-surface-container-high border border-primary text-on-surface">
+        <div id="profile-avatar-wrap" class="shrink-0">
+          <img id="profile-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrBXTlSb2qAETpnmgq_CzMfz48O-J9ciPNhyPwqEpjKkub2ehstLZe92XrT4SOnG04yCuHbg77UmMbqt1oR3ePSdThKsKpkmZQt_J72MfqlXBgChzWS9tdyYbP7buFlue2rijmQRbpuf4e5Gsri9a4-UFkmXKOe2zcc97FDYZYgcjKNnJA1D_gsiHfbLJza3dWB3fkv5zoOKqDVIJnNtyWfTPsGdAdf2lOdlZkiLS3ZnCF-rlsQb" alt="Rohit Verma" class="w-20 h-20 rounded-lg object-cover border-2 border-secondary shrink-0">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <h1 id="profile-name" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Rohit Verma</h1>
+            <span id="profile-role" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">All-Rounder</span>
+          </div>
+          <p id="profile-team" data-design-text-token="title-md" class="font-title text-title-md text-secondary">Bhim XI (Captain)</p>
+          <p id="profile-style" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Right-hand Bat · Right-arm Medium</p>
+        </div>
+      </section>
+
+      <!-- Tournament Stat Counters Grid -->
+      <section class="grid grid-cols-2 gap-gutter-md" aria-label="Key player statistics">
+        <div class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Runs</span>
+          <span id="profile-runs" data-design-text-token="score-lg" class="font-score text-score-lg text-primary tabular-nums">248</span>
+          <div class="w-full h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
+            <div id="profile-runs-bar" class="h-full w-5/6 rounded-full bg-primary animate-bar"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Batting Avg</span>
+          <span id="profile-avg" data-design-text-token="score-lg" class="font-score text-score-lg text-secondary tabular-nums">49.6</span>
+          <div class="w-full h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
+            <div id="profile-avg-bar" class="h-full w-4/5 rounded-full bg-secondary animate-bar"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Wickets</span>
+          <span id="profile-wickets" data-design-text-token="score-lg" class="font-score text-score-lg text-primary tabular-nums">11</span>
+          <div class="w-full h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
+            <div id="profile-wickets-bar" class="h-full w-3/4 rounded-full bg-primary animate-bar"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Economy</span>
+          <span id="profile-econ" data-design-text-token="score-lg" class="font-score text-score-lg text-on-surface tabular-nums">6.40</span>
+          <div class="w-full h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
+            <div id="profile-econ-bar" class="h-full w-2/3 rounded-full bg-secondary animate-bar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Best Performance Card -->
+      <section class="flex items-center justify-between p-gutter-lg rounded-lg bg-surface-container border border-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">BEST PERFORMANCE</span>
+          <h2 id="profile-best-perf" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">68* (34) &amp; 3/18</h2>
+          <p id="profile-best-vs" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">vs Naya Gaon Titans · Bhim Ground</p>
+        </div>
+        <span class="material-symbols-outlined text-display-sm text-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">emoji_events</span>
+      </section>
+
+      <!-- Recent Match Performance Chips -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recent Form</h2>
+        <div id="profile-recent-form" class="flex flex-wrap gap-gutter-sm"></div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
+      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Matches</span>
+      </a>
+      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Standings</span>
+      </a>
+      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Players</span>
+      </a>
+      <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+      </a>
+    </nav>
+
+  </div>
+</div>
+
+<!-- ==================== SCREEN 6: ADMIN LOGIN (FIREBASE AUTH) ==================== -->
+<div id="screen-admin_login" class="app-screen hidden">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Persistent Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
+      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaZqwG1LMifRJLyu13wfoadJnx5BMebxnU_oQRM8pnfhmP32TwTMVRSmAt1-di0S-BeQswQd_na4UApkPmsu9tCaY8uV5vopdgbPgWAVEU4fIwovMpJdSs6pG8iS9DhEhdtHLYE26m56cuLaJZcuja3YF7nfXToumKxaAd0b9AiShBhb1t5ecQuG569A_ErCpgmucdGQ9yfzKIz4WW19tmLCzlLH-qd14n-pg8iG0a5G8dUVY" alt="Bhim Predictors logo" class="w-8 h-8 rounded-full object-cover border border-secondary">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Bhim Predictors</span>
+      </a>
+      <span data-component-id="badge-season-header" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-outline-variant">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">SEASON 4</span>
+      </span>
+    </header>
+
+    <!-- Main Centered Auth Content -->
+    <main class="flex-1 flex flex-col justify-center px-page-margin pt-gutter-lg pb-24">
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-xl p-gutter-xl rounded-lg bg-surface-container border border-outline-variant text-on-surface">
+        <header class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">ADMIN ONLY</span>
+            </span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Scorer &amp; Admin Access</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Sign in with your tournament organizer Email &amp; Password to update live scores, fixtures, and squads.
+          </p>
+        </header>
+
+        <form id="admin-login-form" class="flex flex-col gap-gutter-lg">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Admin Email</span>
+            <input id="admin-email" type="email" required autocomplete="email" placeholder="scorer@bhimcup.in" class="w-full px-gutter-lg py-gutter-md rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Admin Password</span>
+            <input id="admin-password" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full px-gutter-lg py-gutter-md rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline focus:border-primary focus:ring-1 focus:ring-primary font-score text-score-md tracking-wider">
+          </label>
+
+          <div id="admin-login-error" role="alert" class="hidden p-gutter-md rounded-md bg-error-container text-on-error-container border border-error font-body text-body-sm"></div>
+
+          <button id="admin-login-submit" type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-score-flash ease-score-flash disabled:opacity-60">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">login</span>
+            <span id="admin-login-btn-text" data-design-text-token="label-lg" class="font-label text-label-lg">Open Admin Console</span>
+          </button>
+        </form>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">
+          Public viewers can browse Matches, Standings, and Players without signing in.
+        </p>
+      </section>
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
+      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Matches</span>
+      </a>
+      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Standings</span>
+      </a>
+      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Players</span>
+      </a>
+      <a href="#screen-admin_login" data-nav="screen-admin_login" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">admin_panel_settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+      </a>
+    </nav>
+
+  </div>
+</div>
+
+<!-- ==================== SCREEN 7: ADMIN DASHBOARD (PROTECTED) ==================== -->
+<div id="screen-admin_dashboard" class="app-screen hidden">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Persistent Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-page-margin h-14 flex items-center justify-between">
+      <a href="#screen-welcome" data-nav="screen-welcome" class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhTapX_rDHvV1OHsIUgzdL_sTGW-YdCcWwmIpS1jMHvaU7Wlujy0l5FNu6rWpiWmgZky3ms3-42U7ITbqTlhWCre9r1gTwGP-53NJiGQA2NzViJqY9Dn0b06hd8nzHFdgQ3c1uEhuz0SYHg96TFX93Jji5K5xWh57qbB9dsYIgTOTBNOO3rVfJ1M56Rtua0zhvU_81hUwuiDoGLfDEXIEjhWgjSTHQ12wqHR1obeDOV6OukJk" alt="Bhim Predictors logo" class="w-8 h-8 rounded-full object-cover border border-secondary">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Bhim Predictors</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-season-header" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">SEASON 4</span>
+        </span>
+        <button id="admin-signout-btn" type="button" title="Sign Out" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container border border-error font-label text-label-sm hover:opacity-90">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-24">
+
+      <!-- Dashboard Title + Confirmation Toast -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Admin Console</h1>
+          <p id="admin-user-email" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Quick match scoring &amp; tournament updates</p>
+        </div>
+        <span id="save-toast" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+          <span>Live Synced</span>
+        </span>
+      </div>
+
+      <!-- 1) Live Match Quick Scorer -->
+      <section data-component-id="card-featured" data-component-type="card" data-component-variant="featured" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container-high border border-primary text-on-surface">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">1 · LIVE SCOREBOARD CONTROL</span>
+            <h2 id="admin-live-match-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Bhim XI vs Rampur Royals</h2>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container border border-error font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-error animate-pulse" aria-hidden="true"></span>
+            <span id="admin-live-status-label">LIVE</span>
+          </span>
+        </header>
+
+        <!-- Current Score Display -->
+        <div id="score-box" class="flex items-center justify-between p-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant transition-colors duration-score-flash ease-score-flash">
+          <div>
+            <span id="admin-batting-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Bhim XI Batting</span>
+            <div id="live-score-text" data-design-text-token="score-lg" class="font-score text-score-lg text-on-surface tabular-nums">134/3</div>
+          </div>
+          <div class="text-right">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Overs</span>
+            <div id="live-overs-text" data-design-text-token="score-md" class="font-score text-score-md text-secondary tabular-nums">14.2 Ov</div>
+          </div>
+        </div>
+
+        <!-- Quick Tap Scoring Buttons (3x2 thumb-friendly grid) -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-runs="1" class="score-btn py-gutter-md rounded-md bg-primary text-on-primary font-score text-score-md hover:bg-primary-container transition-colors duration-score-flash ease-score-flash">+1</button>
+          <button type="button" data-runs="2" class="score-btn py-gutter-md rounded-md bg-primary text-on-primary font-score text-score-md hover:bg-primary-container transition-colors duration-score-flash ease-score-flash">+2</button>
+          <button type="button" data-runs="4" class="score-btn py-gutter-md rounded-md bg-secondary text-on-secondary font-score text-score-md hover:bg-secondary-container transition-colors duration-score-flash ease-score-flash">+4</button>
+          <button type="button" data-runs="6" class="score-btn py-gutter-md rounded-md bg-secondary text-on-secondary font-score text-score-md hover:bg-secondary-container transition-colors duration-score-flash ease-score-flash">+6</button>
+          <button type="button" id="wicket-btn" class="py-gutter-md rounded-md bg-error-container text-on-error-container border border-error font-label text-label-lg hover:opacity-90">Wicket</button>
+          <button type="button" id="undo-btn" class="py-gutter-md rounded-md bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-lg hover:text-on-surface">Undo</button>
+        </div>
+
+        <!-- Direct Score Edit Row -->
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Runs</span>
+            <input id="input-runs" type="number" value="134" class="w-full px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface font-score text-score-sm">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Wickets</span>
+            <input id="input-wkts" type="number" value="3" class="w-full px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface font-score text-score-sm">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Overs</span>
+            <input id="input-overs" type="text" value="14.2" class="w-full px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface font-score text-score-sm">
+          </label>
+        </div>
+
+        <footer class="flex items-center gap-gutter-sm">
+          <button id="apply-score-btn" type="button" class="flex-1 py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-score-flash ease-score-flash">
+            Publish Score Update
+          </button>
+        </footer>
+      </section>
+
+      <!-- 2) Man of the Match & Publish Result -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant text-on-surface">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">2 · MATCH RESULT &amp; POTM</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Man of the Match</h2>
+          </div>
+          <span id="potm-mode-tag" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Auto-Calculated</span>
+          </span>
+        </header>
+
+        <!-- Highlighted POTM Card -->
+        <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-surface-container-high border border-secondary">
+          <div class="flex items-center gap-gutter-md">
+            <img id="potm-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrBXTlSb2qAETpnmgq_CzMfz48O-J9ciPNhyPwqEpjKkub2ehstLZe92XrT4SOnG04yCuHbg77UmMbqt1oR3ePSdThKsKpkmZQt_J72MfqlXBgChzWS9tdyYbP7buFlue2rijmQRbpuf4e5Gsri9a4-UFkmXKOe2zcc97FDYZYgcjKNnJA1D_gsiHfbLJza3dWB3fkv5zoOKqDVIJnNtyWfTPsGdAdf2lOdlZkiLS3ZnCF-rlsQb" alt="Rohit Verma" class="w-12 h-12 rounded-full object-cover border border-secondary shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-secondary text-body-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">emoji_events</span>
+                <span id="potm-name" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Rohit Verma</span>
+              </div>
+              <span id="potm-team" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Bhim XI · 142 Fantasy Pts</span>
+              <span id="potm-stats" data-design-text-token="score-sm" class="font-score text-score-sm text-primary tabular-nums">58*(29) &amp; 2/19</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Change / Override POTM Selector -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Change / Override POTM</span>
+          <select id="potm-select" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md"></select>
+        </label>
+
+        <footer>
+          <button id="publish-result-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md rounded-md bg-secondary text-on-secondary font-label text-label-lg hover:bg-secondary-container transition-colors duration-score-flash ease-score-flash">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm &amp; Publish Result</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- 3) Add / Edit Match Schedule -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant text-on-surface">
+        <header>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">3 · MATCH SCHEDULE</span>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Add or Edit Fixture</h2>
+        </header>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Select Fixture to Edit (or Add New)</span>
+          <select id="fixture-select" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
+            <option value="new">+ Add New Fixture</option>
+          </select>
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Team A</span>
+            <input id="fixture-team-a" type="text" value="Surya Strikers" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Team B</span>
+            <input id="fixture-team-b" type="text" value="Kisan Kings" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Ground</span>
+            <input id="fixture-ground" type="text" value="Panchayat Maidan" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Start Time</span>
+            <input id="fixture-time" type="text" value="Today, 4:30 PM" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-score text-score-sm">
+          </label>
+        </div>
+        <footer>
+          <button id="save-fixture-btn" type="button" class="w-full py-gutter-sm rounded-md bg-surface-container-high border border-primary text-primary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-score-flash ease-score-flash">
+            Save Match Schedule
+          </button>
+        </footer>
+      </section>
+
+      <!-- 4) Add / Edit Team & Players -->
+      <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant text-on-surface">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">4 · SQUAD ROSTER &amp; TEAMS</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Add Team or Player</h2>
+          </div>
+          <div class="inline-flex p-0.5 rounded bg-surface-container-low border border-outline-variant">
+            <button id="roster-mode-player" type="button" class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm">Player</button>
+            <button id="roster-mode-team" type="button" class="px-gutter-sm py-gutter-xs rounded text-on-surface-variant font-label text-label-sm">Team</button>
+          </div>
+        </header>
+
+        <!-- Player Form -->
+        <div id="admin-player-form" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Player Name</span>
+              <input id="new-player-name" type="text" placeholder="e.g. Suresh Yadav" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Role</span>
+              <select id="new-player-role" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
+                <option value="All-Rounder">All-Rounder</option>
+                <option value="Batsman">Batsman</option>
+                <option value="Bowler">Bowler</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Team</span>
+              <select id="new-player-team" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md"></select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Jersey #</span>
+              <input id="new-player-jersey" type="number" placeholder="24" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-score text-score-sm">
+            </label>
+          </div>
+          <footer>
+            <button id="save-player-btn" type="button" class="w-full py-gutter-sm rounded-md bg-surface-container-high border border-secondary text-secondary font-label text-label-md hover:bg-secondary hover:text-on-secondary transition-colors duration-score-flash ease-score-flash">
+              Add Player to Squad
+            </button>
+          </footer>
+        </div>
+
+        <!-- Team / Standings Form -->
+        <div id="admin-team-form" class="hidden flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Select Team to Update (or Add New)</span>
+            <select id="team-edit-select" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
+              <option value="new">+ Add New Team</option>
+            </select>
+          </label>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Team Name</span>
+              <input id="new-team-name" type="text" placeholder="e.g. Bhim XI" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Captain</span>
+              <input id="new-team-captain" type="text" placeholder="e.g. Rohit Verma" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-body-md">
+            </label>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Played</span>
+              <input id="team-played" type="number" value="0" class="w-full px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface font-score text-score-sm">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Won</span>
+              <input id="team-won" type="number" value="0" class="w-full px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface font-score text-score-sm">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lost</span>
+              <input id="team-lost" type="number" value="0" class="w-full px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface font-score text-score-sm">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">NRR</span>
+              <input id="team-nrr" type="text" value="+0.00" class="w-full px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface font-score text-score-sm">
+            </label>
+          </div>
+          <footer>
+            <button id="save-team-btn" type="button" class="w-full py-gutter-sm rounded-md bg-surface-container-high border border-primary text-primary font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-score-flash ease-score-flash">
+              Save Team &amp; Standings
+            </button>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm h-16 grid grid-cols-4 items-center">
+      <a href="#screen-matches" data-nav="screen-matches" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Matches</span>
+      </a>
+      <a href="#screen-standings" data-nav="screen-standings" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Standings</span>
+      </a>
+      <a href="#screen-players" data-nav="screen-players" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Players</span>
+      </a>
+      <a href="#screen-admin_dashboard" data-nav="screen-admin_dashboard" class="admin-nav-link flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">admin_panel_settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+      </a>
+    </nav>
+
+  </div>
+</div>
+
+<!-- ==================== FIREBASE V10+ MODULAR APP LOGIC ==================== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import {
+    getFirestore,
+    collection,
+    doc,
+    setDoc,
+    addDoc,
+    getDocs,
+    onSnapshot,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBSU4K7MugltUYrtw0BH3G28BFuo_Mrgi8",
+    authDomain: "chirravuru-player.firebaseapp.com",
+    projectId: "chirravuru-player",
+    storageBucket: "chirravuru-player.firebasestorage.app",
+    messagingSenderId: "386145110083",
+    appId: "1:386145110083:web:bbd1d413f2b1e0257e2cf6",
+    measurementId: "G-74CSSEKM2D"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // ---------- Default Initial Seed Data ----------
+  const DEFAULT_LIVE_MATCH = {
+    id: 'live_match',
+    matchNumber: 9,
+    ground: 'Bhim Ground',
+    teamA: 'Bhim XI',
+    teamAShort: 'BX',
+    runs: 134,
+    wickets: 3,
+    balls: 86,
+    batterText: 'Batting · Rohit 58*(29)',
+    teamB: 'Rampur Royals',
+    teamBShort: 'RR',
+    teamBScore: '148/7',
+    teamBOvers: '16.0 Ov',
+    target: 149,
+    totalOvers: 16,
+    recentBalls: ['1', '4', '0', '6'],
+    lastEvent: '6!',
+    status: 'live',
+    potmKey: 'rohit'
+  };
+
+  const DEFAULT_MATCHES = [
+    {
+      id: 'fixture_10',
+      status: 'upcoming',
+      matchNumber: 10,
+      teamA: 'Surya Strikers',
+      teamB: 'Kisan Kings',
+      ground: 'Panchayat Maidan',
+      startTime: 'Today, 4:30 PM',
+      note: 'Match 10 · 16 Overs Knockout Qualifier',
+      order: 1
+    },
+    {
+      id: 'result_8',
+      status: 'results',
+      matchNumber: 8,
+      teamA: 'Bhim XI',
+      teamAScore: '162/5 (16.0)',
+      teamB: 'Naya Gaon Titans',
+      teamBScore: '129/9 (16.0)',
+      ground: 'Bhim Ground',
+      startTime: 'Yesterday',
+      resultSummary: 'Bhim XI won by 33 runs',
+      potm: {
+        name: 'Rohit Verma',
+        team: 'Bhim XI',
+        stats: '68*(34) & 3/18',
+        avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrBXTlSb2qAETpnmgq_CzMfz48O-J9ciPNhyPwqEpjKkub2ehstLZe92XrT4SOnG04yCuHbg77UmMbqt1oR3ePSdThKsKpkmZQt_J72MfqlXBgChzWS9tdyYbP7buFlue2rijmQRbpuf4e5Gsri9a4-UFkmXKOe2zcc97FDYZYgcjKNnJA1D_gsiHfbLJza3dWB3fkv5zoOKqDVIJnNtyWfTPsGdAdf2lOdlZkiLS3ZnCF-rlsQb',
+        tag: 'Auto-Calculated'
+      },
+      order: 2
+    },
+    {
+      id: 'result_7',
+      status: 'results',
+      matchNumber: 7,
+      teamA: 'Rampur Royals',
+      teamAScore: '144/4 (14.5)',
+      teamB: 'Surya Strikers',
+      teamBScore: '141/8 (16.0)',
+      ground: 'Rampur School Ground',
+      startTime: 'Dec 1',
+      resultSummary: 'Rampur Royals won by 6 wickets',
+      potm: null,
+      order: 3
+    }
+  ];
+
+  const DEFAULT_TEAMS = [
+    { id: 'team_bhim_xi', name: 'Bhim XI', short: 'BX', captain: 'Rohit Verma', playersCount: 14, played: 4, won: 4, lost: 0, nrr: '+1.42', pts: 8, form: ['W', 'W', 'W', 'W'] },
+    { id: 'team_rampur_royals', name: 'Rampur Royals', short: 'RR', captain: 'Arjun Patel', playersCount: 13, played: 4, won: 3, lost: 1, nrr: '+0.88', pts: 6, form: ['W', 'L', 'W', 'W'] },
+    { id: 'team_surya_strikers', name: 'Surya Strikers', short: 'SS', captain: 'Vikram Singh', playersCount: 15, played: 4, won: 2, lost: 2, nrr: '+0.15', pts: 4, form: ['L', 'W', 'W', 'L'] },
+    { id: 'team_kisan_kings', name: 'Kisan Kings', short: 'KK', captain: 'Deepak Yadav', playersCount: 12, played: 4, won: 1, lost: 3, nrr: '-0.74', pts: 2, form: ['L', 'L', 'W', 'L'] },
+    { id: 'team_naya_gaon_xi', name: 'Naya Gaon XI', short: 'NG', captain: 'Manoj Kumar', playersCount: 12, played: 4, won: 0, lost: 4, nrr: '-1.71', pts: 0, form: ['L', 'L', 'L', 'L'] }
+  ];
+
+  const DEFAULT_PLAYERS = [
+    {
+      id: 'rohit',
+      name: 'Rohit Verma',
+      team: 'Bhim XI',
+      teamRoleLabel: 'Bhim XI (Captain)',
+      role: 'All-Rounder',
+      jersey: '18',
+      style: 'Right-hand Bat · Right-arm Medium',
+      runs: 248,
+      avg: '49.6',
+      wickets: 11,
+      econ: '6.40',
+      summary: 'Bhim XI · 248 Runs · 11 Wkts',
+      potmSub: 'Bhim XI · 142 Fantasy Pts',
+      potmStats: '58*(29) & 2/19',
+      potmLabel: 'Rohit Verma (Bhim XI) — Auto-Calculated (142 pts)',
+      bestPerf: '68* (34) & 3/18',
+      bestVs: 'vs Naya Gaon Titans · Bhim Ground',
+      avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrBXTlSb2qAETpnmgq_CzMfz48O-J9ciPNhyPwqEpjKkub2ehstLZe92XrT4SOnG04yCuHbg77UmMbqt1oR3ePSdThKsKpkmZQt_J72MfqlXBgChzWS9tdyYbP7buFlue2rijmQRbpuf4e5Gsri9a4-UFkmXKOe2zcc97FDYZYgcjKNnJA1D_gsiHfbLJza3dWB3fkv5zoOKqDVIJnNtyWfTPsGdAdf2lOdlZkiLS3ZnCF-rlsQb',
+      recentForm: ['58*(29) vs Rampur (Live)', '68*(34) & 3/18 vs Titans', '42(26) & 2/21 vs Surya', '80(41) & 4/19 vs Kisan']
+    },
+    {
+      id: 'arjun',
+      name: 'Arjun Patel',
+      team: 'Rampur Royals',
+      teamRoleLabel: 'Rampur Royals (Captain)',
+      role: 'Bowler',
+      jersey: '07',
+      style: 'Right-hand Bat · Right-arm Fast',
+      runs: 46,
+      avg: '15.3',
+      wickets: 14,
+      econ: '5.80',
+      summary: 'Rampur Royals · 14 Wkts · Econ 5.8',
+      potmSub: 'Rampur Royals · 118 Fantasy Pts',
+      potmStats: '3/22 (4.0 Ov)',
+      potmLabel: 'Arjun Patel (Rampur Royals) — 3/22 (4.0 Ov)',
+      bestPerf: '4/14 (4.0 Ov)',
+      bestVs: 'vs Surya Strikers · Rampur Ground',
+      avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrBWbpkw-dAO1OOdnWM0fuSriv4oIOK93D5WTKSvQHLR6vVv6vHBTP9eQAnntqDgBTDZ7lw8gVinQCTwGGUHyqAjIUW3QJcBgrtbiEbv8JSWlFfVtg0k84ZZEgwuCjnn8mIatFZRbHCWrkxWsVc-qZiFK22hCzYl-FWnPmpHAYuEUM4724sUrJRplvfMH8dBAm-RThXqYADp2qq_RTRGSZLIRKr25HMdw_Yqt5TUONXrTjdi3-xW',
+      recentForm: ['3/22 vs Bhim XI', '4/14 vs Surya Strikers', '2/19 vs Kisan Kings', '3/25 vs Naya Gaon']
+    },
+    {
+      id: 'vikram',
+      name: 'Vikram Singh',
+      team: 'Surya Strikers',
+      teamRoleLabel: 'Surya Strikers (Captain)',
+      role: 'Batsman',
+      jersey: '45',
+      style: 'Right-hand Bat · Aggressive Opener',
+      runs: 215,
+      avg: '53.8',
+      wickets: 1,
+      econ: '7.50',
+      summary: 'Surya Strikers · 215 Runs · SR 158.0',
+      potmSub: 'Surya Strikers · 96 Fantasy Pts',
+      potmStats: '41(22) & 1 Catch',
+      potmLabel: 'Vikram Singh (Surya Strikers) — 41(22) & 1 Catch',
+      bestPerf: '84 (43)',
+      bestVs: 'vs Kisan Kings · Panchayat Maidan',
+      avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrBKNBHdmZztCuJvV6oebB8QO5Q-aQ6tFvLXQnNSBd7AR-LHgdNeNJEcCT76ZHTEyWJ8LkdldllV9fq1652MNuEnh9qInkYoenpq6tdrQP7IU3uxyq1I3llvBkHRR2C878Wpes8INeSiblg2To2OQ9fWzGbsg843NQHV-pVHO9x6wFs1JQGmf93tqbaxwq3FN96BuWp6fSig8fZ_C6DorCavAB04O6PHJm0qYuUHre39XyvQs4-Blw',
+      recentForm: ['41(22) vs Rampur Royals', '84(43) vs Kisan Kings', '52(31) vs Bhim XI', '38(24) vs Naya Gaon']
+    },
+    {
+      id: 'deepak',
+      name: 'Deepak Yadav',
+      team: 'Kisan Kings',
+      teamRoleLabel: 'Kisan Kings (Captain)',
+      role: 'All-Rounder',
+      jersey: '12',
+      style: 'Left-hand Bat · Slow Left-arm',
+      runs: 164,
+      avg: '41.0',
+      wickets: 7,
+      econ: '6.90',
+      summary: 'Kisan Kings · 164 Runs · 7 Wkts',
+      potmSub: 'Kisan Kings · 88 Fantasy Pts',
+      potmStats: '51(30) & 2/24',
+      potmLabel: 'Deepak Yadav (Kisan Kings) — 51(30) & 2/24',
+      bestPerf: '51 (30) & 2/24',
+      bestVs: 'vs Naya Gaon XI · Bhim Ground',
+      avatar: '',
+      recentForm: ['51(30) & 2/24 vs Naya Gaon', '39(25) vs Surya', '44(29) & 2/28 vs Rampur', '30(21) vs Bhim XI']
+    }
+  ];
+
+  // ---------- Application State ----------
+  const state = {
+    currentUser: null,
+    currentScreen: 'screen-welcome',
+    activeMatchFilter: 'all',
+    activeRoleFilter: 'all',
+    selectedPlayerId: 'rohit',
+    liveMatch: { ...DEFAULT_LIVE_MATCH },
+    matches: [...DEFAULT_MATCHES],
+    teams: [...DEFAULT_TEAMS],
+    players: [...DEFAULT_PLAYERS],
+    scoreHistory: [],
+    seeded: false
+  };
+
+  // ---------- Utilities ----------
+  function escapeHtml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getInitials(name) {
+    const words = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return 'TM';
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+
+  function formatOvers(balls) {
+    const b = Math.max(0, Number(balls) || 0);
+    return `${Math.floor(b / 6)}.${b % 6}`;
+  }
+
+  function showToast(msg, isError = false) {
+    const toast = document.getElementById('save-toast');
+    if (!toast) return;
+    const icon = toast.querySelector('span.material-symbols-outlined');
+    const text = toast.querySelector('span:last-child');
+    if (text) text.textContent = msg;
+    if (icon) icon.textContent = isError ? 'error' : 'check_circle';
+    toast.className = isError
+      ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container border border-error font-label text-label-sm shrink-0'
+      : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0';
+  }
+
+  function requireAdminAuth() {
+    if (!auth.currentUser) {
+      showToast('Sign in required', true);
+      showScreen('screen-admin_login');
+      return false;
+    }
+    return true;
+  }
+
+  // ---------- Navigation ----------
+  function showScreen(screenId) {
+    if (screenId === 'screen-admin_dashboard' && !auth.currentUser) {
+      screenId = 'screen-admin_login';
+    }
+    if (screenId === 'screen-admin_login' && auth.currentUser) {
+      screenId = 'screen-admin_dashboard';
+    }
+    state.currentScreen = screenId;
+    document.querySelectorAll('.app-screen').forEach(el => el.classList.add('hidden'));
+    const target = document.getElementById(screenId);
+    if (target) {
+      target.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  window.showScreen = showScreen;
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[data-nav]');
+    if (link) {
+      e.preventDefault();
+      const targetId = link.getAttribute('data-nav');
+      showScreen(targetId);
+    }
+  });
+
+  // ---------- Render: Welcome Counts ----------
+  function renderWelcomeCounts() {
+    const teamsEl = document.getElementById('welcome-teams-count');
+    const matchesEl = document.getElementById('welcome-matches-count');
+    if (teamsEl) teamsEl.textContent = String(state.teams.length);
+    if (matchesEl) matchesEl.textContent = String(Math.max(12, state.matches.length + (state.liveMatch ? 1 : 0)));
+  }
+
+  // ---------- Render: Live Match & Fixtures/Results ----------
+  function renderMatchesScreen() {
+    const liveContainer = document.getElementById('live-match-container');
+    const listContainer = document.getElementById('fixtures-results-list');
+    const m = state.liveMatch;
+
+    if (liveContainer && m) {
+      const runs = Number(m.runs) || 0;
+      const wkts = Number(m.wickets) || 0;
+      const balls = Number(m.balls) || 0;
+      const totalBalls = (Number(m.totalOvers) || 16) * 6;
+      const target = Number(m.target) || 149;
+      const needed = Math.max(0, target - runs);
+      const ballsLeft = Math.max(0, totalBalls - balls);
+      const crr = balls > 0 ? ((runs * 6) / balls).toFixed(2) : '0.00';
+      const pct = Math.min(100, Math.max(5, Math.round((runs / Math.max(1, target)) * 100)));
+      const recentBalls = Array.isArray(m.recentBalls) ? m.recentBalls.slice(-6) : [];
+      const isCompleted = m.status === 'results';
+
+      const chaseLine = isCompleted
+        ? escapeHtml(m.resultSummary || `${m.teamA} innings completed`)
+        : (needed === 0 ? `${escapeHtml(m.teamA)} reached the target!` : `Need ${needed} runs in ${ballsLeft} balls`);
+
+      const ballsHtml = recentBalls.map(b => {
+        const val = String(b);
+        let cls = 'bg-surface-container-lowest text-on-surface';
+        if (val === '4') cls = 'bg-primary text-on-primary';
+        else if (val === '6') cls = 'bg-secondary text-on-secondary';
+        else if (val === 'W') cls = 'bg-error-container text-on-error-container border border-error';
+        return `<span class="w-6 h-6 rounded-full ${cls} flex items-center justify-center font-score text-label-sm tabular-nums">${escapeHtml(val)}</span>`;
+      }).join('');
+
+      liveContainer.innerHTML = `
+        <article data-match-status="live" data-component-id="card-featured" data-component-type="card" data-component-variant="featured" class="match-card flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container-high border border-primary text-on-surface">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-component-id="badge-live" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${isCompleted ? 'bg-primary-container text-on-primary-container' : 'bg-error-container text-on-error-container border border-error'}">
+                ${isCompleted ? '' : '<span class="w-2 h-2 rounded-full bg-error animate-pulse" aria-hidden="true"></span>'}
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">${isCompleted ? 'COMPLETED' : 'LIVE'}</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Match ${escapeHtml(m.matchNumber)} · ${escapeHtml(m.ground)}</span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-secondary-container text-on-secondary-container animate-boundary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">${escapeHtml(m.lastEvent || 'LIVE')}</span>
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-title-md">${escapeHtml(m.teamAShort || getInitials(m.teamA))}</div>
+                <div>
+                  <div class="flex items-center gap-gutter-xs">
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">${escapeHtml(m.teamA)}</h2>
+                    <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">sports_cricket</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary">${escapeHtml(m.batterText || 'Batting')}</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <div data-design-text-token="score-lg" class="font-score text-score-lg text-on-surface tabular-nums">${runs}/${wkts}</div>
+                <div data-design-text-token="score-sm" class="font-score text-score-sm text-on-surface-variant tabular-nums">${formatOvers(balls)} Ov</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center font-headline text-title-md">${escapeHtml(m.teamBShort || getInitials(m.teamB))}</div>
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">${escapeHtml(m.teamB)}</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">1st Innings</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <div data-design-text-token="score-md" class="font-score text-score-md text-on-surface-variant tabular-nums">${escapeHtml(m.teamBScore)}</div>
+                <div data-design-text-token="score-sm" class="font-score text-score-sm text-on-surface-variant tabular-nums">${escapeHtml(m.teamBOvers)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">${chaseLine}</span>
+              <span data-design-text-token="score-sm" class="font-score text-score-sm text-on-surface-variant tabular-nums">CRR ${crr}</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div class="h-full rounded-full bg-primary transition-all duration-stat-bar-fill ease-stat-bar-fill" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">This Over:</span>
+              <div class="flex items-center gap-gutter-xs">${ballsHtml}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    if (listContainer) {
+      const sorted = [...state.matches].sort((a, b) => {
+        if (a.status === 'upcoming' && b.status !== 'upcoming') return -1;
+        if (a.status !== 'upcoming' && b.status === 'upcoming') return 1;
+        return (Number(a.order) || 99) - (Number(b.order) || 99);
+      });
+
+      listContainer.innerHTML = sorted.map(item => {
+        if (item.status === 'upcoming') {
+          return `
+            <article data-match-status="upcoming" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="match-card flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant text-on-surface">
+              <header class="flex items-center justify-between">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${escapeHtml(item.startTime)} · ${escapeHtml(item.ground)}</span>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-highest text-secondary">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">UPCOMING</span>
+                </span>
+              </header>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-headline text-label-lg text-primary">${escapeHtml(getInitials(item.teamA))}</div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${escapeHtml(item.teamA)}</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">VS</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${escapeHtml(item.teamB)}</span>
+                  <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center font-headline text-label-lg text-secondary">${escapeHtml(getInitials(item.teamB))}</div>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${escapeHtml(item.note || '16 Overs Match')}</p>
+            </article>
+          `;
+        }
+
+        const potmHtml = item.potm ? `
+          <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-md bg-surface-container-high border border-secondary">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-secondary text-body-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">emoji_events</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary whitespace-nowrap">MAN OF THE MATCH</span>
+              </div>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-primary shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">${escapeHtml(item.potm.tag || 'Selected')}</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              ${item.potm.avatar
+                ? `<img src="${escapeHtml(item.potm.avatar)}" alt="${escapeHtml(item.potm.name)}" class="w-10 h-10 rounded-full object-cover border border-secondary shrink-0">`
+                : `<div class="w-10 h-10 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center font-headline text-label-lg shrink-0">${escapeHtml(getInitials(item.potm.name))}</div>`
+              }
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${escapeHtml(item.potm.name)} · ${escapeHtml(item.potm.team)}</span>
+                <span data-design-text-token="score-sm" class="font-score text-score-sm text-on-surface-variant tabular-nums">${escapeHtml(item.potm.stats)}</span>
+              </div>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <article data-match-status="results" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="match-card flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface-container border border-outline-variant text-on-surface">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${escapeHtml(item.startTime || 'Completed')} · ${escapeHtml(item.ground)}</span>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">RESULT</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between py-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${escapeHtml(item.teamA)}</span>
+              <span data-design-text-token="score-md" class="font-score text-score-md text-primary tabular-nums">${escapeHtml(item.teamAScore || '')}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant">${escapeHtml(item.teamB)}</span>
+              <span data-design-text-token="score-md" class="font-score text-score-md text-on-surface-variant tabular-nums">${escapeHtml(item.teamBScore || '')}</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-primary">${escapeHtml(item.resultSummary || '')}</p>
+              ${potmHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    applyMatchFilter(state.activeMatchFilter);
+  }
+
+  function applyMatchFilter(filter) {
+    state.activeMatchFilter = filter;
+    document.querySelectorAll('.match-card').forEach(card => {
+      const status = card.getAttribute('data-match-status');
+      if (filter === 'all' || status === filter) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const filter = chip.getAttribute('data-filter');
+      document.querySelectorAll('.filter-chip').forEach(c => {
+        const active = c === chip;
+        c.setAttribute('aria-pressed', active ? 'true' : 'false');
+        c.className = active
+          ? 'filter-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label transition-colors duration-score-flash ease-score-flash shrink-0'
+          : 'filter-chip inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label transition-colors duration-score-flash ease-score-flash shrink-0';
+      });
+      applyMatchFilter(filter);
+    });
+  });
+
+  // ---------- Render: Standings & Teams ----------
+  function getSortedTeams() {
+    return [...state.teams].sort((a, b) => {
+      const ptsDiff = (Number(b.pts) || 0) - (Number(a.pts) || 0);
+      if (ptsDiff !== 0) return ptsDiff;
+      return (parseFloat(b.nrr) || 0) - (parseFloat(a.nrr) || 0);
+    });
+  }
+
+  function renderStandingsScreen() {
+    const tbody = document.getElementById('points-table-body');
+    const panelTeams = document.getElementById('panel-teams');
+    const sorted = getSortedTeams();
+
+    if (tbody) {
+      tbody.innerHTML = sorted.map((t, idx) => {
+        const rank = idx + 1;
+        const isTopTwo = rank <= 2;
+        const nrrNum = parseFloat(t.nrr) || 0;
+        const nrrText = t.nrr ? String(t.nrr) : (nrrNum >= 0 ? `+${nrrNum.toFixed(2)}` : nrrNum.toFixed(2));
+        const nrrColor = nrrNum > 0 ? 'text-primary' : (nrrNum < 0 ? 'text-error' : 'text-on-surface-variant');
+        return `
+          <tr class="${isTopTwo ? 'bg-surface-container-low animate-rank-highlight' : ''}">
+            <td class="py-gutter-md px-gutter-md font-score tabular-nums ${isTopTwo ? 'text-secondary' : 'text-on-surface-variant'}">
+              <span data-design-text-token="score-sm" class="font-score text-score-sm">${rank}</span>
+            </td>
+            <td class="py-gutter-md px-gutter-sm text-on-surface whitespace-nowrap">
+              <span data-design-text-token="title-md" class="font-title text-title-md">${escapeHtml(t.name)}</span>
+            </td>
+            <td class="py-gutter-md px-gutter-xs text-right font-score tabular-nums text-on-surface-variant">
+              <span data-design-text-token="score-sm" class="font-score text-score-sm">${Number(t.played) || 0}</span>
+            </td>
+            <td class="py-gutter-md px-gutter-xs text-right font-score tabular-nums ${isTopTwo ? 'text-primary' : 'text-on-surface'}">
+              <span data-design-text-token="score-sm" class="font-score text-score-sm">${Number(t.won) || 0}</span>
+            </td>
+            <td class="py-gutter-md px-gutter-xs text-right font-score tabular-nums text-on-surface-variant">
+              <span data-design-text-token="score-sm" class="font-score text-score-sm">${Number(t.lost) || 0}</span>
+            </td>
+            <td class="py-gutter-md px-gutter-sm text-right font-score tabular-nums ${nrrColor}">
+              <span data-design-text-token="score-sm" class="font-score text-score-sm">${escapeHtml(nrrText)}</span>
+            </td>
+            <td class="py-gutter-md px-gutter-md text-right font-score tabular-nums ${isTopTwo ? 'text-secondary' : 'text-on-surface'}">
+              <span data-design-text-token="score-sm" class="font-score text-score-sm">${Number(t.pts) || 0}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    if (panelTeams) {
+      panelTeams.innerHTML = sorted.map((t, idx) => {
+        const rank = idx + 1;
+        const badgeStyle = rank === 1
+          ? 'bg-primary-container text-on-primary-container'
+          : (rank === 2 ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container-highest text-primary');
+        const formArr = Array.isArray(t.form) ? t.form : [];
+        const formHtml = formArr.length
+          ? formArr.map(f => {
+              const win = String(f).toUpperCase() === 'W';
+              return `<span class="px-gutter-sm py-gutter-xs rounded ${win ? 'bg-primary-container text-on-primary-container' : 'bg-error-container text-on-error-container'} font-label text-label-sm">${escapeHtml(f)}</span>`;
+            }).join('')
+          : '<span class="font-body text-body-sm text-on-surface-variant">—</span>';
+
+        return `
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant text-on-surface">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 rounded-full ${badgeStyle} flex items-center justify-center font-headline text-headline-md">${escapeHtml(t.short || getInitials(t.name))}</div>
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">${escapeHtml(t.name)}</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Capt: ${escapeHtml(t.captain || 'TBD')} · ${Number(t.playersCount) || 11} Players</p>
+                </div>
+              </div>
+              <span data-design-text-token="score-sm" class="font-score text-score-sm ${rank <= 2 ? 'text-secondary' : 'text-on-surface-variant'} tabular-nums">#${rank}</span>
+            </header>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Recent Form</span>
+              <div class="flex items-center gap-gutter-xs">${formHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+  }
+
+  // Segmented Tabs on Standings
+  (function () {
+    const tabPoints = document.getElementById('tab-points');
+    const tabTeams = document.getElementById('tab-teams');
+    const panelPoints = document.getElementById('panel-points');
+    const panelTeams = document.getElementById('panel-teams');
+
+    function activate(showPoints) {
+      tabPoints.setAttribute('aria-selected', showPoints ? 'true' : 'false');
+      tabTeams.setAttribute('aria-selected', showPoints ? 'false' : 'true');
+      tabPoints.className = showPoints
+        ? 'py-gutter-sm rounded bg-primary text-on-primary font-label transition-colors duration-tab-switch ease-tab-switch'
+        : 'py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label transition-colors duration-tab-switch ease-tab-switch';
+      tabTeams.className = !showPoints
+        ? 'py-gutter-sm rounded bg-primary text-on-primary font-label transition-colors duration-tab-switch ease-tab-switch'
+        : 'py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label transition-colors duration-tab-switch ease-tab-switch';
+
+      if (showPoints) {
+        panelPoints.classList.remove('hidden');
+        panelPoints.classList.add('flex');
+        panelTeams.classList.add('hidden');
+        panelTeams.classList.remove('flex');
+      } else {
+        panelTeams.classList.remove('hidden');
+        panelTeams.classList.add('flex');
+        panelPoints.classList.add('hidden');
+        panelPoints.classList.remove('flex');
+      }
+    }
+
+    tabPoints.addEventListener('click', () => activate(true));
+    tabTeams.addEventListener('click', () => activate(false));
+  })();
+
+  // ---------- Render: Players Directory & Profile ----------
+  function renderPlayersScreen() {
+    const container = document.getElementById('players-list');
+    if (!container) return;
+
+    container.innerHTML = state.players.map(p => {
+      const roleColor = p.role === 'Bowler' ? 'text-secondary' : (p.role === 'All-Rounder' ? 'text-primary' : 'text-on-surface');
+      const borderColor = p.role === 'Bowler' ? 'border-secondary' : 'border-primary';
+      const avatarHtml = p.avatar
+        ? `<img src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}" class="w-12 h-12 rounded-full object-cover border ${borderColor}">`
+        : `<div class="w-12 h-12 rounded-full bg-surface-container-highest text-secondary flex items-center justify-center font-headline text-headline-md">${escapeHtml(getInitials(p.name))}</div>`;
+
+      return `
+        <a href="#screen-profile" data-player-id="${escapeHtml(p.id)}" data-name="${escapeHtml((p.name + ' ' + p.team).toLowerCase())}" data-role="${escapeHtml(p.role)}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="player-card flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface-container border border-outline-variant hover:border-primary transition-colors duration-score-flash ease-score-flash">
+          <div class="flex items-center gap-gutter-md">
+            <div class="relative">
+              ${avatarHtml}
+              <span class="absolute -bottom-1 -right-1 px-gutter-xs rounded bg-surface-container-highest text-on-surface font-score text-label-sm tabular-nums">#${escapeHtml(p.jersey || '00')}</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${escapeHtml(p.name)}</h2>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high ${roleColor} font-label text-label-sm">${escapeHtml(p.role)}</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">${escapeHtml(p.summary || `${p.team} · ${p.runs || 0} Runs · ${p.wickets || 0} Wkts`)}</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+      `;
+    }).join('');
+
+    filterPlayers();
+  }
+
+  function renderProfileScreen(playerId) {
+    const p = state.players.find(item => item.id === playerId) || state.players[0];
+    if (!p) return;
+
+    document.getElementById('profile-jersey').textContent = `JERSEY #${p.jersey || '00'}`;
+    document.getElementById('profile-name').textContent = p.name;
+    document.getElementById('profile-role').textContent = p.role;
+    document.getElementById('profile-team').textContent = p.teamRoleLabel || p.team;
+    document.getElementById('profile-style').textContent = p.style || `${p.role} · Bhim Cup 2026`;
+    document.getElementById('profile-runs').textContent = String(p.runs ?? 0);
+    document.getElementById('profile-avg').textContent = String(p.avg ?? '0.0');
+    document.getElementById('profile-wickets').textContent = String(p.wickets ?? 0);
+    document.getElementById('profile-econ').textContent = String(p.econ ?? '0.00');
+    document.getElementById('profile-best-perf').textContent = p.bestPerf || '—';
+    document.getElementById('profile-best-vs').textContent = p.bestVs || `${p.team} · Bhim Cup 2026`;
+
+    const avatarWrap = document.getElementById('profile-avatar-wrap');
+    if (p.avatar) {
+      avatarWrap.innerHTML = `<img id="profile-avatar" src="${escapeHtml(p.avatar)}" alt="${escapeHtml(p.name)}" class="w-20 h-20 rounded-lg object-cover border-2 border-secondary shrink-0">`;
+    } else {
+      avatarWrap.innerHTML = `<div class="w-20 h-20 rounded-lg bg-surface-container-highest border-2 border-secondary flex items-center justify-center font-headline text-display-sm text-secondary shrink-0">${escapeHtml(getInitials(p.name))}</div>`;
+    }
+
+    const recentWrap = document.getElementById('profile-recent-form');
+    const forms = Array.isArray(p.recentForm) && p.recentForm.length ? p.recentForm : ['Active Squad Member · Season 4'];
+    recentWrap.innerHTML = forms.map((f, idx) => `
+      <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high ${idx === 0 ? 'text-primary border border-primary' : 'text-on-surface border border-outline-variant'}">
+        <span data-design-text-token="label-md" class="font-label text-label-md">${escapeHtml(f)}</span>
+      </span>
+    `).join('');
+  }
+
+  document.getElementById('players-list').addEventListener('click', (e) => {
+    const card = e.target.closest('.player-card');
+    if (card) {
+      e.preventDefault();
+      state.selectedPlayerId = card.getAttribute('data-player-id');
+      renderProfileScreen(state.selectedPlayerId);
+      showScreen('screen-profile');
+    }
+  });
+
+  function filterPlayers() {
+    const searchInput = document.getElementById('player-search');
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    document.querySelectorAll('.player-card').forEach(card => {
+      const name = card.getAttribute('data-name') || '';
+      const role = card.getAttribute('data-role') || '';
+      const matchesRole = state.activeRoleFilter === 'all' || role === state.activeRoleFilter;
+      const matchesQuery = !query || name.includes(query) || role.toLowerCase().includes(query);
+      card.classList.toggle('hidden', !(matchesRole && matchesQuery));
+    });
+  }
+
+  document.getElementById('player-search').addEventListener('input', filterPlayers);
+  document.querySelectorAll('.role-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      state.activeRoleFilter = chip.getAttribute('data-role');
+      document.querySelectorAll('.role-chip').forEach(c => {
+        const active = c === chip;
+        c.setAttribute('aria-pressed', active ? 'true' : 'false');
+        c.className = active
+          ? 'role-chip px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-md shrink-0'
+          : 'role-chip px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md shrink-0';
+      });
+      filterPlayers();
+    });
+  });
+
+  // ---------- Render: Admin Dashboard Controls ----------
+  function renderAdminDashboard() {
+    const m = state.liveMatch;
+    if (m) {
+      document.getElementById('admin-live-match-title').textContent = `${m.teamA} vs ${m.teamB}`;
+      document.getElementById('admin-batting-label').textContent = `${m.teamA} Batting`;
+      document.getElementById('admin-live-status-label').textContent = m.status === 'results' ? 'FINAL' : 'LIVE';
+      document.getElementById('live-score-text').textContent = `${m.runs}/${m.wickets}`;
+      document.getElementById('live-overs-text').textContent = `${formatOvers(m.balls)} Ov`;
+      document.getElementById('input-runs').value = m.runs;
+      document.getElementById('input-wkts').value = m.wickets;
+      document.getElementById('input-overs').value = formatOvers(m.balls);
+    }
+
+    // POTM selector
+    const potmSelect = document.getElementById('potm-select');
+    const selectedPotm = potmSelect.value || m?.potmKey || state.players[0]?.id || 'rohit';
+    potmSelect.innerHTML = state.players.map(p => `
+      <option value="${escapeHtml(p.id)}">${escapeHtml(p.potmLabel || `${p.name} (${p.team}) — ${p.runs || 0} Runs, ${p.wickets || 0} Wkts`)}</option>
+    `).join('');
+    if (state.players.some(p => p.id === selectedPotm)) {
+      potmSelect.value = selectedPotm;
+    }
+    updatePotmPreview(potmSelect.value);
+
+    // Fixture selector
+    const fixtureSelect = document.getElementById('fixture-select');
+    const prevFixtureVal = fixtureSelect.value || 'new';
+    const upcomingFixtures = state.matches.filter(item => item.status === 'upcoming');
+    fixtureSelect.innerHTML = `<option value="new">+ Add New Fixture</option>` +
+      upcomingFixtures.map(f => `<option value="${escapeHtml(f.id)}">Edit: ${escapeHtml(f.teamA)} vs ${escapeHtml(f.teamB)} (${escapeHtml(f.startTime)})</option>`).join('');
+    if ([...fixtureSelect.options].some(o => o.value === prevFixtureVal)) {
+      fixtureSelect.value = prevFixtureVal;
+    }
+
+    // Team dropdowns
+    const playerTeamSelect = document.getElementById('new-player-team');
+    const prevPlayerTeam = playerTeamSelect.value;
+    playerTeamSelect.innerHTML = state.teams.map(t => `<option value="${escapeHtml(t.name)}">${escapeHtml(t.name)}</option>`).join('');
+    if (prevPlayerTeam && state.teams.some(t => t.name === prevPlayerTeam)) {
+      playerTeamSelect.value = prevPlayerTeam;
+    }
+
+    const teamEditSelect = document.getElementById('team-edit-select');
+    const prevTeamEdit = teamEditSelect.value || 'new';
+    teamEditSelect.innerHTML = `<option value="new">+ Add New Team</option>` +
+      state.teams.map(t => `<option value="${escapeHtml(t.id)}">Edit: ${escapeHtml(t.name)} (${Number(t.pts) || 0} Pts)</option>`).join('');
+    if ([...teamEditSelect.options].some(o => o.value === prevTeamEdit)) {
+      teamEditSelect.value = prevTeamEdit;
+    }
+  }
+
+  function updatePotmPreview(playerId) {
+    const p = state.players.find(item => item.id === playerId) || state.players[0];
+    if (!p) return;
+    document.getElementById('potm-name').textContent = p.name;
+    document.getElementById('potm-team').textContent = p.potmSub || `${p.team} · ${p.role}`;
+    document.getElementById('potm-stats').textContent = p.potmStats || `${p.runs || 0} Runs & ${p.wickets || 0} Wkts`;
+    const avatarEl = document.getElementById('potm-avatar');
+    avatarEl.src = p.avatar || 'https://lh3.googleusercontent.com/aida/ALJJyrAaZqwG1LMifRJLyu13wfoadJnx5BMebxnU_oQRM8pnfhmP32TwTMVRSmAt1-di0S-BeQswQd_na4UApkPmsu9tCaY8uV5vopdgbPgWAVEU4fIwovMpJdSs6pG8iS9DhEhdtHLYE26m56cuLaJZcuja3YF7nfXToumKxaAd0b9AiShBhb1t5ecQuG569A_ErCpgmucdGQ9yfzKIz4WW19tmLCzlLH-qd14n-pg8iG0a5G8dUVY';
+    avatarEl.alt = p.name;
+    const tag = p.id === 'rohit' ? 'Auto-Calculated' : 'Manual Override';
+    document.getElementById('potm-mode-tag').querySelector('span').textContent = tag;
+  }
+
+  // ---------- Firestore Seeding (only runs when authenticated & empty) ----------
+  async function seedFirestoreIfEmpty() {
+    if (!auth.currentUser || state.seeded) return;
+    state.seeded = true;
+    try {
+      const liveSnap = await getDocs(collection(db, 'live_scoreboard'));
+      if (liveSnap.empty) {
+        await setDoc(doc(db, 'live_scoreboard', 'live_match'), {
+          ...DEFAULT_LIVE_MATCH,
+          updatedAt: serverTimestamp()
+        });
+      }
+
+      const matchSnap = await getDocs(collection(db, 'matches'));
+      if (matchSnap.empty) {
+        for (const m of DEFAULT_MATCHES) {
+          await setDoc(doc(db, 'matches', m.id), { ...m, updatedAt: serverTimestamp() });
+        }
+      }
+
+      const teamSnap = await getDocs(collection(db, 'teams'));
+      if (teamSnap.empty) {
+        for (const t of DEFAULT_TEAMS) {
+          await setDoc(doc(db, 'teams', t.id), { ...t, updatedAt: serverTimestamp() });
+        }
+      }
+
+      const playerSnap = await getDocs(collection(db, 'players'));
+      if (playerSnap.empty) {
+        for (const p of DEFAULT_PLAYERS) {
+          await setDoc(doc(db, 'players', p.id), { ...p, updatedAt: serverTimestamp() });
+        }
+      }
+    } catch (err) {
+      console.warn('Firestore initial seed check:', err);
+    }
+  }
+
+  // ---------- Real-Time Firestore Listeners ----------
+  function initFirestoreListeners() {
+    onSnapshot(doc(db, 'live_scoreboard', 'live_match'), (snap) => {
+      if (snap.exists()) {
+        state.liveMatch = { id: snap.id, ...snap.data() };
+        renderMatchesScreen();
+        renderAdminDashboard();
+      }
+    }, (err) => console.warn('Live scoreboard listener:', err.message));
+
+    onSnapshot(collection(db, 'matches'), (snap) => {
+      if (!snap.empty) {
+        state.matches = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderMatchesScreen();
+        renderWelcomeCounts();
+        renderAdminDashboard();
+      }
+    }, (err) => console.warn('Matches listener:', err.message));
+
+    onSnapshot(collection(db, 'teams'), (snap) => {
+      if (!snap.empty) {
+        state.teams = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderStandingsScreen();
+        renderWelcomeCounts();
+        renderAdminDashboard();
+      }
+    }, (err) => console.warn('Teams listener:', err.message));
+
+    onSnapshot(collection(db, 'players'), (snap) => {
+      if (!snap.empty) {
+        state.players = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPlayersScreen();
+        renderProfileScreen(state.selectedPlayerId);
+        renderAdminDashboard();
+      }
+    }, (err) => console.warn('Players listener:', err.message));
+  }
+
+  // ---------- Firebase Auth (Email & Password) ----------
+  const loginForm = document.getElementById('admin-login-form');
+  const loginError = document.getElementById('admin-login-error');
+  const loginBtn = document.getElementById('admin-login-submit');
+  const loginBtnText = document.getElementById('admin-login-btn-text');
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    loginError.classList.add('hidden');
+    loginError.textContent = '';
+
+    const email = document.getElementById('admin-email').value.trim();
+    const password = document.getElementById('admin-password').value;
+
+    if (!email || !password) {
+      loginError.textContent = 'Please enter both admin email and password.';
+      loginError.classList.remove('hidden');
+      return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtnText.textContent = 'Signing in...';
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      showScreen('screen-admin_dashboard');
+    } catch (err) {
+      let msg = 'Authentication failed. Check your email and password.';
+      if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+        msg = 'Invalid admin email or password.';
+      } else if (err.code === 'auth/invalid-email') {
+        msg = 'Please enter a valid email address.';
+      } else if (err.code === 'auth/too-many-requests') {
+        msg = 'Too many failed attempts. Please try again later.';
+      }
+      loginError.textContent = msg;
+      loginError.classList.remove('hidden');
+    } finally {
+      loginBtn.disabled = false;
+      loginBtnText.textContent = 'Open Admin Console';
+    }
+  });
+
+  document.getElementById('admin-signout-btn').addEventListener('click', async () => {
+    try {
+      await signOut(auth);
+      showScreen('screen-admin_login');
+    } catch (err) {
+      showToast('Sign out failed', true);
+    }
+  });
+
+  onAuthStateChanged(auth, async (user) => {
+    state.currentUser = user;
+    const emailLabel = document.getElementById('admin-user-email');
+    document.querySelectorAll('.admin-nav-link').forEach(link => {
+      link.setAttribute('data-nav', user ? 'screen-admin_dashboard' : 'screen-admin_login');
+      link.setAttribute('href', user ? '#screen-admin_dashboard' : '#screen-admin_login');
+    });
+
+    if (user) {
+      if (emailLabel) emailLabel.textContent = `Signed in: ${user.email}`;
+      await seedFirestoreIfEmpty();
+      if (state.currentScreen === 'screen-admin_login') {
+        showScreen('screen-admin_dashboard');
+      }
+      showToast('Live Synced');
+    } else {
+      if (emailLabel) emailLabel.textContent = 'Quick match scoring & tournament updates';
+      if (state.currentScreen === 'screen-admin_dashboard') {
+        showScreen('screen-admin_login');
+      }
+    }
+  });
+
+  // ---------- Admin Action 1: Live Scoreboard Control ----------
+  async function persistLiveScore(updatedFields, toastMessage) {
+    if (!requireAdminAuth()) return;
+    const scoreBox = document.getElementById('score-box');
+    const nextMatch = { ...state.liveMatch, ...updatedFields, updatedAt: serverTimestamp() };
+    state.liveMatch = { ...state.liveMatch, ...updatedFields };
+    renderMatchesScreen();
+    renderAdminDashboard();
+
+    scoreBox.classList.add('border-secondary');
+    setTimeout(() => scoreBox.classList.remove('border-secondary'), 250);
+
+    try {
+      await setDoc(doc(db, 'live_scoreboard', 'live_match'), nextMatch, { merge: true });
+      showToast(toastMessage);
+    } catch (err) {
+      console.error('Score update error:', err);
+      showToast('Firestore save failed', true);
+    }
+  }
+
+  document.querySelectorAll('.score-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!requireAdminAuth()) return;
+      const add = parseInt(btn.getAttribute('data-runs'), 10);
+      const m = state.liveMatch;
+      state.scoreHistory.push({
+        runs: m.runs,
+        wickets: m.wickets,
+        balls: m.balls,
+        recentBalls: [...(m.recentBalls || [])],
+        lastEvent: m.lastEvent
+      });
+      const nextRecent = [...(m.recentBalls || []), String(add)].slice(-6);
+      const nextEvent = add >= 4 ? `${add}!` : `+${add}`;
+      persistLiveScore({
+        runs: (Number(m.runs) || 0) + add,
+        balls: (Number(m.balls) || 0) + 1,
+        recentBalls: nextRecent,
+        lastEvent: nextEvent,
+        status: 'live'
+      }, `+${add} Saved`);
+    });
+  });
+
+  document.getElementById('wicket-btn').addEventListener('click', () => {
+    if (!requireAdminAuth()) return;
+    const m = state.liveMatch;
+    if ((Number(m.wickets) || 0) >= 10) return;
+    state.scoreHistory.push({
+      runs: m.runs,
+      wickets: m.wickets,
+      balls: m.balls,
+      recentBalls: [...(m.recentBalls || [])],
+      lastEvent: m.lastEvent
+    });
+    const nextRecent = [...(m.recentBalls || []), 'W'].slice(-6);
+    persistLiveScore({
+      wickets: (Number(m.wickets) || 0) + 1,
+      balls: (Number(m.balls) || 0) + 1,
+      recentBalls: nextRecent,
+      lastEvent: 'WICKET!',
+      status: 'live'
+    }, 'Wicket Saved');
+  });
+
+  document.getElementById('undo-btn').addEventListener('click', () => {
+    if (!requireAdminAuth()) return;
+    const prev = state.scoreHistory.pop();
+    if (!prev) {
+      showToast('Nothing to undo');
+      return;
+    }
+    persistLiveScore({
+      runs: prev.runs,
+      wickets: prev.wickets,
+      balls: prev.balls,
+      recentBalls: prev.recentBalls,
+      lastEvent: prev.lastEvent
+    }, 'Reverted');
+  });
+
+  document.getElementById('apply-score-btn').addEventListener('click', () => {
+    if (!requireAdminAuth()) return;
+    const m = state.liveMatch;
+    state.scoreHistory.push({
+      runs: m.runs,
+      wickets: m.wickets,
+      balls: m.balls,
+      recentBalls: [...(m.recentBalls || [])],
+      lastEvent: m.lastEvent
+    });
+    const runsVal = Math.max(0, parseInt(document.getElementById('input-runs').value, 10) || 0);
+    const wktsVal = Math.min(10, Math.max(0, parseInt(document.getElementById('input-wkts').value, 10) || 0));
+    const oversRaw = (document.getElementById('input-overs').value || '0.0').split('.');
+    const wholeOvers = Math.max(0, parseInt(oversRaw[0], 10) || 0);
+    const remBalls = Math.min(5, Math.max(0, parseInt(oversRaw[1], 10) || 0));
+    const ballsVal = wholeOvers * 6 + remBalls;
+
+    persistLiveScore({
+      runs: runsVal,
+      wickets: wktsVal,
+      balls: ballsVal,
+      status: 'live'
+    }, 'Score Published');
+  });
+
+  // ---------- Admin Action 2: POTM & Publish Match Result ----------
+  document.getElementById('potm-select').addEventListener('change', (e) => {
+    if (!requireAdminAuth()) return;
+    updatePotmPreview(e.target.value);
+    showToast('POTM Selected');
+  });
+
+  document.getElementById('publish-result-btn').addEventListener('click', async () => {
+    if (!requireAdminAuth()) return;
+    const m = state.liveMatch;
+    const potmId = document.getElementById('potm-select').value;
+    const potmPlayer = state.players.find(p => p.id === potmId) || state.players[0];
+
+    const runs = Number(m.runs) || 0;
+    const wkts = Number(m.wickets) || 0;
+    const target = Number(m.target) || 149;
+    let summary = '';
+    if (runs >= target) {
+      summary = `${m.teamA} won by ${Math.max(1, 10 - wkts)} wickets`;
+    } else if (runs === target - 1) {
+      summary = 'Match Tied';
+    } else {
+      summary = `${m.teamB} won by ${target - 1 - runs} runs`;
+    }
+
+    const resultId = `result_match_${m.matchNumber || 9}`;
+    const resultDoc = {
+      id: resultId,
+      status: 'results',
+      matchNumber: m.matchNumber || 9,
+      teamA: m.teamA,
+      teamAScore: `${runs}/${wkts} (${formatOvers(m.balls)})`,
+      teamB: m.teamB,
+      teamBScore: `${m.teamBScore} (${String(m.teamBOvers || '').replace(' Ov', '')})`,
+      ground: m.ground || 'Bhim Ground',
+      startTime: 'Today',
+      resultSummary: summary,
+      potm: potmPlayer ? {
+        name: potmPlayer.name,
+        team: potmPlayer.team,
+        stats: potmPlayer.potmStats || `${potmPlayer.runs || 0} Runs · ${potmPlayer.wickets || 0} Wkts`,
+        avatar: potmPlayer.avatar || '',
+        tag: potmPlayer.id === 'rohit' ? 'Auto-Calculated' : 'Admin Selected'
+      } : null,
+      order: 1,
+      updatedAt: serverTimestamp()
+    };
+
+    try {
+      await setDoc(doc(db, 'matches', resultId), resultDoc, { merge: true });
+      await setDoc(doc(db, 'live_scoreboard', 'live_match'), {
+        ...m,
+        status: 'results',
+        resultSummary: summary,
+        potmKey: potmId,
+        lastEvent: 'FINAL',
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      showToast('Result Published');
+    } catch (err) {
+      console.error('Publish result error:', err);
+      showToast('Publish failed', true);
+    }
+  });
+
+  // ---------- Admin Action 3: Add or Edit Fixture ----------
+  document.getElementById('fixture-select').addEventListener('change', (e) => {
+    const val = e.target.value;
+    if (val === 'new') {
+      document.getElementById('fixture-team-a').value = '';
+      document.getElementById('fixture-team-b').value = '';
+      document.getElementById('fixture-ground').value = 'Bhim Ground';
+      document.getElementById('fixture-time').value = 'Tomorrow, 4:00 PM';
+      return;
+    }
+    const found = state.matches.find(item => item.id === val);
+    if (found) {
+      document.getElementById('fixture-team-a').value = found.teamA || '';
+      document.getElementById('fixture-team-b').value = found.teamB || '';
+      document.getElementById('fixture-ground').value = found.ground || '';
+      document.getElementById('fixture-time').value = found.startTime || '';
+    }
+  });
+
+  document.getElementById('save-fixture-btn').addEventListener('click', async () => {
+    if (!requireAdminAuth()) return;
+    const selectedId = document.getElementById('fixture-select').value;
+    const teamA = document.getElementById('fixture-team-a').value.trim();
+    const teamB = document.getElementById('fixture-team-b').value.trim();
+    const ground = document.getElementById('fixture-ground').value.trim() || 'Bhim Ground';
+    const startTime = document.getElementById('fixture-time').value.trim() || 'TBD';
+
+    if (!teamA || !teamB) {
+      showToast('Enter Team A & B', true);
+      return;
+    }
+
+    try {
+      const payload = {
+        status: 'upcoming',
+        teamA,
+        teamB,
+        ground,
+        startTime,
+        note: '16 Overs Tournament Fixture',
+        order: 0,
+        updatedAt: serverTimestamp()
+      };
+      if (selectedId && selectedId !== 'new') {
+        await setDoc(doc(db, 'matches', selectedId), { id: selectedId, ...payload }, { merge: true });
+        showToast('Fixture Updated');
+      } else {
+        const docRef = await addDoc(collection(db, 'matches'), payload);
+        await setDoc(docRef, { id: docRef.id }, { merge: true });
+        showToast('Fixture Added');
+      }
+      document.getElementById('fixture-select').value = 'new';
+    } catch (err) {
+      console.error('Fixture save error:', err);
+      showToast('Fixture save failed', true);
+    }
+  });
+
+  // ---------- Admin Action 4: Add Player or Team/Standings ----------
+  const modePlayerBtn = document.getElementById('roster-mode-player');
+  const modeTeamBtn = document.getElementById('roster-mode-team');
+  const playerFormEl = document.getElementById('admin-player-form');
+  const teamFormEl = document.getElementById('admin-team-form');
+
+  function setRosterMode(mode) {
+    const isPlayer = mode === 'player';
+    modePlayerBtn.className = isPlayer
+      ? 'px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm'
+      : 'px-gutter-sm py-gutter-xs rounded text-on-surface-variant font-label text-label-sm';
+    modeTeamBtn.className = !isPlayer
+      ? 'px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm'
+      : 'px-gutter-sm py-gutter-xs rounded text-on-surface-variant font-label text-label-sm';
+    playerFormEl.classList.toggle('hidden', !isPlayer);
+    playerFormEl.classList.toggle('flex', isPlayer);
+    teamFormEl.classList.toggle('hidden', isPlayer);
+    teamFormEl.classList.toggle('flex', !isPlayer);
+  }
+
+  modePlayerBtn.addEventListener('click', () => setRosterMode('player'));
+  modeTeamBtn.addEventListener('click', () => setRosterMode('team'));
+
+  document.getElementById('save-player-btn').addEventListener('click', async () => {
+    if (!requireAdminAuth()) return;
+    const name = document.getElementById('new-player-name').value.trim();
+    const role = document.getElementById('new-player-role').value;
+    const team = document.getElementById('new-player-team').value || 'Bhim XI';
+    const jersey = document.getElementById('new-player-jersey').value.trim() || String(Math.floor(10 + Math.random() * 89));
+
+    if (!name) {
+      showToast('Enter Player Name', true);
+      return;
+    }
+
+    try {
+      const playerDoc = {
+        name,
+        team,
+        teamRoleLabel: team,
+        role,
+        jersey,
+        style: `${role} · Bhim Cup 2026`,
+        runs: 0,
+        avg: '0.0',
+        wickets: 0,
+        econ: '0.00',
+        summary: `${team} · 0 Runs · 0 Wkts`,
+        potmSub: `${team} · Squad Player`,
+        potmStats: '0 Runs & 0 Wkts',
+        potmLabel: `${name} (${team}) — ${role}`,
+        bestPerf: 'Debut Season',
+        bestVs: `${team} · Bhim Cup 2026`,
+        avatar: '',
+        recentForm: ['Added to Season 4 Squad'],
+        updatedAt: serverTimestamp()
+      };
+      const ref = await addDoc(collection(db, 'players'), playerDoc);
+      await setDoc(ref, { id: ref.id }, { merge: true });
+
+      // Increment team player count if team exists
+      const targetTeam = state.teams.find(t => t.name === team);
+      if (targetTeam) {
+        await setDoc(doc(db, 'teams', targetTeam.id), {
+          playersCount: (Number(targetTeam.playersCount) || 0) + 1
+        }, { merge: true });
+      }
+
+      document.getElementById('new-player-name').value = '';
+      document.getElementById('new-player-jersey').value = '';
+      showToast('Player Added');
+    } catch (err) {
+      console.error('Add player error:', err);
+      showToast('Add player failed', true);
+    }
+  });
+
+  document.getElementById('team-edit-select').addEventListener('change', (e) => {
+    const val = e.target.value;
+    if (val === 'new') {
+      document.getElementById('new-team-name').value = '';
+      document.getElementById('new-team-captain').value = '';
+      document.getElementById('team-played').value = '0';
+      document.getElementById('team-won').value = '0';
+      document.getElementById('team-lost').value = '0';
+      document.getElementById('team-nrr').value = '+0.00';
+      return;
+    }
+    const t = state.teams.find(item => item.id === val);
+    if (t) {
+      document.getElementById('new-team-name').value = t.name || '';
+      document.getElementById('new-team-captain').value = t.captain || '';
+      document.getElementById('team-played').value = t.played ?? 0;
+      document.getElementById('team-won').value = t.won ?? 0;
+      document.getElementById('team-lost').value = t.lost ?? 0;
+      document.getElementById('team-nrr').value = t.nrr || '+0.00';
+    }
+  });
+
+  document.getElementById('save-team-btn').addEventListener('click', async () => {
+    if (!requireAdminAuth()) return;
+    const selectedId = document.getElementById('team-edit-select').value;
+    const name = document.getElementById('new-team-name').value.trim();
+    const captain = document.getElementById('new-team-captain').value.trim() || 'TBD';
+    const played = Math.max(0, parseInt(document.getElementById('team-played').value, 10) || 0);
+    const won = Math.max(0, parseInt(document.getElementById('team-won').value, 10) || 0);
+    const lost = Math.max(0, parseInt(document.getElementById('team-lost').value, 10) || 0);
+    const nrr = document.getElementById('team-nrr').value.trim() || '+0.00';
+    const pts = won * 2;
+
+    if (!name) {
+      showToast('Enter Team Name', true);
+      return;
+    }
+
+    try {
+      const existing = state.teams.find(t => t.id === selectedId);
+      const payload = {
+        name,
+        short: getInitials(name),
+        captain,
+        playersCount: existing ? (Number(existing.playersCount) || 11) : 11,
+        played,
+        won,
+        lost,
+        nrr,
+        pts,
+        form: existing?.form || (won > 0 ? ['W'] : ['L']),
+        updatedAt: serverTimestamp()
+      };
+
+      if (selectedId && selectedId !== 'new') {
+        await setDoc(doc(db, 'teams', selectedId), { id: selectedId, ...payload }, { merge: true });
+        showToast('Standings Updated');
+      } else {
+        const ref = await addDoc(collection(db, 'teams'), payload);
+        await setDoc(ref, { id: ref.id }, { merge: true });
+        showToast('Team Added');
+      }
+    } catch (err) {
+      console.error('Save team error:', err);
+      showToast('Save team failed', true);
+    }
+  });
+
+  // ---------- Initial Render & Real-Time Boot ----------
+  renderWelcomeCounts();
+  renderMatchesScreen();
+  renderStandingsScreen();
+  renderPlayersScreen();
+  renderProfileScreen(state.selectedPlayerId);
+  renderAdminDashboard();
+  initFirestoreListeners();
+</script>
+</body>
+</html>
