@@ -9,6 +9,14 @@
   <meta property="og:description" content="Live village cricket tournament scores, standings, player stats, and admin scoring console.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0D1322">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bhim Predictors">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz48cmVjdCB3aWR0aD0nNTEyJyBoZWlnaHQ9JzUxMicgcng9JzExMicgZmlsbD0nIzBEMTMyMicvPjxwYXRoIGQ9J00yNTYgNjRMNDAwIDEyMFYyNDhDNDAwIDM0NCAzMzIgNDEyIDI1NiA0NDhDMTgwIDQxMiAxMTIgMzQ0IDExMiAyNDhWMTIwTDI1NiA2NFonIGZpbGw9JyMxOTFGMkYnIHN0cm9rZT0nIzRFREVBMycgc3Ryb2tlLXdpZHRoPScxOCcvPjxwYXRoIGQ9J00xNzYgMzM2TDMyOCAxNjhNMzM2IDMzNkwxODQgMTY4JyBzdHJva2U9JyNGRkI5NUYnIHN0cm9rZS13aWR0aD0nMjQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzI1NicgY3k9JzE5Micgcj0nNDQnIGZpbGw9JyM0RURFQTMnLz48cGF0aCBkPSdNMjIyIDE3MkMyNDIgMTg4IDI3MCAxOTYgMjkwIDIxMicgc3Ryb2tlPScjMDAzODI0JyBzdHJva2Utd2lkdGg9JzEwJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48L3N2Zz4=">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEhUlEQVR42u3dQW7UQBCG0VyAFStWSIg9W07BFTgcp+AyXCVISJGiEM14bHe76u+3+Na43U/O4LFrnj58/PIspfTkJAhoCWgJaAloAS0BLQEtAS0BLaAloCWgJaAloAW0BLQEtAS0BLSAloCWgJaAloAW0FP68eeXmgc00EADLaCBFtBAC2iggQb6FuhPn7+pWEADDTTQQAMNtIAGWkADDTTQQAMNNEBAAy2ggRbQQAMNNNBAAy2ggRbQQAtooIEGGmiggRbQQAtooAU00EADvQjotLUAXQz08++f/zV6w0eub+R6gC4O+r3NPwPBkZkWFdcDdAPQtzZ/L4Izh7VUWA/QYaAfQTBiAtFVawE6GPQWCCPHas1cB9BAT5kVBzTQp4K+heHp+9d/XQH6rDUAvcBdji0gXjC/bhbqqzED3eg+9FYY74EeBbsaZqALf1O4B8jLcd1CfTbsSpiBLv7V96NQ3h7fDNSVMAPd4FmOI6BnwK6EGegmDycdBT3yY0glzEA3etruKOhRV+tKmIEOAv0oxDNhAw10CdRnwK6EGeiGD/ifDfro5+tKmIFu+sbK2aCPXK0rYQa68StYI0DvgV0JM9DN3ykcBfqRjyGVMAMd8JLsSNT3YFfDDHTIW98jQd+CXQ0z0EFjDGagfg27Imagw+ZyzAD99rOzuRxAt79KV706Ax04OWk06sqYgQ4dBTYKdXXMQAfPtjvzdl7F23NALzis8ei3idW+BQTa9NHNz1FXe64ZaKBPezexK2agF5oPvQJmoBcbeJ6OGWiggQbaRw6ggQYaaKDd5QAa6AGY3YcGOg6zbwqBjsPsWQ6gW2CuNhIXaKBPGTyegBro0DdW9oLsjhrowJdkj0LsjBrosDEGV4A2xgDoslfn7ldpoMMmJ50JryNqoINm240A1w010EHTR0dB64Qa6KD50COBdUENdNAE/9GwOqAGOug3VmaAqo4a6KCfdZsFqTJqoIN+eHMmoKqogQ76aeTKoP00MtDl/7wDDXTcXYVqxwh0UdCdvsyodKxAFwTd8RmKKscMdDHQnZ9FrnDsQBcCnfAK1NVrALoI6KQ3r69cC9AFQCcOfLlqTUA3A506Tw/oAqiB7gG6iqFSoEeiTp3VPHttlTGXBD0KdSrmmeurjnkp0Pc2vTPmWesDugnqBMyj19cBc2nQo/+TqDzM5UFDDXMcaKhhjgMNNcxLgIZ6vcdDY0BDDXMcaKhhjgMNNcxxoKGGOQ401DDHgYYa5jjQt1CD/Rjk7phjQEMNcxxoqGGOAw312pgjQd9DvRrse+cibe8jQUO9JuZo0CvDXhHyMqBXQ70y5mVAb0HdHfaW9a2wz8uA3oq6G+yta1plj5cCnQQbZKB3oa4G+5HjXnFflwW9B/ZVuB89xpX3c3nQe1DPwL33mFbfS6BPgH0U+Rn/rv0DeijsWdkvoCNg2x+gI2DbD6Db43begW6P2/kFujVw5w9oCWgBLQEtAS0BLQEtoCWgJaAloCWgBbQEtAS0BLSAdiIEtAS0BLQEtICWgJaAloCWNvQXFiu/g0tj6NcAAAAASUVORK5CYII=">
+  <link rel="manifest" href="data:application/manifest+json;base64,eyJpZCI6Ii4vIiwibmFtZSI6IkJoaW0gUHJlZGljdG9ycyIsInNob3J0X25hbWUiOiJCaGltIFByZWRpY3RvcnMiLCJkZXNjcmlwdGlvbiI6IkxpdmUgdmlsbGFnZSBjcmlja2V0IHRvdXJuYW1lbnQgc2NvcmVzLCBzdGFuZGluZ3MsIHBsYXllciBzdGF0cywgYW5kIGFkbWluIHNjb3JpbmcgY29uc29sZS4iLCJzdGFydF91cmwiOiIuLyIsInNjb3BlIjoiLi8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjMEQxMzIyIiwidGhlbWVfY29sb3IiOiIjMEQxMzIyIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owbmFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jbklIWnBaWGRDYjNnOUp6QWdNQ0ExTVRJZ05URXlKejQ4Y21WamRDQjNhV1IwYUQwbk5URXlKeUJvWldsbmFIUTlKelV4TWljZ2NuZzlKekV4TWljZ1ptbHNiRDBuSXpCRU1UTXlNaWN2UGp4d1lYUm9JR1E5SjAweU5UWWdOalJNTkRBd0lERXlNRll5TkRoRE5EQXdJRE0wTkNBek16SWdOREV5SURJMU5pQTBORGhETVRnd0lEUXhNaUF4TVRJZ016UTBJREV4TWlBeU5EaFdNVEl3VERJMU5pQTJORm9uSUdacGJHdzlKeU14T1RGR01rWW5JSE4wY205clpUMG5JelJGUkVWQk15Y2djM1J5YjJ0bExYZHBaSFJvUFNjeE9DY3ZQanh3WVhSb0lHUTlKMDB4TnpZZ016TTJURE15T0NBeE5qaE5Nek0ySURNek5rd3hPRFFnTVRZNEp5QnpkSEp2YTJVOUp5TkdSa0k1TlVZbklITjBjbTlyWlMxM2FXUjBhRDBuTWpRbklITjBjbTlyWlMxc2FXNWxZMkZ3UFNkeWIzVnVaQ2N2UGp4amFYSmpiR1VnWTNnOUp6STFOaWNnWTNrOUp6RTVNaWNnY2owbk5EUW5JR1pwYkd3OUp5TTBSVVJGUVRNbkx6NDhjR0YwYUNCa1BTZE5Nakl5SURFM01rTXlORElnTVRnNElESTNNQ0F4T1RZZ01qa3dJREl4TWljZ2MzUnliMnRsUFNjak1EQXpPREkwSnlCemRISnZhMlV0ZDJsa2RHZzlKekV3SnlCemRISnZhMlV0YkdsdVpXTmhjRDBuY205MWJtUW5MejQ4TDNOMlp6ND0iLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkifSx7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owbmFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jbklIWnBaWGRDYjNnOUp6QWdNQ0ExTVRJZ05URXlKejQ4Y21WamRDQjNhV1IwYUQwbk5URXlKeUJvWldsbmFIUTlKelV4TWljZ2NuZzlKekV4TWljZ1ptbHNiRDBuSXpCRU1UTXlNaWN2UGp4d1lYUm9JR1E5SjAweU5UWWdOalJNTkRBd0lERXlNRll5TkRoRE5EQXdJRE0wTkNBek16SWdOREV5SURJMU5pQTBORGhETVRnd0lEUXhNaUF4TVRJZ016UTBJREV4TWlBeU5EaFdNVEl3VERJMU5pQTJORm9uSUdacGJHdzlKeU14T1RGR01rWW5JSE4wY205clpUMG5JelJGUkVWQk15Y2djM1J5YjJ0bExYZHBaSFJvUFNjeE9DY3ZQanh3WVhSb0lHUTlKMDB4TnpZZ016TTJURE15T0NBeE5qaE5Nek0ySURNek5rd3hPRFFnTVRZNEp5QnpkSEp2YTJVOUp5TkdSa0k1TlVZbklITjBjbTlyWlMxM2FXUjBhRDBuTWpRbklITjBjbTlyWlMxc2FXNWxZMkZ3UFNkeWIzVnVaQ2N2UGp4amFYSmpiR1VnWTNnOUp6STFOaWNnWTNrOUp6RTVNaWNnY2owbk5EUW5JR1pwYkd3OUp5TTBSVVJGUVRNbkx6NDhjR0YwYUNCa1BTZE5Nakl5SURFM01rTXlORElnTVRnNElESTNNQ0F4T1RZZ01qa3dJREl4TWljZ2MzUnliMnRsUFNjak1EQXpPREkwSnlCemRISnZhMlV0ZDJsa2RHZzlKekV3SnlCemRISnZhMlV0YkdsdVpXTmhjRDBuY205MWJtUW5MejQ4TDNOMlp6ND0iLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkifSx7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owbmFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jbklIWnBaWGRDYjNnOUp6QWdNQ0ExTVRJZ05URXlKejQ4Y21WamRDQjNhV1IwYUQwbk5URXlKeUJvWldsbmFIUTlKelV4TWljZ1ptbHNiRDBuSXpCRU1UTXlNaWN2UGp4bklIUnlZVzV6Wm05eWJUMG5kSEpoYm5Oc1lYUmxLRFV4TGpJZ05URXVNaWtnYzJOaGJHVW9NQzQ0S1NjK1BIQmhkR2dnWkQwblRUSTFOaUEyTkV3ME1EQWdNVEl3VmpJME9FTTBNREFnTXpRMElETXpNaUEwTVRJZ01qVTJJRFEwT0VNeE9EQWdOREV5SURFeE1pQXpORFFnTVRFeUlESTBPRll4TWpCTU1qVTJJRFkwV2ljZ1ptbHNiRDBuSXpFNU1VWXlSaWNnYzNSeWIydGxQU2NqTkVWRVJVRXpKeUJ6ZEhKdmEyVXRkMmxrZEdnOUp6RTRKeTgrUEhCaGRHZ2daRDBuVFRFM05pQXpNelpNTXpJNElERTJPRTB6TXpZZ016TTJUREU0TkNBeE5qZ25JSE4wY205clpUMG5JMFpHUWprMVJpY2djM1J5YjJ0bExYZHBaSFJvUFNjeU5DY2djM1J5YjJ0bExXeHBibVZqWVhBOUozSnZkVzVrSnk4K1BHTnBjbU5zWlNCamVEMG5NalUySnlCamVUMG5NVGt5SnlCeVBTYzBOQ2NnWm1sc2JEMG5JelJGUkVWQk15Y3ZQanh3WVhSb0lHUTlKMDB5TWpJZ01UY3lRekkwTWlBeE9EZ2dNamN3SURFNU5pQXlPVEFnTWpFeUp5QnpkSEp2YTJVOUp5TXdNRE00TWpRbklITjBjbTlyWlMxM2FXUjBhRDBuTVRBbklITjBjbTlyWlMxc2FXNWxZMkZ3UFNkeWIzVnVaQ2N2UGp3dlp6NDhMM04yWno0PSIsInNpemVzIjoiNTEyeDUxMiIsInR5cGUiOiJpbWFnZS9zdmcreG1sIiwicHVycG9zZSI6Im1hc2thYmxlIn1dfQ==">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -314,6 +322,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-label text-label-md">Admin Login</span>
         </a>
       </div>
+      <button id="pwa-install-btn" type="button" class="hidden w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-md rounded-md border border-primary/60 bg-surface-container text-primary hover:bg-primary hover:text-on-primary transition-colors duration-score-flash ease-score-flash">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">install_mobile</span>
+        <span class="font-label text-label-sm">Install App</span>
+      </button>
     </footer>
 
   </div>
@@ -3029,6 +3041,99 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   renderProfileScreen(state.selectedPlayerId);
   renderAdminDashboard();
   initFirestoreListeners();
+</script>
+
+<!-- ==================== PWA INSTALL GUIDE MODAL (iOS SAFARI) ==================== -->
+<div id="pwa-ios-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-page-margin" role="dialog" aria-modal="true" aria-labelledby="pwa-ios-title">
+  <div class="w-full max-w-sm rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md shadow-2xl">
+    <div class="flex items-center gap-gutter-sm text-primary">
+      <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">install_mobile</span>
+      <h2 id="pwa-ios-title" class="font-headline text-headline-md text-on-surface">Install Bhim Predictors</h2>
+    </div>
+    <p class="font-body text-body-md text-on-surface-variant">
+      1. Tap the <strong>Share</strong> icon in your Safari browser toolbar.<br>
+      2. Scroll down and tap <strong>Add to Home Screen</strong>.
+    </p>
+    <button id="pwa-ios-close-btn" type="button" class="w-full py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors">
+      Got it
+    </button>
+  </div>
+</div>
+
+<!-- ==================== PWA SERVICE WORKER & INSTALL HANDLER ==================== -->
+<script>
+  (function () {
+    // 1. Register inline/Blob Service Worker safely
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', async () => {
+        try {
+          const swCode = [
+            "const CACHE_NAME = 'bhim-predictors-v1';",
+            "self.addEventListener('install', () => { self.skipWaiting(); });",
+            "self.addEventListener('activate', (event) => { event.waitUntil(self.clients.claim()); });",
+            "self.addEventListener('fetch', (event) => {",
+            "  if (event.request.method !== 'GET') return;",
+            "  event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));",
+            "});"
+          ].join('\n');
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          await navigator.serviceWorker.register(swUrl);
+        } catch (_err) {
+          // Blob service workers may be restricted by browser security rules
+        }
+      });
+    }
+
+    // 2. In-App PWA Install Prompt UI (suppresses automatically in standalone mode)
+    const installBtn = document.getElementById('pwa-install-btn');
+    const iosModal = document.getElementById('pwa-ios-modal');
+    const iosCloseBtn = document.getElementById('pwa-ios-close-btn');
+    let deferredPrompt = null;
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent || '');
+
+    if (installBtn && !isStandalone && isIOS) {
+      installBtn.classList.remove('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn && !isStandalone) {
+        installBtn.classList.remove('hidden');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      if (installBtn) installBtn.classList.add('hidden');
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try {
+            const choice = await deferredPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              installBtn.classList.add('hidden');
+            }
+          } catch (_err) {}
+          deferredPrompt = null;
+        } else if (isIOS && iosModal) {
+          iosModal.classList.remove('hidden');
+        }
+      });
+    }
+
+    if (iosCloseBtn && iosModal) {
+      iosCloseBtn.addEventListener('click', () => {
+        iosModal.classList.add('hidden');
+      });
+    }
+  })();
 </script>
 </body>
 </html>
