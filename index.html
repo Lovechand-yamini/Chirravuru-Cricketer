@@ -291,6 +291,70 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .ch-stump-glow { animation: chStumpGlow 2.8s ease-in-out infinite; }
 
+    /* Player Role Animations (Bat / Ball / Striker Blink / Tournament Creator Highlight) */
+    @keyframes chRoleBatSwing {
+      0%, 100% { transform: rotate(-6deg) translate3d(0, 0, 0); }
+      50% { transform: rotate(9deg) translate3d(0, -1px, 0); }
+    }
+    .ch-role-bat {
+      display: inline-flex;
+      transform-origin: 75% 25%;
+      animation: chRoleBatSwing 2.2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes chRoleBallSpin {
+      0%, 100% { transform: rotate(-16deg) scale(1); }
+      50% { transform: rotate(16deg) scale(1.06); }
+    }
+    .ch-role-ball {
+      display: inline-flex;
+      animation: chRoleBallSpin 2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes chStrikerBatBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: rotate(-8deg) scale(1.08);
+        filter: drop-shadow(0 0 6px rgb(var(--ch-secondary) / 0.85));
+      }
+      50% {
+        opacity: 0.32;
+        transform: rotate(10deg) scale(0.95);
+        filter: drop-shadow(0 0 1px rgb(var(--ch-primary) / 0.25));
+      }
+    }
+    .ch-striker-bat-blink {
+      display: inline-flex;
+      transform-origin: 75% 25%;
+      animation: chStrikerBatBlink 0.95s ease-in-out infinite;
+      will-change: transform, opacity, filter;
+    }
+
+    @keyframes chCreatorPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 1px rgb(var(--ch-secondary) / 0.55), 0 0 18px -4px rgb(var(--ch-secondary) / 0.48);
+        border-color: rgb(var(--ch-secondary) / 0.85);
+      }
+      50% {
+        box-shadow: 0 0 0 2px rgb(var(--ch-primary) / 0.65), 0 0 24px 0px rgb(var(--ch-secondary) / 0.72);
+        border-color: rgb(var(--ch-primary) / 0.9);
+      }
+    }
+    .ch-creator-highlight {
+      animation: chCreatorPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes chCreatorDotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.25; transform: scale(0.75); }
+    }
+    .ch-creator-dot {
+      display: inline-block;
+      animation: chCreatorDotBlink 1.1s ease-in-out infinite;
+    }
+
     @keyframes chScreenEnter {
       from { opacity: 0.72; transform: translate3d(0, 8px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -396,6 +460,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .ch-ball-rock,
       .ch-bat-accent,
       .ch-stump-glow,
+      .ch-role-bat,
+      .ch-role-ball,
+      .ch-striker-bat-blink,
+      .ch-creator-highlight,
+      .ch-creator-dot,
       .ch-screen-enter,
       .animate-boundary,
       .animate-bar,
@@ -693,7 +762,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- CricHeroes Broadcast Tournament Header -->
       <section class="relative rounded-xl overflow-hidden ch-glass-card-primary ch-hover-lift">
-        <svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMid slice" class="w-full h-28 md:h-32 object-cover block" role="img" aria-label="Tournament Banner">
+        <svg viewBox="0 0 800 180" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full object-cover block pointer-events-none" role="img" aria-label="Tournament Banner">
           <defs>
             <linearGradient id="cupBannerGrad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#070B14"/>
@@ -701,28 +770,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <stop offset="100%" stop-color="#0F2634"/>
             </linearGradient>
           </defs>
-          <rect width="800" height="150" fill="url(#cupBannerGrad)"/>
-          <circle cx="680" cy="36" r="95" fill="#F43F5E" opacity="0.16"/>
-          <circle cx="730" cy="110" r="70" fill="#FBBF24" opacity="0.15"/>
-          <circle cx="590" cy="40" r="65" fill="#38BDF8" opacity="0.12"/>
-          <path d="M470 150 L580 55 L800 55 L800 150 Z" fill="#22C55E" opacity="0.12"/>
-          <g class="ch-bat-accent" transform="translate(650 22)" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+          <rect width="800" height="180" fill="url(#cupBannerGrad)"/>
+          <circle cx="680" cy="40" r="95" fill="#F43F5E" opacity="0.16"/>
+          <circle cx="730" cy="125" r="70" fill="#FBBF24" opacity="0.15"/>
+          <circle cx="590" cy="45" r="65" fill="#38BDF8" opacity="0.12"/>
+          <path d="M470 180 L580 65 L800 65 L800 180 Z" fill="#22C55E" opacity="0.12"/>
+          <g class="ch-bat-accent" transform="translate(650 28)" fill="none" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45">
             <path d="M22 14H66V38C66 53 56 64 44 64C32 64 22 53 22 38V14Z" fill="#FBBF24" fill-opacity="0.20"/>
             <path d="M22 22H10C10 36 15 44 22 46M66 22H78C78 36 73 44 66 46"/>
             <line x1="44" y1="64" x2="44" y2="86"/>
             <rect x="28" y="86" width="32" height="10" rx="3" fill="#FBBF24" fill-opacity="0.38"/>
           </g>
         </svg>
-        <div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/85 to-transparent p-gutter-lg md:px-6 flex items-center gap-gutter-md">
-          <div class="brand-logo-slot brand-logo-hero w-16 h-16 shrink-0 hidden sm:flex items-center justify-center cursor-zoom-in" title="Tap to view logo"></div>
-          <div class="flex flex-col justify-center gap-gutter-xs min-w-0">
-            <div class="flex items-center gap-gutter-xs">
-              <span class="font-label text-label-sm text-cyan">STADIUM MATCH CENTER</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+        <div class="relative z-10 bg-gradient-to-r from-surface-container-lowest/95 via-surface-container-lowest/80 to-surface-container-lowest/45 p-gutter-lg md:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="brand-logo-slot brand-logo-hero w-16 h-16 shrink-0 hidden sm:flex items-center justify-center cursor-zoom-in" title="Tap to view logo"></div>
+            <div class="flex flex-col justify-center gap-gutter-xs min-w-0">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-cyan">STADIUM MATCH CENTER</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+              </div>
+              <h1 id="matches-cup-title" class="font-headline text-headline-lg text-on-surface truncate">Bhim Predictors Cup</h1>
+              <p id="matches-ground-subtitle" class="font-body text-body-sm text-on-surface-variant truncate">Main Ground · 16 Ov</p>
             </div>
-            <h1 id="matches-cup-title" class="font-headline text-headline-lg text-on-surface truncate">Bhim Predictors Cup</h1>
-            <p id="matches-ground-subtitle" class="font-body text-body-sm text-on-surface-variant truncate">Main Ground · 16 Ov</p>
           </div>
+          <div id="hero-creator-slot" class="hidden shrink-0 max-w-full"></div>
         </div>
       </section>
 
@@ -735,26 +807,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-label text-label-md">Live</span>
         </button>
         <button data-filter="upcoming" aria-pressed="false" type="button" class="filter-chip min-h-[42px] inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label transition-colors duration-score-flash ease-score-flash shrink-0">
-          <span class="font-label text-label-md">Upcoming</span>
+          <span class="font-label text-label-md">Upcoming Matches</span>
         </button>
         <button data-filter="results" aria-pressed="false" type="button" class="filter-chip min-h-[42px] inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label transition-colors duration-score-flash ease-score-flash shrink-0">
-          <span class="font-label text-label-md">Results</span>
+          <span class="font-label text-label-md">Completed Matches</span>
         </button>
       </nav>
 
       <!-- CricHeroes Live Match Center + Interactive Match Analytics Split -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <div id="live-analytics-split" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         <div id="live-match-container" class="lg:col-span-7"></div>
         <aside id="match-visualizations" class="lg:col-span-5 flex flex-col gap-gutter-md"></aside>
       </div>
 
       <!-- Upcoming & Results Section (Synced Real-Time from Firestore) -->
-      <section class="flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between">
-          <h2 class="font-headline text-headline-md text-on-surface">Fixtures &amp; Results</h2>
+      <section id="fixtures-section" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="matches-section-heading" class="font-headline text-headline-md text-on-surface">Fixtures &amp; Results</h2>
           <span id="matches-total-badge" class="font-score text-score-sm text-on-surface-variant tabular-nums"></span>
         </div>
         <div id="fixtures-results-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+        <div id="fixtures-empty-filtered" class="hidden p-gutter-lg rounded-xl ch-glass-card border-dashed text-center">
+          <p id="fixtures-empty-filtered-text" class="font-body text-body-md text-on-surface-variant">No matches in this category yet.</p>
+        </div>
       </section>
     </main>
 
@@ -971,6 +1046,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-gutter-xs min-w-0">
           <div class="flex items-center gap-gutter-sm flex-wrap">
             <h1 id="profile-name" class="font-headline text-headline-lg text-on-surface">No Player Selected</h1>
+            <span id="profile-badges-inline" class="inline-flex items-center gap-1.5"></span>
             <span id="profile-role" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">—</span>
           </div>
           <p id="profile-team-wrap" class="font-title text-title-md text-secondary">
@@ -1342,6 +1418,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="font-label text-label-sm text-on-surface-variant">Welcome Description</span>
           <input id="tourn-desc" type="text" placeholder="Live cricket scores, standings, and player stats." class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
         </label>
+
+        <!-- Tournament Creator Selector & Photo Upload -->
+        <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-lg ch-sub-tile border border-secondary/35">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-label text-label-sm text-secondary">Tournament Creator (Highlighted on Main Page)</span>
+            <span class="font-body text-[11px] text-on-surface-variant">Shown with profile photo &amp; highlight</span>
+          </div>
+          <div class="flex items-center gap-gutter-md flex-wrap sm:flex-nowrap">
+            <img id="tourn-creator-photo-preview" src="" alt="Tournament Creator" class="w-16 h-16 aspect-square rounded-full object-cover object-top border-2 border-secondary bg-surface-container-lowest shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-sm cursor-pointer hover:bg-secondary-container">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
+                  <span>Upload Creator Photo</span>
+                  <input id="tourn-creator-photo-input" type="file" accept="image/*" class="hidden">
+                </label>
+                <button id="tourn-creator-photo-remove" type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm hover:text-error">
+                  Reset Photo
+                </button>
+              </div>
+              <span id="tourn-creator-photo-status" class="font-body text-body-sm text-outline">Select a player or upload creator photo</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-label text-label-sm text-on-surface-variant">Pick Creator from Roster</span>
+              <select id="tourn-creator-select" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
+                <option value="">-- None (Hidden) --</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-label text-label-sm text-on-surface-variant">Creator Display Name</span>
+              <input id="tourn-creator-name" type="text" placeholder="e.g. Bhim (Organizer)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
+            </label>
+          </div>
+        </div>
+
         <footer>
           <button id="save-tourn-btn" type="button" class="w-full min-h-[44px] py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-container transition-colors duration-score-flash ease-score-flash">
             Save Tournament, Logo &amp; Theme
@@ -1794,10 +1907,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </label>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-          <label class="flex flex-col gap-gutter-xs min-w-0">
-            <span class="font-label text-label-sm text-on-surface-variant">Captain</span>
-            <input id="new-team-captain" type="text" placeholder="Captain Name" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
-          </label>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <label class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-label text-label-sm text-on-surface-variant">Captain (Updates Player Profile)</span>
+              <select id="new-team-captain-select" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
+                <option value="">-- Unassigned (TBD) --</option>
+                <option value="__custom__">+ Custom Captain Name</option>
+              </select>
+            </label>
+            <div id="new-team-captain-custom-wrap" class="hidden">
+              <input id="new-team-captain" type="text" placeholder="Custom Captain Name" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md">
+            </div>
+          </div>
           <label class="flex flex-col gap-gutter-xs min-w-0">
             <span class="font-label text-label-sm text-on-surface-variant">Squad Count</span>
             <input id="team-players-count" type="number" value="11" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-score text-score-sm">
@@ -2072,7 +2193,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     matchesCountOverride: '',
     description: 'Live cricket scores, team standings, and player stats straight from the ground.',
     logoUrl: '',
-    themePreset: 'cricheroes'
+    themePreset: 'cricheroes',
+    creatorId: '',
+    creatorName: '',
+    creatorAvatar: ''
   };
 
   const THEME_PALETTES = {
@@ -2281,6 +2405,80 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
   }
 
+  function cricketBatMiniSvg(isStriker = false) {
+    const stroke = isStriker ? '#FBBF24' : '#38BDF8';
+    const bladeFill = isStriker ? '#FBBF24' : '#4EDEA3';
+    return `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+      <path d="M17.8 3.2l3 3-2.2 2.2-3-3z" fill="#F43F5E"/>
+      <path d="M15.6 5.4l3 3-8.6 8.6a2.2 2.2 0 0 1-3.1 0l-.1-.1a2.2 2.2 0 0 1 0-3.1z" fill="${bladeFill}" fill-opacity="0.35" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M18.4 5.6l2.4-2.4" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function cricketBallMiniSvg() {
+    return `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" fill="#DC2626" stroke="#FBBF24" stroke-width="1.6"/>
+      <path d="M6.8 6.8c3.4 2.4 8 7 10.4 10.4" stroke="#FEF08A" stroke-width="1.4" stroke-dasharray="2 1.8" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function renderRoleAnimIcons(role, opts = {}) {
+    const cleanRole = String(role || '').trim().toLowerCase();
+    const isStriker = Boolean(opts.isStriker);
+    const isBowler = cleanRole === 'bowler';
+    const isBatsman = cleanRole === 'batsman' || cleanRole === 'batter' || cleanRole === 'wicketkeeper' || cleanRole === 'wicket-keeper';
+    const isAllRounder = !isBowler && !isBatsman;
+
+    if (isStriker) {
+      const batSpan = `<span class="ch-striker-bat-blink inline-flex items-center shrink-0" title="Present Striker (On Strike)">${cricketBatMiniSvg(true)}</span>`;
+      if (isAllRounder) {
+        return `<span class="inline-flex items-center gap-0.5 shrink-0" aria-hidden="true">${batSpan}<span class="ch-role-ball inline-flex items-center shrink-0">${cricketBallMiniSvg()}</span></span>`;
+      }
+      return `<span class="inline-flex items-center shrink-0" aria-hidden="true">${batSpan}</span>`;
+    }
+
+    if (opts.bowlingActive || isBowler) {
+      return `<span class="ch-role-ball inline-flex items-center shrink-0" title="Bowler" aria-hidden="true">${cricketBallMiniSvg()}</span>`;
+    }
+
+    if (isBatsman) {
+      return `<span class="ch-role-bat inline-flex items-center shrink-0" title="Batsman" aria-hidden="true">${cricketBatMiniSvg(false)}</span>`;
+    }
+
+    return `<span class="inline-flex items-center gap-0.5 shrink-0" title="All-Rounder" aria-hidden="true"><span class="ch-role-bat inline-flex items-center">${cricketBatMiniSvg(false)}</span><span class="ch-role-ball inline-flex items-center">${cricketBallMiniSvg()}</span></span>`;
+  }
+
+  function isPlayerCaptain(player, teamNameOpt = '') {
+    if (!player) return false;
+    const targetTeam = String(teamNameOpt || '').trim().toLowerCase();
+    const playerTeam = String(player.team || '').trim().toLowerCase();
+    const playerName = String(player.name || '').trim().toLowerCase();
+
+    if (player.isCaptain) {
+      const captTeam = String(player.captainTeam || player.team || '').trim().toLowerCase();
+      if (!targetTeam || !captTeam || captTeam === targetTeam) return true;
+    }
+
+    return (state.teams || []).some(t => {
+      const tName = String(t.name || '').trim().toLowerCase();
+      if (targetTeam && tName !== targetTeam) return false;
+      if (t.captainId && player.id && t.captainId === player.id) return true;
+      const tCapt = String(t.captain || '').trim().toLowerCase();
+      if (!tCapt || tCapt === 'tbd' || !playerName) return false;
+      if (tCapt === playerName) {
+        if (!targetTeam && playerTeam && tName && playerTeam !== tName && playerTeam !== 'unassigned') return false;
+        return true;
+      }
+      return false;
+    });
+  }
+
+  function captainBadgeHtml(isCapt, compact = false) {
+    if (!isCapt) return '';
+    const pad = compact ? 'px-1 py-[1px] text-[9px]' : 'px-1.5 py-0.5 text-[10px]';
+    return `<span title="Team Captain" class="inline-flex items-center justify-center ${pad} rounded-full bg-secondary/20 border border-secondary/75 text-secondary font-score font-bold leading-none shrink-0">(C)</span>`;
+  }
+
   // Global safe fallback for any image URL that fails to load
   document.addEventListener('error', (e) => {
     const img = e.target;
@@ -2332,6 +2530,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     scoreHistory: [],
     uploadedPlayerPhoto: '',
     uploadedTournamentLogo: '',
+    uploadedCreatorPhoto: '',
     uploadedTeamLogo: '',
     navStack: [],
     exitArmedUntil: 0,
@@ -2781,6 +2980,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   });
 
   // ---------- Render: Tournament Info & Branding ----------
+  function resolveCreatorProfile() {
+    const info = state.tournamentInfo || {};
+    const linked = info.creatorId ? findPlayerRecord(info.creatorId, info.creatorName || '') : (info.creatorName ? findPlayerRecord('', info.creatorName) : null);
+    const name = String(info.creatorName || linked?.name || '').trim();
+    if (!name && !linked) return null;
+    const rawCustom = String(info.creatorAvatar || '').trim();
+    const hasCustom = Boolean(rawCustom && !rawCustom.startsWith('data:image/svg+xml') && !rawCustom.includes('lh3.googleusercontent.com'));
+    const avatar = hasCustom
+      ? appendCacheBuster(rawCustom, getRecordVersion(info))
+      : resolvePlayerAvatar(linked?.avatar || '', name || linked?.name || 'Creator', linked?.role || 'All-Rounder', linked?.jersey || '', getRecordVersion(linked) || getRecordVersion(info));
+    return {
+      id: linked?.id || info.creatorId || '',
+      name: name || linked?.name || 'Tournament Creator',
+      team: linked?.team || info.name || 'Tournament Organizer',
+      role: linked?.role || 'All-Rounder',
+      jersey: linked?.jersey || '',
+      avatar
+    };
+  }
+
   function renderTournamentInfo() {
     const info = state.tournamentInfo;
     applyTheme(info.themePreset || 'cricheroes');
@@ -2799,6 +3018,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     if (cupTitle) cupTitle.textContent = info.cupTitle || info.name || 'Bhim Predictors Cup';
     if (groundSub) groundSub.textContent = `${info.ground || 'Main Ground'} · ${info.format || '16 Ov'}`;
+
+    const creatorSlot = document.getElementById('hero-creator-slot');
+    if (creatorSlot) {
+      const creator = resolveCreatorProfile();
+      if (!creator) {
+        creatorSlot.classList.add('hidden');
+        creatorSlot.innerHTML = '';
+      } else {
+        creatorSlot.classList.remove('hidden');
+        const profileAction = creator.id
+          ? `data-open-player-id="${escapeHtml(creator.id)}" data-open-player-name="${escapeHtml(creator.name)}"`
+          : `data-photo-zoom="1" data-lightbox-kind="creator" data-photo-src="${escapeHtml(creator.avatar)}" data-photo-name="${escapeHtml(creator.name)}" data-photo-meta="Tournament Creator · ${escapeHtml(info.cupTitle || info.name || 'Tournament')}"`;
+        creatorSlot.innerHTML = `
+          <div class="ch-creator-highlight flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl bg-surface-container-lowest/90 border border-secondary/75 backdrop-blur-md">
+            <img src="${escapeHtml(creator.avatar)}" alt="${escapeHtml(creator.name)}" data-fallback-type="player" data-fallback-name="${escapeHtml(creator.name)}" data-fallback-role="${escapeHtml(creator.role)}" data-fallback-jersey="${escapeHtml(creator.jersey)}" data-photo-zoom="1" data-lightbox-kind="${creator.id ? 'player' : 'creator'}" data-lightbox-id="${escapeHtml(creator.id)}" data-photo-name="${escapeHtml(creator.name)}" data-photo-meta="Tournament Creator · ${escapeHtml(creator.team)}" class="w-11 h-11 aspect-square rounded-full object-cover object-top border-2 border-secondary bg-surface-container shrink-0 cursor-zoom-in hover:scale-105 transition-transform">
+            <button type="button" ${profileAction} class="min-w-0 text-left group">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-secondary ch-creator-dot shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-[10px] tracking-wider text-secondary whitespace-nowrap">TOURNAMENT CREATOR</span>
+              </div>
+              <div class="font-title text-title-md text-on-surface group-hover:text-secondary group-hover:underline truncate">${escapeHtml(creator.name)}</div>
+            </button>
+          </div>
+        `;
+      }
+    }
   }
 
   // ---------- Render: Live Match, Visualizations & Fixtures/Results ----------
@@ -2821,14 +3066,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-score text-score-sm text-secondary tabular-nums">${totalMatches} Fixtures</span>
           </header>
           <div class="grid grid-cols-2 gap-gutter-sm">
-            <div class="p-gutter-md rounded-lg ch-sub-tile">
-              <div class="font-label text-label-sm text-on-surface-variant">Completed</div>
+            <button type="button" data-set-match-filter="results" class="p-gutter-md rounded-lg ch-sub-tile text-left hover:border-turf/70 transition-colors">
+              <div class="font-label text-label-sm text-on-surface-variant">Completed Matches</div>
               <div class="font-score text-score-lg text-turf tabular-nums">${completed}</div>
-            </div>
-            <div class="p-gutter-md rounded-lg ch-sub-tile">
-              <div class="font-label text-label-sm text-on-surface-variant">Upcoming</div>
+            </button>
+            <button type="button" data-set-match-filter="upcoming" class="p-gutter-md rounded-lg ch-sub-tile text-left hover:border-secondary/70 transition-colors">
+              <div class="font-label text-label-sm text-on-surface-variant">Upcoming Matches</div>
               <div class="font-score text-score-lg text-secondary tabular-nums">${upcoming}</div>
-            </div>
+            </button>
           </div>
           <div class="flex flex-col gap-gutter-xs">
             <div class="flex items-center justify-between">
@@ -3020,22 +3265,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const batterLineText = m.batterText || buildLiveBatterSummaryText(m);
         const safeTeamA = escapeHtml(m.teamA || 'Team A');
         const safeTeamB = escapeHtml(m.teamB || 'Team B');
+        const strikerPlayer = findPlayerRecord(m.strikerId, m.strikerName);
+        const nonStrikerPlayer = findPlayerRecord(m.nonStrikerId, m.nonStrikerName);
+        const bowlerPlayer = findPlayerRecord(m.bowlerId, m.bowlerName);
         const clickableName = (id, name, cls = 'hover:underline cursor-pointer') => {
           if (!name) return '';
-          return `<button type="button" data-open-player-id="${escapeHtml(id || '')}" data-open-player-name="${escapeHtml(name)}" class="text-left ${cls}">${escapeHtml(name)}</button>`;
+          return `<button type="button" data-open-player-id="${escapeHtml(id || '')}" data-open-player-name="${escapeHtml(name)}" class="text-left truncate ${cls}">${escapeHtml(name)}</button>`;
         };
         const creaseHtml = hasCreaseDetails ? `
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xs p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant/80">
-            <div class="flex items-center justify-between sm:block px-gutter-xs">
-              <span class="font-label text-label-sm text-primary">${m.strikerName ? clickableName(m.strikerId, m.strikerName, 'text-primary hover:underline') + ' *' : 'Striker *'}</span>
+            <div class="flex items-center justify-between sm:block px-gutter-xs min-w-0">
+              <div class="inline-flex items-center gap-1 min-w-0 max-w-full font-label text-label-sm text-primary">
+                ${m.strikerName ? `${clickableName(m.strikerId, m.strikerName, 'text-primary hover:underline')} * ${captainBadgeHtml(isPlayerCaptain(strikerPlayer, m.teamA), true)} ${renderRoleAnimIcons(strikerPlayer?.role || 'Batsman', { isStriker: true })}` : `<span>Striker *</span> ${renderRoleAnimIcons('Batsman', { isStriker: true })}`}
+              </div>
               <span class="font-score text-score-sm text-on-surface tabular-nums sm:block">${sStat ? `${sStat.runs || 0}(${sStat.balls || 0}) · SR ${formatStrikeRate(sStat.runs, sStat.balls)}` : '0(0)'}</span>
             </div>
-            <div class="flex items-center justify-between sm:block px-gutter-xs">
-              <span class="font-label text-label-sm text-on-surface-variant">${m.nonStrikerName ? clickableName(m.nonStrikerId, m.nonStrikerName, 'text-on-surface-variant hover:text-on-surface hover:underline') : 'Non-Striker'}</span>
+            <div class="flex items-center justify-between sm:block px-gutter-xs min-w-0">
+              <div class="inline-flex items-center gap-1 min-w-0 max-w-full font-label text-label-sm text-on-surface-variant">
+                ${m.nonStrikerName ? `${clickableName(m.nonStrikerId, m.nonStrikerName, 'text-on-surface-variant hover:text-on-surface hover:underline')} ${captainBadgeHtml(isPlayerCaptain(nonStrikerPlayer, m.teamA), true)} ${renderRoleAnimIcons(nonStrikerPlayer?.role || 'Batsman')}` : '<span>Non-Striker</span>'}
+              </div>
               <span class="font-score text-score-sm text-on-surface-variant tabular-nums sm:block">${nsStat ? `${nsStat.runs || 0}(${nsStat.balls || 0}) · SR ${formatStrikeRate(nsStat.runs, nsStat.balls)}` : '0(0)'}</span>
             </div>
-            <div class="flex items-center justify-between sm:block px-gutter-xs">
-              <span class="font-label text-label-sm text-secondary">${m.bowlerName ? clickableName(m.bowlerId, m.bowlerName, 'text-secondary hover:underline') : 'Bowler'}</span>
+            <div class="flex items-center justify-between sm:block px-gutter-xs min-w-0">
+              <div class="inline-flex items-center gap-1 min-w-0 max-w-full font-label text-label-sm text-secondary">
+                ${m.bowlerName ? `${clickableName(m.bowlerId, m.bowlerName, 'text-secondary hover:underline')} ${captainBadgeHtml(isPlayerCaptain(bowlerPlayer, m.teamB), true)} ${renderRoleAnimIcons(bowlerPlayer?.role || 'Bowler', { bowlingActive: true })}` : '<span>Bowler</span>'}
+              </div>
               <span class="font-score text-score-sm text-on-surface tabular-nums sm:block">${bwStat ? `${formatOvers(bwStat.balls || 0)}-${bwStat.maidens || 0}-${bwStat.runs || 0}-${bwStat.wickets || 0} (E ${formatEconomy(bwStat.runs, bwStat.balls)})` : '0.0-0-0-0'}</span>
             </div>
           </div>
@@ -3197,7 +3451,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex items-center gap-gutter-sm">
                 <img src="${escapeHtml(potmAvatarUrl)}" alt="${escapeHtml(potmDisplayName)}" data-fallback-type="player" data-fallback-name="${escapeHtml(potmDisplayName)}" data-fallback-role="${escapeHtml(livePotm?.role || 'All-Rounder')}" data-fallback-jersey="${escapeHtml(livePotm?.jersey || '')}" data-photo-zoom="1" data-lightbox-kind="player" data-lightbox-id="${escapeHtml(livePotm?.id || item.potm.id || '')}" data-photo-name="${escapeHtml(potmDisplayName)}" data-photo-meta="${escapeHtml((potmDisplayTeam || 'Man of the Match') + (item.potm.stats ? ' · ' + item.potm.stats : ''))}" class="w-10 h-10 aspect-square rounded-full object-cover object-top border border-secondary bg-surface-container-lowest shrink-0 cursor-zoom-in hover:scale-105 transition-transform">
                 <button type="button" data-open-player-id="${escapeHtml(livePotm?.id || item.potm.id || '')}" data-open-player-name="${escapeHtml(potmDisplayName)}" class="flex flex-col min-w-0 text-left group">
-                  <span class="font-title text-title-md text-on-surface group-hover:text-primary group-hover:underline truncate">${escapeHtml(potmDisplayName)}${potmDisplayTeam ? ' · ' + escapeHtml(potmDisplayTeam) : ''}</span>
+                  <span class="inline-flex items-center gap-1 min-w-0 font-title text-title-md text-on-surface group-hover:text-primary group-hover:underline">
+                    <span class="truncate">${escapeHtml(potmDisplayName)}${potmDisplayTeam ? ' · ' + escapeHtml(potmDisplayTeam) : ''}</span>
+                    ${captainBadgeHtml(isPlayerCaptain(livePotm, potmDisplayTeam), true)}
+                    ${renderRoleAnimIcons(livePotm?.role || 'All-Rounder')}
+                  </span>
                   <span class="font-score text-score-sm text-on-surface-variant tabular-nums truncate">${escapeHtml(item.potm.stats || '')}</span>
                 </button>
               </div>
@@ -3246,25 +3504,75 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   }
 
   function applyMatchFilter(filter) {
-    state.activeMatchFilter = filter;
+    const resolved = ['all', 'live', 'upcoming', 'results'].includes(filter) ? filter : 'all';
+    state.activeMatchFilter = resolved;
+
+    document.querySelectorAll('.filter-chip').forEach(c => {
+      const active = c.getAttribute('data-filter') === resolved;
+      c.setAttribute('aria-pressed', active ? 'true' : 'false');
+      c.className = active
+        ? 'filter-chip min-h-[42px] inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label transition-colors duration-score-flash ease-score-flash shrink-0'
+        : 'filter-chip min-h-[42px] inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label transition-colors duration-score-flash ease-score-flash shrink-0';
+    });
+
     document.querySelectorAll('.match-card').forEach(card => {
       const status = card.getAttribute('data-match-status');
-      card.classList.toggle('hidden', !(filter === 'all' || status === filter));
+      card.classList.toggle('hidden', !(resolved === 'all' || status === resolved));
     });
+
+    const splitEl = document.getElementById('live-analytics-split');
+    const liveCard = document.querySelector('#live-match-container .match-card');
+    const liveMatchesFilter = Boolean(liveCard && (resolved === 'all' || resolved === 'live' || liveCard.getAttribute('data-match-status') === resolved));
+    if (splitEl) {
+      splitEl.classList.toggle('hidden', !liveMatchesFilter && (resolved === 'upcoming' || resolved === 'results'));
+    }
+
+    const fixturesSection = document.getElementById('fixtures-section');
+    if (fixturesSection) {
+      fixturesSection.classList.toggle('hidden', resolved === 'live');
+    }
+
+    const headingEl = document.getElementById('matches-section-heading');
+    if (headingEl) {
+      headingEl.textContent = resolved === 'upcoming'
+        ? 'Upcoming Matches'
+        : (resolved === 'results' ? 'Completed Matches' : 'Fixtures & Results');
+    }
+
+    const listEl = document.getElementById('fixtures-results-list');
+    const visibleCards = listEl ? listEl.querySelectorAll('.match-card:not(.hidden)').length : 0;
+    const totalBadge = document.getElementById('matches-total-badge');
+    if (totalBadge) {
+      const shownCount = resolved === 'upcoming'
+        ? state.matches.filter(item => item.status === 'upcoming').length
+        : (resolved === 'results' ? state.matches.filter(item => item.status === 'results').length : state.matches.length);
+      totalBadge.textContent = `${shownCount} ${shownCount === 1 ? 'Match' : 'Matches'}`;
+    }
+
+    const emptyFiltered = document.getElementById('fixtures-empty-filtered');
+    const emptyFilteredText = document.getElementById('fixtures-empty-filtered-text');
+    if (emptyFiltered) {
+      const showEmpty = state.matches.length > 0 && visibleCards === 0 && (resolved === 'upcoming' || resolved === 'results');
+      emptyFiltered.classList.toggle('hidden', !showEmpty);
+      if (emptyFilteredText) {
+        emptyFilteredText.textContent = resolved === 'upcoming'
+          ? 'No upcoming matches scheduled right now.'
+          : 'No completed matches recorded yet.';
+      }
+    }
   }
 
   document.querySelectorAll('.filter-chip').forEach(chip => {
     chip.addEventListener('click', () => {
-      const filter = chip.getAttribute('data-filter');
-      document.querySelectorAll('.filter-chip').forEach(c => {
-        const active = c === chip;
-        c.setAttribute('aria-pressed', active ? 'true' : 'false');
-        c.className = active
-          ? 'filter-chip min-h-[42px] inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label transition-colors duration-score-flash ease-score-flash shrink-0'
-          : 'filter-chip min-h-[42px] inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label transition-colors duration-score-flash ease-score-flash shrink-0';
-      });
-      applyMatchFilter(filter);
+      applyMatchFilter(chip.getAttribute('data-filter'));
     });
+  });
+
+  document.getElementById('match-visualizations')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-set-match-filter]');
+    if (btn) {
+      applyMatchFilter(btn.getAttribute('data-set-match-filter'));
+    }
   });
 
   // ---------- Render: Standings & Teams ----------
@@ -3294,6 +3602,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const orangeCapHtml = batters.length ? batters.map((p, idx) => {
       const runs = Number(p.runs) || 0;
       const pct = Math.max(8, Math.round((runs / maxRuns) * 100));
+      const isCapt = isPlayerCaptain(p, p.team);
       return `
         <button type="button" data-welcome-player="${escapeHtml(p.id)}" class="w-full text-left flex flex-col gap-1.5 p-gutter-sm rounded-lg ch-sub-tile hover:border-secondary transition-colors">
           <div class="flex items-center justify-between gap-2">
@@ -3301,7 +3610,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-score text-score-sm ${idx === 0 ? 'text-secondary' : 'text-on-surface-variant'} w-4">#${idx + 1}</span>
               <img src="${escapeHtml(resolvePlayerAvatar(p.avatar, p.name, p.role, p.jersey, getRecordVersion(p)))}" alt="${escapeHtml(p.name)}" data-fallback-type="player" data-fallback-name="${escapeHtml(p.name)}" data-fallback-role="${escapeHtml(p.role || 'All-Rounder')}" data-fallback-jersey="${escapeHtml(p.jersey || '')}" class="w-8 h-8 aspect-square rounded-full object-cover object-top border border-secondary/60 bg-surface-container-lowest shrink-0">
               <div class="min-w-0">
-                <div class="font-title text-title-md text-on-surface truncate">${escapeHtml(p.name)}</div>
+                <div class="flex items-center gap-1.5 min-w-0 font-title text-title-md text-on-surface"><span class="truncate">${escapeHtml(p.name)}</span>${captainBadgeHtml(isCapt, true)}${renderRoleAnimIcons(p.role)}</div>
                 <div class="font-body text-body-sm text-on-surface-variant truncate">${escapeHtml(p.team || 'Squad')} · Avg ${escapeHtml(p.avg || '0.0')}</div>
               </div>
             </div>
@@ -3317,6 +3626,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const purpleCapHtml = bowlers.length ? bowlers.map((p, idx) => {
       const wkts = Number(p.wickets) || 0;
       const pct = Math.max(8, Math.round((wkts / maxWkts) * 100));
+      const isCapt = isPlayerCaptain(p, p.team);
       return `
         <button type="button" data-welcome-player="${escapeHtml(p.id)}" class="w-full text-left flex flex-col gap-1.5 p-gutter-sm rounded-lg ch-sub-tile hover:border-primary transition-colors">
           <div class="flex items-center justify-between gap-2">
@@ -3324,7 +3634,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-score text-score-sm ${idx === 0 ? 'text-primary' : 'text-on-surface-variant'} w-4">#${idx + 1}</span>
               <img src="${escapeHtml(resolvePlayerAvatar(p.avatar, p.name, p.role, p.jersey, getRecordVersion(p)))}" alt="${escapeHtml(p.name)}" data-fallback-type="player" data-fallback-name="${escapeHtml(p.name)}" data-fallback-role="${escapeHtml(p.role || 'All-Rounder')}" data-fallback-jersey="${escapeHtml(p.jersey || '')}" class="w-8 h-8 aspect-square rounded-full object-cover object-top border border-primary/60 bg-surface-container-lowest shrink-0">
               <div class="min-w-0">
-                <div class="font-title text-title-md text-on-surface truncate">${escapeHtml(p.name)}</div>
+                <div class="flex items-center gap-1.5 min-w-0 font-title text-title-md text-on-surface"><span class="truncate">${escapeHtml(p.name)}</span>${captainBadgeHtml(isCapt, true)}${renderRoleAnimIcons(p.role)}</div>
                 <div class="font-body text-body-sm text-on-surface-variant truncate">${escapeHtml(p.team || 'Squad')} · Econ ${escapeHtml(p.econ || '0.00')}</div>
               </div>
             </div>
@@ -3571,6 +3881,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const avatarSrc = resolvePlayerAvatar(p.avatar, p.name, p.role, p.jersey, getRecordVersion(p));
       const summaryText = `${p.team || 'Squad'} · ${p.runs ?? 0} Runs · ${p.wickets ?? 0} Wkts`;
 
+      const isCapt = isPlayerCaptain(p, p.team);
+      const roleIcons = renderRoleAnimIcons(p.role);
+
       return `
         <a href="#tab-profile" data-player-id="${escapeHtml(p.id)}" data-name="${escapeHtml((p.name + ' ' + (p.team || '')).toLowerCase())}" data-role="${escapeHtml(p.role)}" class="player-card flex items-center justify-between gap-gutter-md p-gutter-lg rounded-xl ${cardAccent} ch-hover-lift transition-colors duration-score-flash ease-score-flash">
           <div class="flex items-center gap-gutter-md min-w-0">
@@ -3581,6 +3894,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col gap-gutter-xs min-w-0">
               <div class="flex items-center gap-gutter-xs flex-wrap">
                 <h2 class="font-title text-title-md text-on-surface truncate">${escapeHtml(p.name)}</h2>
+                ${captainBadgeHtml(isCapt)}
+                ${roleIcons}
                 <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest/90 ${roleColor} font-label text-label-sm whitespace-nowrap">${escapeHtml(p.role)}</span>
               </div>
               <p class="font-body text-body-sm text-on-surface-variant truncate">${escapeHtml(summaryText)}</p>
@@ -3782,6 +4097,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (wktsBar) wktsBar.style.width = '4%';
       if (econBar) econBar.style.width = '4%';
       avatarWrap.innerHTML = `<img src="${escapeHtml(makePlayerAvatar('Player', 'All-Rounder', '00'))}" alt="Default Player" class="w-24 h-24 aspect-square rounded-full object-cover object-top border-2 border-secondary bg-surface-container-lowest shrink-0">`;
+      const badgesSlotEmpty = document.getElementById('profile-badges-inline');
+      if (badgesSlotEmpty) badgesSlotEmpty.innerHTML = '';
       recentWrap.innerHTML = '';
       renderProfileVisualizations(null);
       return;
@@ -3818,9 +4135,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     setTxt('profile-jersey', `JERSEY #${p.jersey || '00'}`);
     setTxt('profile-name', p.name);
     setTxt('profile-role', p.role || 'Player');
+    const isCaptProfile = isPlayerCaptain(p, p.team);
+    const badgesSlot = document.getElementById('profile-badges-inline');
+    if (badgesSlot) {
+      badgesSlot.innerHTML = `${captainBadgeHtml(isCaptProfile)} ${renderRoleAnimIcons(p.role)}`;
+    }
     if (teamBtn) {
       const tLabel = p.team || 'Unassigned';
-      teamBtn.textContent = tLabel;
+      teamBtn.textContent = isCaptProfile ? `${tLabel} · Captain` : tLabel;
       if (p.team) teamBtn.setAttribute('data-team-open', p.team);
       else teamBtn.removeAttribute('data-team-open');
     }
@@ -3924,10 +4246,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       ` : '';
 
+      const adminCaptBar = auth.currentUser && teamRecord ? `
+        <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-lg ch-sub-tile border border-secondary/40 flex-wrap">
+          <span class="font-label text-label-sm text-secondary">Team Captain</span>
+          <select id="squad-captain-select" data-squad-team-id="${escapeHtml(teamRecord.id)}" data-squad-team-name="${escapeHtml(resolvedTeamName)}" class="px-gutter-sm py-1.5 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-sm">
+            <option value="">-- Unassigned (TBD) --</option>
+            ${squadPlayers.map(sp => {
+              const isSelected = (teamRecord.captainId && sp.id === teamRecord.captainId) || (teamRecord.captain && String(teamRecord.captain).trim().toLowerCase() === String(sp.name || '').trim().toLowerCase());
+              return `<option value="${escapeHtml(sp.id)}" ${isSelected ? 'selected' : ''}>${escapeHtml(sp.name)} (${escapeHtml(sp.role || 'Player')})</option>`;
+            }).join('')}
+          </select>
+        </div>
+      ` : '';
+
       const playersHtml = squadPlayers.length
         ? squadPlayers.map(p => {
             const avatarSrc = resolvePlayerAvatar(p.avatar, p.name, p.role, p.jersey, getRecordVersion(p));
             const roleColor = p.role === 'Bowler' ? 'text-secondary' : (p.role === 'All-Rounder' ? 'text-primary' : 'text-on-surface');
+            const isCapt = isPlayerCaptain(p, resolvedTeamName);
             return `
               <button type="button" data-open-player-id="${escapeHtml(p.id)}" data-open-player-name="${escapeHtml(p.name)}" class="w-full text-left flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant hover:border-primary transition-colors">
                 <div class="flex items-center gap-gutter-sm min-w-0">
@@ -3938,6 +4274,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
                       <span class="font-title text-title-md text-on-surface truncate">${escapeHtml(p.name)}</span>
+                      ${captainBadgeHtml(isCapt)}
+                      ${renderRoleAnimIcons(p.role)}
                       <span class="px-2 py-0.5 rounded-full bg-surface-container-high ${roleColor} font-label text-label-sm">${escapeHtml(p.role || 'Player')}</span>
                     </div>
                     <p class="font-body text-body-sm text-on-surface-variant truncate">${escapeHtml(p.style || p.role || 'Squad Member')}</p>
@@ -3960,7 +4298,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         `;
 
-      bodyEl.innerHTML = `${statsStrip}<div class="flex flex-col gap-gutter-sm">${playersHtml}</div>`;
+      bodyEl.innerHTML = `${statsStrip}${adminCaptBar}<div class="flex flex-col gap-gutter-sm">${playersHtml}</div>`;
     }
 
     teamSquadModal.classList.remove('hidden');
@@ -4106,16 +4444,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const fours = Number(b.fours) || 0;
       const sixes = Number(b.sixes) || 0;
       const sr = formatStrikeRate(runs, balls);
-      const isLiveCrease = state.activeScorecardRef === 'live' && !b.out && (
-        (b.id && (b.id === state.liveMatch.strikerId || b.id === state.liveMatch.nonStrikerId)) ||
-        (dispName && (dispName === state.liveMatch.strikerName || dispName === state.liveMatch.nonStrikerName))
+      const isLiveStriker = state.activeScorecardRef === 'live' && !b.out && (
+        (b.id && b.id === state.liveMatch.strikerId) ||
+        (dispName && state.liveMatch.strikerName && dispName.toLowerCase() === state.liveMatch.strikerName.toLowerCase())
       );
-      const statusTxt = b.out ? (b.dismissalText || 'out') : (isLiveCrease ? 'batting' : 'not out');
+      const isLiveNonStriker = state.activeScorecardRef === 'live' && !b.out && !isLiveStriker && (
+        (b.id && b.id === state.liveMatch.nonStrikerId) ||
+        (dispName && state.liveMatch.nonStrikerName && dispName.toLowerCase() === state.liveMatch.nonStrikerName.toLowerCase())
+      );
+      const isLiveCrease = isLiveStriker || isLiveNonStriker;
+      const statusTxt = b.out ? (b.dismissalText || 'out') : (isLiveStriker ? 'on strike' : (isLiveCrease ? 'batting' : 'not out'));
       return `
         <tr class="border-b border-outline-variant/40 hover:bg-surface-container-high/40">
           <td class="py-2 pr-2">
-            <button type="button" data-open-player-id="${escapeHtml(liveBat?.id || b.id || '')}" data-open-player-name="${escapeHtml(dispName)}" class="font-title text-title-md text-on-surface hover:text-primary hover:underline text-left block">
-              ${escapeHtml(dispName)}${!b.out ? ' *' : ''}
+            <button type="button" data-open-player-id="${escapeHtml(liveBat?.id || b.id || '')}" data-open-player-name="${escapeHtml(dispName)}" class="inline-flex items-center gap-1.5 font-title text-title-md text-on-surface hover:text-primary hover:underline text-left">
+              <span>${escapeHtml(dispName)}${!b.out ? ' *' : ''}</span>
+              ${captainBadgeHtml(isPlayerCaptain(liveBat, inn.teamName), true)}
+              ${renderRoleAnimIcons(liveBat?.role || 'Batsman', { isStriker: isLiveStriker })}
             </button>
             <div class="font-body text-[11px] ${b.out ? 'text-on-surface-variant' : 'text-turf'}">${escapeHtml(statusTxt)}</div>
           </td>
@@ -4139,8 +4484,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="font-label text-label-sm text-secondary">${batKeys.length ? 'YET TO BAT / DID NOT BAT' : `${escapeHtml(inn.teamName)} SQUAD`}</div>
         <div class="flex flex-wrap gap-1.5">
           ${didNotBat.map(p => `
-            <button type="button" data-open-player-id="${escapeHtml(p.id)}" data-open-player-name="${escapeHtml(p.name)}" class="px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant hover:border-primary text-on-surface hover:text-primary font-body text-body-sm transition-colors">
-              ${escapeHtml(p.name)}
+            <button type="button" data-open-player-id="${escapeHtml(p.id)}" data-open-player-name="${escapeHtml(p.name)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant hover:border-primary text-on-surface hover:text-primary font-body text-body-sm transition-colors">
+              <span>${escapeHtml(p.name)}</span>
+              ${captainBadgeHtml(isPlayerCaptain(p, inn.teamName), true)}
+              ${renderRoleAnimIcons(p.role)}
             </button>
           `).join('')}
         </div>
@@ -4181,8 +4528,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return `
         <tr class="border-b border-outline-variant/40 hover:bg-surface-container-high/40">
           <td class="py-2 pr-2">
-            <button type="button" data-open-player-id="${escapeHtml(liveBow?.id || bw.id || '')}" data-open-player-name="${escapeHtml(bwDispName)}" class="font-title text-title-md text-on-surface hover:text-primary hover:underline text-left">
-              ${escapeHtml(bwDispName)}
+            <button type="button" data-open-player-id="${escapeHtml(liveBow?.id || bw.id || '')}" data-open-player-name="${escapeHtml(bwDispName)}" class="inline-flex items-center gap-1.5 font-title text-title-md text-on-surface hover:text-primary hover:underline text-left">
+              <span>${escapeHtml(bwDispName)}</span>
+              ${captainBadgeHtml(isPlayerCaptain(liveBow, inn.bowlingTeam), true)}
+              ${renderRoleAnimIcons(liveBow?.role || 'Bowler', { bowlingActive: true })}
             </button>
           </td>
           <td class="py-2 px-1.5 text-right font-score text-label-sm text-on-surface tabular-nums">${formatOvers(balls)}</td>
@@ -4726,6 +5075,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
   });
 
+  document.getElementById('hero-creator-slot')?.addEventListener('click', (e) => {
+    const zoomImg = e.target.closest('[data-photo-zoom]');
+    if (zoomImg && zoomImg.tagName === 'IMG') {
+      e.preventDefault();
+      e.stopPropagation();
+      openPhotoLightbox(
+        zoomImg.src,
+        zoomImg.getAttribute('data-photo-name'),
+        zoomImg.getAttribute('data-photo-meta'),
+        { kind: zoomImg.getAttribute('data-lightbox-kind') || 'creator', id: zoomImg.getAttribute('data-lightbox-id') || '' }
+      );
+      return;
+    }
+    const zoomBtn = e.target.closest('button[data-photo-zoom]');
+    if (zoomBtn) {
+      e.preventDefault();
+      openPhotoLightbox(
+        zoomBtn.getAttribute('data-photo-src'),
+        zoomBtn.getAttribute('data-photo-name'),
+        zoomBtn.getAttribute('data-photo-meta'),
+        { kind: zoomBtn.getAttribute('data-lightbox-kind') || 'creator', id: zoomBtn.getAttribute('data-lightbox-id') || '' }
+      );
+    }
+  });
+
   ['panel-leaderboard'].forEach(containerId => {
     const el = document.getElementById(containerId);
     if (!el) return;
@@ -4826,6 +5200,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   const tournLogoInput = document.getElementById('tourn-logo-input');
   const tournLogoPreview = document.getElementById('tourn-logo-preview');
   const tournLogoStatus = document.getElementById('tourn-logo-status');
+  const tournCreatorPhotoInput = document.getElementById('tourn-creator-photo-input');
+  const tournCreatorPhotoPreview = document.getElementById('tourn-creator-photo-preview');
+  const tournCreatorPhotoStatus = document.getElementById('tourn-creator-photo-status');
 
   function updateTournamentLogoPreviewUI() {
     if (!tournLogoPreview || !tournLogoStatus) return;
@@ -4838,6 +5215,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     } else {
       tournLogoStatus.textContent = 'Using default CricHeroes shield';
       tournLogoStatus.className = 'font-body text-body-sm text-outline';
+    }
+  }
+
+  function updateCreatorPhotoPreviewUI() {
+    if (!tournCreatorPhotoPreview || !tournCreatorPhotoStatus) return;
+    const selId = document.getElementById('tourn-creator-select')?.value || '';
+    const linked = selId && selId !== '__custom__' ? state.players.find(p => p.id === selId) : null;
+    const dispName = document.getElementById('tourn-creator-name')?.value.trim() || linked?.name || 'Creator';
+    if (state.uploadedCreatorPhoto) {
+      tournCreatorPhotoPreview.src = appendCacheBuster(state.uploadedCreatorPhoto, getRecordVersion(state.tournamentInfo));
+      tournCreatorPhotoStatus.textContent = 'Custom creator photo ready to save';
+      tournCreatorPhotoStatus.className = 'font-body text-body-sm text-primary';
+    } else if (linked) {
+      tournCreatorPhotoPreview.src = resolvePlayerAvatar(linked.avatar, linked.name, linked.role, linked.jersey, getRecordVersion(linked));
+      tournCreatorPhotoStatus.textContent = `Using ${linked.name}'s profile photo`;
+      tournCreatorPhotoStatus.className = 'font-body text-body-sm text-secondary';
+    } else {
+      tournCreatorPhotoPreview.src = makePlayerAvatar(dispName, 'All-Rounder', '');
+      tournCreatorPhotoStatus.textContent = 'Select a player or upload creator photo';
+      tournCreatorPhotoStatus.className = 'font-body text-body-sm text-outline';
+    }
+  }
+
+  function populateCreatorSelect(currentCreatorId = '', currentCreatorName = '') {
+    const creatorSel = document.getElementById('tourn-creator-select');
+    if (!creatorSel) return;
+    let html = `<option value="">-- None (Hidden) --</option>`;
+    html += state.players.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}${p.team ? ` (${escapeHtml(p.team)})` : ''}</option>`).join('');
+    html += `<option value="__custom__">+ Custom Creator Name</option>`;
+    creatorSel.innerHTML = html;
+
+    const cleanId = String(currentCreatorId || '').trim();
+    const cleanName = String(currentCreatorName || '').trim();
+    if (cleanId && state.players.some(p => p.id === cleanId)) {
+      creatorSel.value = cleanId;
+    } else if (cleanName) {
+      const byName = state.players.find(p => String(p.name || '').trim().toLowerCase() === cleanName.toLowerCase());
+      creatorSel.value = byName ? byName.id : '__custom__';
+    } else {
+      creatorSel.value = '';
     }
   }
 
@@ -4859,6 +5276,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (themeSel) themeSel.value = THEME_PALETTES[info.themePreset] ? info.themePreset : 'cricheroes';
     state.uploadedTournamentLogo = info.logoUrl && !String(info.logoUrl).startsWith('data:image/svg+xml') ? info.logoUrl : '';
     updateTournamentLogoPreviewUI();
+
+    populateCreatorSelect(info.creatorId || '', info.creatorName || '');
+    const creatorNameEl = document.getElementById('tourn-creator-name');
+    if (creatorNameEl) creatorNameEl.value = info.creatorName || '';
+    state.uploadedCreatorPhoto = info.creatorAvatar && !String(info.creatorAvatar).startsWith('data:image/svg+xml') && !String(info.creatorAvatar).includes('lh3.googleusercontent.com') ? info.creatorAvatar : '';
+    updateCreatorPhotoPreviewUI();
   }
 
   const ADMIN_TABS = ['tournament', 'live', 'potm', 'fixtures', 'teams', 'players'];
@@ -5068,23 +5491,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const sStat = getStatEntry(m.batterStats, m.strikerId || m.strikerName, m.strikerName);
     const nsStat = getStatEntry(m.batterStats, m.nonStrikerId || m.nonStrikerName, m.nonStrikerName);
     const bwStat = getStatEntry(m.bowlerStats, m.bowlerId || m.bowlerName, m.bowlerName);
+    const strikerPl = findPlayerRecord(m.strikerId, m.strikerName);
+    const nonStrikerPl = findPlayerRecord(m.nonStrikerId, m.nonStrikerName);
+    const bowlerPl = findPlayerRecord(m.bowlerId, m.bowlerName);
 
     const strikerEl = document.getElementById('admin-striker-stat');
     if (strikerEl) {
-      strikerEl.textContent = m.strikerName
-        ? `${m.strikerName} ${sStat ? `${sStat.runs || 0}(${sStat.balls || 0}) · 4s:${sStat.fours || 0} 6s:${sStat.sixes || 0}` : '0(0)'}`
+      strikerEl.innerHTML = m.strikerName
+        ? `<span class="inline-flex items-center gap-1 flex-wrap">${renderRoleAnimIcons(strikerPl?.role || 'Batsman', { isStriker: true })} <span>${escapeHtml(m.strikerName)}</span> ${captainBadgeHtml(isPlayerCaptain(strikerPl, m.teamA), true)} <span>${sStat ? `${sStat.runs || 0}(${sStat.balls || 0}) · 4s:${sStat.fours || 0} 6s:${sStat.sixes || 0}` : '0(0)'}</span></span>`
         : 'Select Striker';
     }
     const nonStrikerEl = document.getElementById('admin-nonstriker-stat');
     if (nonStrikerEl) {
-      nonStrikerEl.textContent = m.nonStrikerName
-        ? `${m.nonStrikerName} ${nsStat ? `${nsStat.runs || 0}(${nsStat.balls || 0}) · SR ${formatStrikeRate(nsStat.runs, nsStat.balls)}` : '0(0)'}`
+      nonStrikerEl.innerHTML = m.nonStrikerName
+        ? `<span class="inline-flex items-center gap-1 flex-wrap">${renderRoleAnimIcons(nonStrikerPl?.role || 'Batsman')} <span>${escapeHtml(m.nonStrikerName)}</span> ${captainBadgeHtml(isPlayerCaptain(nonStrikerPl, m.teamA), true)} <span>${nsStat ? `${nsStat.runs || 0}(${nsStat.balls || 0}) · SR ${formatStrikeRate(nsStat.runs, nsStat.balls)}` : '0(0)'}</span></span>`
         : 'Select Non-Striker';
     }
     const bowlerEl = document.getElementById('admin-bowler-stat');
     if (bowlerEl) {
-      bowlerEl.textContent = m.bowlerName
-        ? `${m.bowlerName} ${bwStat ? `${formatOvers(bwStat.balls || 0)}-${bwStat.maidens || 0}-${bwStat.runs || 0}-${bwStat.wickets || 0}` : '0.0-0-0-0'}`
+      bowlerEl.innerHTML = m.bowlerName
+        ? `<span class="inline-flex items-center gap-1 flex-wrap">${renderRoleAnimIcons(bowlerPl?.role || 'Bowler', { bowlingActive: true })} <span>${escapeHtml(m.bowlerName)}</span> ${captainBadgeHtml(isPlayerCaptain(bowlerPl, m.teamB), true)} <span>${bwStat ? `${formatOvers(bwStat.balls || 0)}-${bwStat.maidens || 0}-${bwStat.runs || 0}-${bwStat.wickets || 0}` : '0.0-0-0-0'}</span></span>`
         : 'Select Bowler';
     }
 
@@ -5182,17 +5608,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       populateFixtureTeamDropdowns(curFixTeamA, curFixTeamB);
     }
 
-    // Team selector & datalist
+    // Team selector & datalist & captain dropdown
     const teamEditSelect = document.getElementById('team-edit-select');
     const prevTeamEdit = teamEditSelect.value || 'new';
     teamEditSelect.innerHTML = `<option value="new">+ Add New Team</option>` +
       state.teams.map(t => `<option value="${escapeHtml(t.id)}">Edit: ${escapeHtml(t.name)} (${Number(t.pts) || 0} Pts)</option>`).join('');
     if (prevTeamEdit !== 'new' && state.teams.some(t => t.id === prevTeamEdit)) {
       teamEditSelect.value = prevTeamEdit;
+      const curTeamObj = state.teams.find(t => t.id === prevTeamEdit);
+      if (typeof populateTeamCaptainDropdown === 'function') {
+        const capSel = document.getElementById('new-team-captain-select');
+        const capInp = document.getElementById('new-team-captain');
+        const editingCap = document.activeElement && (document.activeElement === capSel || document.activeElement === capInp);
+        if (!editingCap) {
+          populateTeamCaptainDropdown(document.getElementById('new-team-name').value.trim() || curTeamObj?.name || '', curTeamObj?.captain || '', curTeamObj?.captainId || '');
+        }
+      }
     } else if (prevTeamEdit !== 'new') {
       clearTeamForm();
     } else {
       teamEditSelect.value = 'new';
+      if (typeof populateTeamCaptainDropdown === 'function') {
+        const capSel = document.getElementById('new-team-captain-select');
+        if (document.activeElement !== capSel && document.activeElement !== document.getElementById('new-team-captain')) {
+          populateTeamCaptainDropdown(document.getElementById('new-team-name').value.trim(), '', '');
+        }
+      }
     }
 
     const teamSuggestions = document.getElementById('team-name-suggestions');
@@ -5281,6 +5722,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             pl.name,
             `${pl.team || 'Squad'} · ${pl.role || 'Player'} · #${pl.jersey || '00'}`,
             { kind: 'player', id: pl.id }
+          );
+        }
+      } else if (ref.kind === 'creator') {
+        const creator = resolveCreatorProfile();
+        if (!creator) {
+          closePhotoLightbox();
+        } else {
+          openPhotoLightbox(
+            creator.avatar,
+            creator.name,
+            `Tournament Creator · ${creator.team}`,
+            { kind: 'creator', id: creator.id || '' }
           );
         }
       }
@@ -5445,9 +5898,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
   }
 
+  const tournCreatorSelect = document.getElementById('tourn-creator-select');
+  const tournCreatorNameInput = document.getElementById('tourn-creator-name');
+  if (tournCreatorSelect) {
+    tournCreatorSelect.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (!val) {
+        if (tournCreatorNameInput) tournCreatorNameInput.value = '';
+        state.uploadedCreatorPhoto = '';
+        if (tournCreatorPhotoInput) tournCreatorPhotoInput.value = '';
+      } else if (val !== '__custom__') {
+        const pl = state.players.find(p => p.id === val);
+        if (pl && tournCreatorNameInput) tournCreatorNameInput.value = pl.name || '';
+        const hasCustom = pl?.avatar && !String(pl.avatar).startsWith('data:image/svg+xml') && !String(pl.avatar).includes('lh3.googleusercontent.com');
+        state.uploadedCreatorPhoto = hasCustom ? pl.avatar : '';
+      }
+      updateCreatorPhotoPreviewUI();
+    });
+  }
+  if (tournCreatorNameInput) {
+    tournCreatorNameInput.addEventListener('input', () => {
+      if (!state.uploadedCreatorPhoto) updateCreatorPhotoPreviewUI();
+    });
+  }
+  if (tournCreatorPhotoInput) {
+    tournCreatorPhotoInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (tournCreatorPhotoStatus) tournCreatorPhotoStatus.textContent = 'Optimizing crisp creator photo...';
+      try {
+        const compressed = await compressImageFile(file, 640, 0.92);
+        state.uploadedCreatorPhoto = compressed;
+        updateCreatorPhotoPreviewUI();
+      } catch (err) {
+        console.error('Creator photo upload error:', err);
+        if (tournCreatorPhotoStatus) {
+          tournCreatorPhotoStatus.textContent = 'Invalid image file';
+          tournCreatorPhotoStatus.className = 'font-body text-body-sm text-error';
+        }
+      }
+    });
+  }
+  const tournCreatorPhotoRemove = document.getElementById('tourn-creator-photo-remove');
+  if (tournCreatorPhotoRemove) {
+    tournCreatorPhotoRemove.addEventListener('click', () => {
+      state.uploadedCreatorPhoto = '';
+      if (tournCreatorPhotoInput) tournCreatorPhotoInput.value = '';
+      updateCreatorPhotoPreviewUI();
+    });
+  }
+
   document.getElementById('save-tourn-btn').addEventListener('click', async () => {
     if (!requireAdminAuth()) return;
     const selectedTheme = document.getElementById('tourn-theme')?.value || 'cricheroes';
+    const rawCreatorSel = document.getElementById('tourn-creator-select')?.value || '';
+    const creatorPlayer = rawCreatorSel && rawCreatorSel !== '__custom__' ? state.players.find(p => p.id === rawCreatorSel) : null;
+    const creatorNameVal = document.getElementById('tourn-creator-name')?.value.trim() || creatorPlayer?.name || '';
+    const creatorIdVal = creatorPlayer ? creatorPlayer.id : '';
+    const creatorAvatarVal = state.uploadedCreatorPhoto || (creatorPlayer?.avatar && !String(creatorPlayer.avatar).startsWith('data:image/svg+xml') ? creatorPlayer.avatar : '');
+
     const payload = {
       name: document.getElementById('tourn-name').value.trim() || 'Bhim Predictors',
       season: document.getElementById('tourn-season').value.trim() || 'NEW SEASON',
@@ -5459,6 +5968,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       description: document.getElementById('tourn-desc').value.trim() || EMPTY_TOURNAMENT_INFO.description,
       logoUrl: state.uploadedTournamentLogo || '',
       themePreset: THEME_PALETTES[selectedTheme] ? selectedTheme : 'cricheroes',
+      creatorId: creatorIdVal,
+      creatorName: creatorNameVal,
+      creatorAvatar: creatorNameVal ? creatorAvatarVal : '',
       updatedAtMs: Date.now(),
       updatedAt: serverTimestamp()
     };
@@ -6506,7 +7018,170 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (el) {
       el.addEventListener('input', () => {
         if (!state.uploadedTeamLogo) updateTeamLogoPreviewUI();
+        if (id === 'new-team-name') {
+          const capSel = document.getElementById('new-team-captain-select');
+          const capInp = document.getElementById('new-team-captain');
+          populateTeamCaptainDropdown(el.value.trim(), capSel?.value === '__custom__' ? capInp?.value : '', capSel?.value && capSel.value !== '__custom__' ? capSel.value : '');
+        }
       });
+    }
+  });
+
+  function populateTeamCaptainDropdown(teamName, currentCaptainName = '', currentCaptainId = '') {
+    const sel = document.getElementById('new-team-captain-select');
+    const customWrap = document.getElementById('new-team-captain-custom-wrap');
+    const customInput = document.getElementById('new-team-captain');
+    if (!sel) return;
+
+    const teamPlayers = getPlayersForTeam(teamName);
+    const otherPlayers = state.players.filter(p => !teamPlayers.some(tp => tp.id === p.id));
+
+    let html = `<option value="">-- Unassigned (TBD) --</option>`;
+    if (teamPlayers.length) {
+      html += `<optgroup label="${escapeHtml(teamName || 'Team')} Squad">${teamPlayers.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}${p.role ? ` · ${escapeHtml(p.role)}` : ''}</option>`).join('')}</optgroup>`;
+    }
+    if (otherPlayers.length) {
+      html += `<optgroup label="${teamPlayers.length ? 'Other Roster Players' : 'All Players'}">${otherPlayers.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}${p.team ? ` (${escapeHtml(p.team)})` : ''}</option>`).join('')}</optgroup>`;
+    }
+    html += `<option value="__custom__">+ Custom Captain Name</option>`;
+    sel.innerHTML = html;
+
+    const cleanName = String(currentCaptainName || '').trim();
+    const cleanId = String(currentCaptainId || '').trim();
+    let matchedId = '';
+    if (cleanId && state.players.some(p => p.id === cleanId)) {
+      matchedId = cleanId;
+    } else if (cleanName && cleanName.toUpperCase() !== 'TBD') {
+      const byName = teamPlayers.find(p => String(p.name || '').trim().toLowerCase() === cleanName.toLowerCase()) ||
+        state.players.find(p => String(p.name || '').trim().toLowerCase() === cleanName.toLowerCase());
+      if (byName) matchedId = byName.id;
+    }
+
+    if (matchedId) {
+      sel.value = matchedId;
+      if (customWrap) customWrap.classList.add('hidden');
+      if (customInput) customInput.value = '';
+    } else if (cleanName && cleanName.toUpperCase() !== 'TBD') {
+      sel.value = '__custom__';
+      if (customWrap) customWrap.classList.remove('hidden');
+      if (customInput) customInput.value = cleanName;
+    } else {
+      sel.value = '';
+      if (customWrap) customWrap.classList.add('hidden');
+      if (customInput) customInput.value = '';
+    }
+  }
+
+  async function syncCaptainAssignment({ teamId = '', teamName = '', selectedPlayerId = '', customCaptainName = '', persistTeam = true }) {
+    const cleanTeamName = String(teamName || '').trim();
+    const teamLower = cleanTeamName.toLowerCase();
+    const chosenPlayer = selectedPlayerId && selectedPlayerId !== '__custom__'
+      ? state.players.find(p => p.id === selectedPlayerId)
+      : (!selectedPlayerId && customCaptainName && customCaptainName.toUpperCase() !== 'TBD'
+        ? state.players.find(p => String(p.name || '').trim().toLowerCase() === customCaptainName.trim().toLowerCase())
+        : null);
+
+    const captainDisplayName = chosenPlayer ? (chosenPlayer.name || 'TBD') : (customCaptainName.trim() || 'TBD');
+    const captainIdVal = chosenPlayer ? chosenPlayer.id : '';
+    const nowMs = Date.now();
+    const writes = [];
+
+    state.players.forEach(p => {
+      const pCaptTeam = String(p.captainTeam || p.team || '').trim().toLowerCase();
+      const wasTeamCapt = Boolean(p.isCaptain && (!teamLower || pCaptTeam === teamLower));
+      const isNewCapt = Boolean(chosenPlayer && p.id === chosenPlayer.id);
+      if (isNewCapt) {
+        const playerPatch = {
+          isCaptain: true,
+          captainTeam: cleanTeamName || p.team || '',
+          updatedAtMs: nowMs
+        };
+        if (cleanTeamName && (!p.team || String(p.team).trim().toLowerCase() === 'unassigned')) {
+          playerPatch.team = cleanTeamName;
+        }
+        Object.assign(p, playerPatch);
+        if (p.id && auth.currentUser) {
+          writes.push(setDoc(doc(db, 'players', p.id), { ...playerPatch, updatedAt: serverTimestamp() }, { merge: true }));
+        }
+      } else if (wasTeamCapt) {
+        p.isCaptain = false;
+        p.captainTeam = '';
+        p.updatedAtMs = nowMs;
+        if (p.id && auth.currentUser) {
+          writes.push(setDoc(doc(db, 'players', p.id), { isCaptain: false, captainTeam: '', updatedAtMs: nowMs, updatedAt: serverTimestamp() }, { merge: true }));
+        }
+      }
+    });
+
+    if (persistTeam && teamId && teamId !== 'new') {
+      const teamRec = state.teams.find(t => t.id === teamId);
+      if (teamRec) {
+        teamRec.captain = captainDisplayName;
+        teamRec.captainId = captainIdVal;
+        teamRec.updatedAtMs = nowMs;
+        if (auth.currentUser) {
+          writes.push(setDoc(doc(db, 'teams', teamId), { captain: captainDisplayName, captainId: captainIdVal, updatedAtMs: nowMs, updatedAt: serverTimestamp() }, { merge: true }));
+        }
+      }
+    }
+
+    if (writes.length) {
+      await Promise.all(writes);
+    }
+    return { captain: captainDisplayName, captainId: captainIdVal };
+  }
+
+  const teamCaptainSelect = document.getElementById('new-team-captain-select');
+  if (teamCaptainSelect) {
+    teamCaptainSelect.addEventListener('change', async (e) => {
+      const val = e.target.value;
+      const customWrap = document.getElementById('new-team-captain-custom-wrap');
+      const customInput = document.getElementById('new-team-captain');
+      if (val === '__custom__') {
+        if (customWrap) customWrap.classList.remove('hidden');
+        if (customInput) customInput.focus();
+        return;
+      }
+      if (customWrap) customWrap.classList.add('hidden');
+      if (customInput) customInput.value = '';
+
+      const selectedTeamId = document.getElementById('team-edit-select')?.value || 'new';
+      const typedTeamName = document.getElementById('new-team-name')?.value.trim() || '';
+      if (selectedTeamId && selectedTeamId !== 'new') {
+        if (!requireAdminAuth()) return;
+        try {
+          const res = await syncCaptainAssignment({
+            teamId: selectedTeamId,
+            teamName: typedTeamName,
+            selectedPlayerId: val,
+            persistTeam: true
+          });
+          saveLocalCache();
+          syncAllViews({ skipAdmin: true });
+          showToast(res.captain === 'TBD' ? 'Team Captain cleared' : `Captain set: ${res.captain} (C)`);
+        } catch (err) {
+          console.error('Captain sync error:', err);
+          showToast('Captain update failed', true);
+        }
+      }
+    });
+  }
+
+  document.getElementById('team-squad-body')?.addEventListener('change', async (e) => {
+    const sel = e.target.closest('#squad-captain-select');
+    if (!sel) return;
+    if (!requireAdminAuth()) return;
+    const teamId = sel.getAttribute('data-squad-team-id') || '';
+    const teamName = sel.getAttribute('data-squad-team-name') || '';
+    const playerId = sel.value || '';
+    try {
+      const res = await syncCaptainAssignment({ teamId, teamName, selectedPlayerId: playerId, persistTeam: true });
+      saveLocalCache();
+      syncAllViews();
+      showToast(res.captain === 'TBD' ? 'Captain cleared' : `Captain updated: ${res.captain} (C)`);
+    } catch (err) {
+      console.error('Squad captain sync error:', err);
+      showToast('Failed to update captain', true);
     }
   });
 
@@ -6514,7 +7189,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById('team-edit-select').value = 'new';
     document.getElementById('new-team-name').value = '';
     document.getElementById('new-team-short').value = '';
-    document.getElementById('new-team-captain').value = '';
+    populateTeamCaptainDropdown('', '', '');
     document.getElementById('team-players-count').value = '11';
     document.getElementById('team-played').value = '0';
     document.getElementById('team-won').value = '0';
@@ -6538,7 +7213,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     if (t) {
       document.getElementById('new-team-name').value = t.name || '';
       document.getElementById('new-team-short').value = t.short || getInitials(t.name);
-      document.getElementById('new-team-captain').value = t.captain || '';
+      populateTeamCaptainDropdown(t.name || '', t.captain || '', t.captainId || '');
       document.getElementById('team-players-count').value = t.playersCount ?? 11;
       document.getElementById('team-played').value = t.played ?? 0;
       document.getElementById('team-won').value = t.won ?? 0;
@@ -6563,7 +7238,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const selectedId = document.getElementById('team-edit-select').value;
     const name = document.getElementById('new-team-name').value.trim();
     const short = (document.getElementById('new-team-short').value.trim() || getInitials(name)).toUpperCase();
-    const captain = document.getElementById('new-team-captain').value.trim() || 'TBD';
+    const captainSelVal = document.getElementById('new-team-captain-select')?.value || '';
+    const customCaptVal = document.getElementById('new-team-captain')?.value.trim() || '';
+    const captPlayerObj = captainSelVal && captainSelVal !== '__custom__' ? state.players.find(p => p.id === captainSelVal) : null;
+    const captain = captPlayerObj ? captPlayerObj.name : (captainSelVal === '__custom__' ? (customCaptVal || 'TBD') : 'TBD');
+    const captainId = captPlayerObj ? captPlayerObj.id : '';
     const playersCount = Math.max(1, parseInt(document.getElementById('team-players-count').value, 10) || 11);
     const played = Math.max(0, parseInt(document.getElementById('team-played').value, 10) || 0);
     const won = Math.max(0, parseInt(document.getElementById('team-won').value, 10) || 0);
@@ -6587,6 +7266,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         name,
         short,
         captain,
+        captainId,
         playersCount,
         played,
         won,
@@ -6610,8 +7290,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           state.players.forEach(p => {
             if (String(p.team || '').trim().toLowerCase() === oldLower) {
               p.team = name;
+              if (p.isCaptain && String(p.captainTeam || '').trim().toLowerCase() === oldLower) {
+                p.captainTeam = name;
+              }
               p.updatedAtMs = nowMs;
-              if (p.id) renamedPatches.push(setDoc(doc(db, 'players', p.id), { team: name, updatedAtMs: nowMs, updatedAt: serverTimestamp() }, { merge: true }));
+              if (p.id) renamedPatches.push(setDoc(doc(db, 'players', p.id), { team: name, captainTeam: p.captainTeam || '', updatedAtMs: nowMs, updatedAt: serverTimestamp() }, { merge: true }));
             }
           });
           state.matches.forEach(m => {
@@ -6639,6 +7322,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         }
 
+        await syncCaptainAssignment({ teamId: selectedId, teamName: name, selectedPlayerId: captainId, customCaptainName: captain, persistTeam: false });
         clearTeamForm();
         saveLocalCache();
         syncAllViews();
@@ -6651,6 +7335,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!state.teams.some(t => t.id === ref.id)) {
           state.teams.push(createdTeam);
         }
+        await syncCaptainAssignment({ teamId: ref.id, teamName: name, selectedPlayerId: captainId, customCaptainName: captain, persistTeam: false });
         clearTeamForm();
         saveLocalCache();
         syncAllViews();
@@ -6863,6 +7548,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         bestPerf,
         recentForm,
         avatar,
+        isCaptain: prevPlayer ? Boolean(prevPlayer.isCaptain) : false,
+        captainTeam: prevPlayer ? (prevPlayer.captainTeam || '') : '',
         updatedAtMs: nowMs
       };
       if (selectedId && selectedId !== 'new') {
@@ -6871,7 +7558,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (idx >= 0) state.players[idx] = { ...state.players[idx], ...updatedPlayer };
         else state.players.push(updatedPlayer);
 
-        // Non-destructive sync to live match crease & published POTM references
+        // Non-destructive sync to live match crease, team captain, tournament creator & published POTM references
         const extraSyncs = [];
         const livePatch = {};
         if (state.liveMatch.strikerId === selectedId || (oldPlayerName && state.liveMatch.strikerName === oldPlayerName)) {
@@ -6890,6 +7577,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           state.liveMatch.batterText = buildLiveBatterSummaryText(state.liveMatch);
           livePatch.batterText = state.liveMatch.batterText;
           extraSyncs.push(setDoc(doc(db, 'live_scoreboard', 'live_match'), { ...livePatch, updatedAtMs: nowMs, updatedAt: serverTimestamp() }, { merge: true }));
+        }
+        state.teams.forEach(t => {
+          if (t.captainId === selectedId || (oldPlayerName && String(t.captain || '').trim().toLowerCase() === oldPlayerName.toLowerCase())) {
+            t.captain = name;
+            t.captainId = selectedId;
+            t.updatedAtMs = nowMs;
+            if (t.id) extraSyncs.push(setDoc(doc(db, 'teams', t.id), { captain: name, captainId: selectedId, updatedAtMs: nowMs, updatedAt: serverTimestamp() }, { merge: true }));
+          }
+        });
+        if (state.tournamentInfo.creatorId === selectedId) {
+          state.tournamentInfo.creatorName = name;
+          state.tournamentInfo.creatorAvatar = state.uploadedPlayerPhoto || '';
+          state.tournamentInfo.updatedAtMs = nowMs;
+          extraSyncs.push(setDoc(doc(db, 'tournament', 'info'), { creatorName: name, creatorAvatar: state.tournamentInfo.creatorAvatar, updatedAtMs: nowMs, updatedAt: serverTimestamp() }, { merge: true }));
         }
         state.matches.forEach(m => {
           if (m.potm && (m.potm.id === selectedId || (oldPlayerName && String(m.potm.name || '').trim().toLowerCase() === oldPlayerName.toLowerCase()))) {
